@@ -26,3 +26,15 @@ Site (link da bio) feito para celular, com um **painel em `/admin`** para mudar 
 - `admin/index.html` — painel
 - `api/` — `content` (lê), `login`, `save`, `upload` (exigem senha)
 - `lib/` — autenticação e validação
+
+## Agenda online (novo)
+
+- **Site:** a seção "Escolha seu horário" lê `/api/slots` e mostra só os horários livres
+  de terça a sábado. Ao reservar, chama `/api/book`, grava o pedido e abre o WhatsApp
+  com a mensagem pronta para a Raiane confirmar.
+- **Painel:** aba **Agenda** (`/admin`) lista os pedidos, confirma, cancela, muda os
+  horários de atendimento de cada dia, a duração de cada serviço e fecha dias (feriados).
+- **Onde ficam os dados:** `agenda/estado.json` no Vercel Blob, gravado com endereço
+  aleatório e com as versões antigas apagadas a cada escrita.
+- **Regras padrão:** terça a quinta 09–18h, sexta 09–19h, sábado 08–17h, grade de 30 em
+  30 minutos, 3h de antecedência mínima e agenda aberta por 35 dias.

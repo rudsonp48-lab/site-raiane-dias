@@ -2,6 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<link rel="icon" href="/assets/favicon.png">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Painel · Raiane Dias</title>
@@ -57,6 +58,25 @@ h3.g{font-family:Cardo,serif;font-weight:400;font-size:19px;margin:6px 0 10px}
 .slot b{display:block;font-weight:500;font-size:12.5px;margin-bottom:8px;line-height:1.35}
 .slot .btn{width:100%;font-size:12px;padding:7px;margin-bottom:6px}
 .slot .fld{margin:10px 0 0}.slot .fld label{font-size:11.5px}.fld textarea{width:100%;background:#1a1a1a;border:1px solid #333;color:#eee;border-radius:8px;padding:9px 10px;font-family:inherit;font-size:13px;line-height:1.45;resize:vertical}
+
+.ag-dia{margin:18px 0 8px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#d8b9a6}
+.ag{background:#181818;border:1px solid #2c2c2c;border-left:3px solid #555;border-radius:12px;padding:12px;margin-bottom:9px}
+.ag.confirmado{border-left-color:#5c9c5c}.ag.pendente{border-left-color:#c9a227}.ag.cancelado{border-left-color:#7a3b3b;opacity:.55}
+.ag .l1{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.ag .h{font-size:17px;font-weight:500}
+.ag .et{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#aaa}
+.ag .n{margin-top:3px;font-size:14px}
+.ag .m{font-size:12.5px;color:#9b9693;margin-top:2px}
+.ag .acts{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.ag .acts .btn{padding:7px 12px;font-size:11px}
+.hrow{display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.hrow b{width:66px;font-weight:400;font-size:13px;color:#ccc}
+.hrow input[type=time]{width:118px;max-width:38vw;background:#1a1a1a;border:1px solid #333;color:#eee;border-radius:8px;padding:7px 9px}
+.hrow .off{font-size:12px;color:#888}
+.sv-row{display:flex;gap:7px;margin-bottom:8px;align-items:center}
+.sv-row input.nm{flex:1;background:#1a1a1a;border:1px solid #333;color:#eee;border-radius:8px;padding:9px 10px;min-width:0}
+.sv-row input.du{width:84px;background:#1a1a1a;border:1px solid #333;color:#eee;border-radius:8px;padding:9px 10px}
+.blk{display:inline-flex;align-items:center;gap:7px;background:#1a1a1a;border:1px solid #333;border-radius:999px;padding:6px 8px 6px 13px;margin:0 7px 7px 0;font-size:13px}
 .fld{margin-bottom:16px}.fld label{display:block;font-size:12px;color:#aaa;margin-bottom:6px}.fld input{width:100%}
 .main{display:flex;align-items:center;justify-content:center;padding:20px;background:#070707;min-width:0}
 .phone{width:min(100%,420px);height:min(100%,860px);aspect-ratio:390/800;border-radius:36px;border:10px solid #1d1d1d;background:#000;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.7)}
@@ -88,7 +108,8 @@ h3.g{font-family:Cardo,serif;font-weight:400;font-size:19px;margin:6px 0 10px}
       <div class="status" id="status"></div>
     </div>
     <div class="tabs">
-      <button class="tab on" data-t="prices">Valores</button>
+      <button class="tab on" data-t="agenda">Agenda</button>
+      <button class="tab" data-t="prices">Valores</button>
       <button class="tab" data-t="photos">Fotos</button>
       <button class="tab" data-t="contact">Contatos</button>
     </div>
@@ -101,7 +122,7 @@ h3.g{font-family:Cardo,serif;font-weight:400;font-size:19px;margin:6px 0 10px}
 <script>
 (function(){
 var $=function(s){return document.querySelector(s)};
-var PW='', D=null, pending={}, dirty=false, tab='prices', demo=false;
+var PW='', D=null, pending={}, dirty=false, tab='agenda', demo=false;
 try{ PW=sessionStorage.getItem('rb-pw')||'' }catch(e){}
 var SLOTS=[
  ['svc1','Banho de gel'],['svc2','Alongamento simples'],['svc3','Alongamento decorado'],['svc4','Alongamento extremo'],
@@ -119,7 +140,7 @@ function api(name,body){
 }
 
 /* login */
-function showApp(){ $('#login').hidden=true; $('#app').hidden=false; load(); }
+function showApp(){ $('#login').hidden=true; $('#app').hidden=false; load(); carregaAgenda(true); }
 function tryLogin(pw,silent){
   PW=pw;
   return api('login').then(function(){ try{sessionStorage.setItem('rb-pw',PW)}catch(e){} showApp() }).catch(function(e){
@@ -156,7 +177,8 @@ function priceCol(k,title){
 }
 function render(){
   var sc=$('#scroll'),h='';
-  if(tab==='prices') h='<p class="hint">Edite nomes e valores, depois clique em <b>Salvar e publicar</b>. As linhas sem valor não são publicadas.</p>'+priceCol('esq','Coluna da esquerda')+'<div class="sep"></div>'+priceCol('dir','Coluna da direita');
+  if(tab==='agenda') h=renderAgenda();
+  else if(tab==='prices') h='<p class="hint">Edite nomes e valores, depois clique em <b>Salvar e publicar</b>. As linhas sem valor não são publicadas.</p>'+priceCol('esq','Coluna da esquerda')+'<div class="sep"></div>'+priceCol('dir','Coluna da direita');
   else if(tab==='photos'){
     h='<p class="hint">Troque a foto e, nos quatro serviços, também o nome e a descrição que aparecem no site. Depois clique em <b>Salvar e publicar</b>.</p><div class="slots">';
     SLOTS.forEach(function(s){ var cur=D.photos[s[0]]||window.SITE.photos[s[0]];
@@ -288,6 +310,144 @@ $('#bSave').addEventListener('click',async function(){
     else status(e.message||'Não consegui salvar. Tente de novo.','err');
   }
 });
+
+/* ---------------- AGENDA ---------------- */
+var AG=null, agCarregando=false, agDirty=false;
+var DIAS_NOME=['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
+var MESES_C=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+
+function dowISO(iso){var p=iso.split('-').map(Number);return new Date(Date.UTC(p[0],p[1]-1,p[2])).getUTCDay()}
+function dataCurta(iso){var p=iso.split('-');return DIAS_NOME[dowISO(iso)]+', '+(+p[2])+' de '+MESES_C[+p[1]-1]}
+function durTxt(m){var h=Math.floor(m/60),r=m%60;return (h?h+'h':'')+(r?(h?' ':'')+r+'min':'')}
+function telBonito(t){t=String(t||'').replace(/\D/g,'');return t.length>10?t.replace(/(\d{2})(\d{5})(\d{4})/,'($1) $2-$3'):t.replace(/(\d{2})(\d{4})(\d{4})/,'($1) $2-$3')}
+
+function carregaAgenda(forcar){
+  if(agCarregando) return;
+  if(AG&&!forcar){ if(tab==='agenda') render(); return }
+  agCarregando=true;
+  if(tab==='agenda') $('#scroll').innerHTML='<p class="hint">Carregando a agenda…</p>';
+  api('bookings',{acao:'listar'}).then(function(j){
+    AG={config:j.config,reservas:j.reservas,hoje:j.hoje}; agDirty=false;
+  }).catch(function(e){
+    AG={erro:e.message||'Não consegui abrir a agenda.'};
+  }).then(function(){ agCarregando=false; if(tab==='agenda') render() });
+}
+
+function renderAgenda(){
+  if(!AG){ if(!agCarregando) setTimeout(function(){carregaAgenda()},0); return '<p class="hint">Carregando a agenda…</p>' }
+  if(AG.erro) return '<p class="hint">'+esc(AG.erro)+'</p><button class="btn sm" data-ag="recarregar">Tentar de novo</button>';
+  var cfg=AG.config, hoje=AG.hoje;
+  var futuras=AG.reservas.filter(function(r){return r.data>=hoje}), passadas=AG.reservas.filter(function(r){return r.data<hoje});
+  var pend=futuras.filter(function(r){return r.status==='pendente'}).length;
+
+  var h='<p class="hint">Pedidos feitos pelo site. Confirme depois de falar com a cliente no WhatsApp. '+(pend?'<b>'+pend+' aguardando confirmação.</b>':'Nada aguardando no momento.')+'</p>';
+  h+='<button class="btn sm" data-ag="recarregar">Atualizar</button>';
+
+  if(!futuras.length) h+='<p class="hint" style="margin-top:14px">Nenhum horário marcado daqui para frente.</p>';
+  var dia='';
+  futuras.forEach(function(r){
+    if(r.data!==dia){ dia=r.data; h+='<div class="ag-dia">'+esc(dataCurta(dia))+'</div>' }
+    h+='<div class="ag '+r.status+'"><div class="l1"><span class="h">'+esc(r.hora)+'</span><span class="et">'+(r.status==='pendente'?'aguardando':r.status)+'</span></div>'
+      +'<div class="n">'+esc(r.nome)+' · '+esc(r.servico)+' <span class="m">('+durTxt(r.dur)+')</span></div>'
+      +'<div class="m">'+esc(telBonito(r.tel))+(r.obs?' · '+esc(r.obs):'')+'</div>'
+      +'<div class="acts">'
+      +'<a class="btn" target="_blank" rel="noopener" href="https://wa.me/55'+esc(r.tel)+'?text='+encodeURIComponent('Oi, '+r.nome.split(' ')[0]+'! Confirmando seu horário de '+r.servico+' em '+dataCurta(r.data)+' às '+r.hora+'. Até lá!')+'">WhatsApp</a>'
+      +(r.status!=='confirmado'?'<button class="btn" data-ag="status" data-id="'+r.id+'" data-v="confirmado">Confirmar</button>':'')
+      +(r.status!=='cancelado'?'<button class="btn" data-ag="status" data-id="'+r.id+'" data-v="cancelado">Cancelar</button>':'')
+      +(r.status==='cancelado'?'<button class="btn" data-ag="status" data-id="'+r.id+'" data-v="pendente">Reabrir</button>':'')
+      +'</div></div>';
+  });
+
+  h+='<div class="sep"></div><h3 class="g">Horários de atendimento</h3><p class="hint">Deixe vazio o dia em que não atende.</p>';
+  for(var d=0;d<7;d++){
+    var f=(cfg.horarios[d]||[])[0]||null;
+    h+='<div class="hrow"><b>'+DIAS_NOME[d]+'</b>'
+      +'<input type="time" data-hor="'+d+'" data-pos="0" value="'+(f?esc(f[0]):'')+'">'
+      +'<span class="off">às</span>'
+      +'<input type="time" data-hor="'+d+'" data-pos="1" value="'+(f?esc(f[1]):'')+'">'
+      +(f?'<button class="btn sm" data-ag="fechar" data-d="'+d+'">Fechar o dia</button>':'<span class="off">fechado</span>')
+      +'</div>';
+  }
+
+  h+='<div class="sep"></div><h3 class="g">Serviços e duração</h3><p class="hint">A duração define de quanto em quanto tempo os horários aparecem para a cliente.</p>';
+  cfg.servicos.forEach(function(sv,i){
+    h+='<div class="sv-row"><input class="nm" data-sva="'+i+'" data-f="nome" value="'+esc(sv.nome)+'"><input class="du" data-sva="'+i+'" data-f="dur" inputmode="numeric" value="'+sv.dur+'"><span class="off">min</span><button class="x" data-ag="rmserv" data-i="'+i+'" title="Remover">×</button></div>';
+  });
+  h+='<button class="btn sm" data-ag="addserv">+ Adicionar serviço</button>';
+
+  h+='<div class="sep"></div><h3 class="g">Dias fechados</h3><p class="hint">Feriados, férias ou qualquer dia em que o estúdio não abre.</p>';
+  h+=(cfg.bloqueios.length?cfg.bloqueios.map(function(d){return '<span class="blk">'+esc(dataCurta(d))+'<button class="x" data-ag="desbloquear" data-d="'+d+'">×</button></span>'}).join(''):'<p class="hint">Nenhum dia bloqueado.</p>');
+  h+='<div class="hrow" style="margin-top:10px"><input type="date" id="agData" style="background:#1a1a1a;border:1px solid #333;color:#eee;border-radius:8px;padding:9px 10px"><button class="btn sm" data-ag="bloquear">Fechar esse dia</button></div>';
+
+  h+='<div class="sep"></div><div class="hrow"><b style="width:auto">Avisar com</b><input class="du" data-cfg="antecedenciaHoras" inputmode="numeric" value="'+cfg.antecedenciaHoras+'"><span class="off">horas de antecedência mínima</span></div>';
+  h+='<div class="hrow"><b style="width:auto">Agenda aberta por</b><input class="du" data-cfg="janelaDias" inputmode="numeric" value="'+cfg.janelaDias+'"><span class="off">dias à frente</span></div>';
+  h+='<button class="btn pri" data-ag="salvarcfg" style="margin-top:12px">'+(agDirty?'Salvar mudanças da agenda':'Agenda salva')+'</button>';
+  if(passadas.length) h+='<p class="hint" style="margin-top:18px">'+passadas.length+' horário(s) nos últimos dias. <button class="btn sm" data-ag="limpar">Limpar histórico antigo</button></p>';
+  return h;
+}
+
+function agMarca(){ agDirty=true; var b=document.querySelector('[data-ag="salvarcfg"]'); if(b) b.textContent='Salvar mudanças da agenda' }
+
+sc.addEventListener('input',function(e){
+  var t=e.target; if(!AG||!AG.config) return;
+  if(t.dataset.hor!==undefined){
+    var d=+t.dataset.hor, f=(AG.config.horarios[d]||['',''])[0]||['',''];
+    f=[f[0]||'',f[1]||'']; f[+t.dataset.pos]=t.value;
+    if(f[0]&&f[1]) AG.config.horarios[d]=[[f[0],f[1]]]; else AG.config.horarios[d]=[[f[0]||'',f[1]||'']];
+    agMarca();
+  } else if(t.dataset.sva!==undefined){
+    var sv=AG.config.servicos[+t.dataset.sva]; if(!sv) return;
+    if(t.dataset.f==='nome') sv.nome=t.value; else sv.dur=parseInt(t.value,10)||0;
+    agMarca();
+  } else if(t.dataset.cfg){
+    AG.config[t.dataset.cfg]=parseInt(t.value,10)||0; agMarca();
+  }
+});
+
+sc.addEventListener('click',function(e){
+  var b=e.target.closest('[data-ag]'); if(!b) return;
+  var a=b.dataset.ag;
+  if(a==='recarregar'){ carregaAgenda(true); return }
+  if(a==='status'){
+    b.disabled=true; status('Atualizando…');
+    api('bookings',{acao:'status',id:b.dataset.id,status:b.dataset.v})
+      .then(function(j){ AG={config:j.config,reservas:j.reservas,hoje:j.hoje}; agDirty=false; render(); status('Pronto.','ok') })
+      .catch(function(err){ b.disabled=false; status(err.message||'Não consegui mudar.','err') });
+    return;
+  }
+  if(a==='fechar'){ AG.config.horarios[+b.dataset.d]=[]; agMarca(); render(); return }
+  if(a==='addserv'){ AG.config.servicos.push({id:'',nome:'Novo serviço',dur:60}); agMarca(); render(); return }
+  if(a==='rmserv'){ AG.config.servicos.splice(+b.dataset.i,1); agMarca(); render(); return }
+  if(a==='bloquear'){
+    var v=$('#agData')&&$('#agData').value; if(!v) return status('Escolha a data.','warn');
+    status('Fechando o dia…');
+    api('bookings',{acao:'bloquear',data:v}).then(function(j){ AG={config:j.config,reservas:j.reservas,hoje:j.hoje}; render(); status('Dia fechado.','ok') })
+      .catch(function(err){ status(err.message,'err') });
+    return;
+  }
+  if(a==='desbloquear'){
+    api('bookings',{acao:'bloquear',data:b.dataset.d,remover:true}).then(function(j){ AG={config:j.config,reservas:j.reservas,hoje:j.hoje}; render(); status('Dia reaberto.','ok') })
+      .catch(function(err){ status(err.message,'err') });
+    return;
+  }
+  if(a==='limpar'){
+    api('bookings',{acao:'limpar'}).then(function(j){ AG={config:j.config,reservas:j.reservas,hoje:j.hoje}; render(); status('Histórico limpo.','ok') })
+      .catch(function(err){ status(err.message,'err') });
+    return;
+  }
+  if(a==='salvarcfg'){
+    b.disabled=true; status('Salvando a agenda…');
+    var cfg=JSON.parse(JSON.stringify(AG.config));
+    Object.keys(cfg.horarios).forEach(function(d){
+      var f=(cfg.horarios[d]||[])[0];
+      if(!f||!f[0]||!f[1]) delete cfg.horarios[d];
+    });
+    api('bookings',{acao:'config',config:cfg})
+      .then(function(j){ AG={config:j.config,reservas:j.reservas,hoje:j.hoje}; agDirty=false; render(); status('Agenda salva. O site já mostra os horários novos.','ok') })
+      .catch(function(err){ b.disabled=false; status(err.message||'Não consegui salvar a agenda.','err') });
+  }
+});
+
 })();
 </script>
 </body>

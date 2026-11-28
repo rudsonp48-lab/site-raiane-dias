@@ -4,418 +4,471 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Raiane Dias · Nail Designer · Espaço RD · Samambaia, DF</title>
-<meta name="description" content="Raiane Dias, nail designer em Samambaia (DF). Banho de gel, alongamento simples, decorado e extremo. Veja valores, trabalhos e como chegar ao Studio.">
+<meta name="description" content="Nail designer em Samambaia, DF. Banho de gel, alongamentos e nail art. Agende seu horário pelo site: terça a sábado, com hora marcada.">
 <meta name="theme-color" content="#080808">
-<link rel="icon" href="/assets/favicon.png" type="image/png">
+<link rel="icon" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
-<link rel="preload" as="image" href="/assets/img/hero.webp" fetchpriority="high">
-<link rel="preload" as="font" type="font/ttf" href="/assets/fonts/cardo.ttf" crossorigin>
 <meta property="og:type" content="website">
-<meta property="og:locale" content="pt_BR">
 <meta property="og:title" content="Raiane Dias · Nail Designer">
-<meta property="og:description" content="Banho de gel e alongamentos em Samambaia (DF). Veja valores, trabalhos e agende seu horário.">
+<meta property="og:description" content="Unhas feitas à mão em Samambaia, DF. Agende seu horário pelo site.">
 <meta property="og:image" content="https://site-raiane-dias.vercel.app/assets/img/og.jpg">
-<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BeautySalon","name":"Studio Raiane Dias","description":"Nail designer em Samambaia, DF: banho de gel, alongamentos e nail art.","image":"https://site-raiane-dias.vercel.app/assets/img/og.jpg","address":{"@type":"PostalAddress","streetAddress":"QN 204 Sl 104","addressLocality":"Samambaia","addressRegion":"DF","postalCode":"72316-072","addressCountry":"BR"}}</script>
-
+<meta property="og:locale" content="pt_BR">
+<link rel="preload" as="image" href="/assets/img/hero.webp" fetchpriority="high">
 <style>
 @font-face{font-display:swap;font-family:Cardo;src:url(/assets/fonts/cardo.ttf)}
 @font-face{font-display:swap;font-family:Cardo;font-style:italic;src:url(/assets/fonts/cardo-i.ttf)}
 @font-face{font-display:swap;font-family:Pop;font-weight:300;src:url(/assets/fonts/pop-Light.ttf)}
 @font-face{font-display:swap;font-family:Pop;font-weight:400;src:url(/assets/fonts/pop-Regular.ttf)}
 @font-face{font-display:swap;font-family:Pop;font-weight:500;src:url(/assets/fonts/pop-Medium.ttf)}
-:root{--gold:#d8b9a6;--ink:#f4f0ec;--mut:#b4afaa;--bg:#080808;--ease:cubic-bezier(.2,.7,.2,1)}
+
+:root{
+  --bg:#080808; --bg2:#0e0d0d; --card:#141313; --line:#262323;
+  --ink:#f4f0ec; --mut:#a9a39e; --gold:#d8b9a6; --gold-d:#b2917c;
+  --ease:cubic-bezier(.22,.8,.26,1);
+  --wrap:min(1180px,calc(100% - 44px));
+  --r:18px;
+}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{background:var(--bg);color:var(--ink);font-family:Pop,system-ui,sans-serif;font-weight:300;line-height:1.7;overflow-x:hidden}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:78px}
+body{background:var(--bg);color:var(--ink);font-family:Pop,system-ui,sans-serif;font-weight:300;line-height:1.65;overflow-x:hidden;-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
-.serif{font-family:Cardo,serif;font-weight:400}
-.kicker{font-size:10.5px;letter-spacing:.42em;text-transform:uppercase;color:var(--gold);font-weight:500}
-.h2{font-family:Cardo,serif;font-weight:400;font-size:clamp(44px,12vw,96px);line-height:.95;color:#fff}
+button,input,textarea,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+.wrap{width:var(--wrap);margin-inline:auto}
+.serif{font-family:Cardo,Georgia,serif}
+
+/* tipografia */
+.kicker{display:inline-block;font-size:clamp(9.5px,2.4vw,11px);letter-spacing:.42em;text-transform:uppercase;color:var(--gold);font-weight:400}
+.h1{font-family:Cardo,serif;font-weight:400;font-size:clamp(46px,13.5vw,120px);line-height:.92;letter-spacing:-.01em}
+.h2{font-family:Cardo,serif;font-weight:400;font-size:clamp(30px,7.4vw,56px);line-height:1.06;letter-spacing:-.01em}
 .h2 i{color:var(--gold)}
-.wrap{width:min(1100px,100% - 44px);margin:0 auto}
-#pbar{position:fixed;left:0;top:0;height:2px;width:100%;background:var(--gold);transform-origin:0 50%;transform:scaleX(0);z-index:50}
-/* reveal */
-.rv{opacity:0;transform:translateY(34px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:var(--d,0s)}
-.rv.in{opacity:1;transform:none}
-/* buttons */
-.chips{display:flex;flex-wrap:wrap;gap:10px}
-.chip{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.07);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:500;transition:background .3s,border-color .3s,color .3s,transform .3s}
-.chip:hover{background:var(--gold);border-color:var(--gold);color:#1a1210;transform:translateY(-2px)}
-.chip.solid{background:var(--gold);border-color:var(--gold);color:#1a1210}
-.chip.solid:hover{background:#fff;border-color:#fff}
-/* HERO */
-.hero{position:relative;height:100vh;height:100svh;min-height:600px;overflow:hidden;background:#000}
-.hero-bg{position:absolute;inset:-6% 0 -6% 0;will-change:transform}
-.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:60% 14%}
-.hero-shade{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.45) 0,transparent 24%,transparent 38%,rgba(0,0,0,.78) 74%,#080808 100%)}
-.top{position:absolute;left:0;right:0;top:0;padding:20px 22px;display:flex;justify-content:space-between;align-items:center;z-index:3}
-.mark{width:62px;height:auto;border-radius:0;overflow:visible;background:none}
-.mark img{width:100%;height:auto;object-fit:contain;display:block}
-.top small{font-size:9.5px;letter-spacing:.5em;text-transform:uppercase;color:rgba(255,255,255,.7)}
-.hero-txt{position:absolute;left:0;right:0;bottom:0;padding:0 22px 64px;z-index:2;will-change:transform,opacity}
-.eyebrow{font-family:Cardo,serif;font-style:italic;font-size:clamp(26px,7vw,44px);color:var(--gold);line-height:1;margin-bottom:6px}
-.name{font-family:Cardo,serif;font-weight:400;font-size:clamp(66px,21vw,170px);line-height:.92;color:#fff;letter-spacing:-.015em;margin-bottom:18px}
-.name .ln{display:block;overflow:hidden;padding-bottom:.06em}
-.name .ch{display:inline-block;transform:translateY(110%);animation:up 1.1s var(--ease) forwards;animation-delay:calc(.25s + var(--i)*.06s)}
-@keyframes up{to{transform:none}}
-.tag{max-width:420px;font-size:12.5px;line-height:1.8;color:#d6d1cc;margin-bottom:24px;opacity:0;animation:fade 1s .9s forwards}
-.hero .chips{opacity:0;animation:fade 1s 1.15s forwards}
-@keyframes fade{to{opacity:1}}
-.cue{position:absolute;right:22px;bottom:24px;z-index:3;font-size:9.5px;letter-spacing:.4em;text-transform:uppercase;color:rgba(255,255,255,.6);writing-mode:vertical-rl;display:flex;align-items:center;gap:10px}
-.cue::after{content:"";width:1px;height:46px;background:linear-gradient(var(--gold),transparent);animation:drip 2s infinite}
-@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
-@media(min-width:900px){
- .hero-bg{left:42%;-webkit-mask-image:linear-gradient(to right,transparent,#000 30%);mask-image:linear-gradient(to right,transparent,#000 30%)}
- .hero-shade{background:linear-gradient(to bottom,rgba(0,0,0,.4),transparent 20%,transparent 70%,#080808 100%)}
- .hero-txt{padding:0 6vw 9vh;max-width:760px}
-}
-/* SERVICES sticky */
-.svcs{height:520vh;position:relative}
-.svcs-in{position:sticky;top:0;height:100vh;height:100svh;display:grid;grid-template-rows:auto 1fr auto;padding:26px 22px 22px;overflow:hidden}
-.svcs-head{display:flex;justify-content:space-between;align-items:baseline;width:min(1100px,100%);margin:0 auto}
-.count{font-family:Cardo,serif;font-size:20px;color:var(--mut)}.count b{color:#fff;font-weight:400;font-size:30px}
-.svcs-mid{display:flex;align-items:center;justify-content:center;min-height:0;min-width:0;container-type:size}
-.arch{position:relative;width:min(86vw,340px);width:min(100cqw,80cqh,460px);aspect-ratio:4/5;border-radius:999px 999px 26px 26px;overflow:hidden;background:#111;box-shadow:0 30px 80px rgba(0,0,0,.6);border:1px solid #2c2c2c}
-.lay{position:absolute;inset:0;will-change:clip-path}
-.lay img{width:100%;height:100%;object-fit:cover;will-change:transform}
-.svcs-txt{position:relative;width:min(1100px,100%);margin:0 auto;height:178px}
-.st{position:absolute;inset:0;opacity:0;transform:translateY(24px);transition:opacity .6s var(--ease),transform .6s var(--ease);pointer-events:none}
-.st.on{opacity:1;transform:none}
-.st h3{font-family:Cardo,serif;font-weight:400;font-size:clamp(34px,9vw,60px);color:#fff;line-height:1;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid #3d3d3d}
-.st p{font-size:12.5px;line-height:1.75;color:#c8c3be;max-width:640px}
-.sbar{height:2px;background:#222;width:min(1100px,100%);margin:10px auto 0;position:relative}
-.sbar i{position:absolute;left:0;top:0;bottom:0;width:100%;background:var(--gold);transform-origin:0 50%;transform:scaleX(0)}
-@media(min-width:900px){
- .svcs-in{grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr auto;column-gap:6vw;padding:34px 6vw 30px}
- .svcs-head{grid-column:1/3;width:100%}
- .svcs-mid{grid-column:2;grid-row:2;justify-content:flex-start}
- .svcs-txt{grid-column:1;grid-row:2;align-self:center;height:240px;margin:0;width:100%}
- .sbar{grid-column:1/3;width:100%}
- .arch{width:min(100cqw,80cqh,520px)}
- .svcs-mid{justify-content:center}
-}
-/* ABOUT */
-.about{position:relative;padding:130px 0 56px;overflow:hidden}
-.ghost{position:absolute;left:0;top:40px;font-family:Cardo,serif;font-size:clamp(150px,44vw,460px);line-height:.8;color:#fff;opacity:.045;white-space:nowrap;pointer-events:none;will-change:transform}
-.about-grid{display:grid;gap:44px;position:relative}
-.about-img{position:relative;overflow:hidden;border-radius:999px 999px 24px 24px;aspect-ratio:4/5;max-width:420px;width:100%;clip-path:inset(100% 0 0 0);transition:clip-path 1.4s var(--ease);border:1px solid #2c2c2c}
-.rv-clip.in .about-img{clip-path:inset(0 0 0 0)}
-.about-img img{width:100%;height:118%;object-fit:cover;will-change:transform}
-.about p{color:#c8c3be;font-size:14px;margin-bottom:18px;max-width:540px}
-.about .h2{margin:14px 0 26px}
-@media(min-width:900px){.about-grid{grid-template-columns:420px 1fr;gap:90px;align-items:center}}
-/* GALLERY horizontal */
-.hz{height:340vh;position:relative}
-.hz-in{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
-.hz-head{padding:0 22px;margin-bottom:20px;width:min(1100px,100%);margin-left:auto;margin-right:auto}
-.track{display:flex;gap:5vw;padding:0 8vw;will-change:transform;width:max-content;align-items:center}
-.card{flex:none;height:min(62vh,470px);width:auto;aspect-ratio:3/4;overflow:hidden;border-radius:26px;border:1px solid #2c2c2c;background:#111;will-change:transform}
-.card:nth-child(odd){border-radius:999px 999px 26px 26px}
-.card:nth-child(3n){aspect-ratio:4/5}
-.card img{width:130%;max-width:none;height:100%;object-fit:cover;will-change:transform}
-/* PRICES */
-.vh{position:relative;height:62vh;min-height:360px;overflow:hidden}
-.vh img{position:absolute;left:0;top:-15%;width:100%;height:130%;object-fit:cover;will-change:transform}
-.vh::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(8,8,8,.1),var(--bg))}
-.vh .wrap{position:absolute;left:0;right:0;bottom:30px;z-index:2;left:50%;transform:translateX(-50%)}
-.prices{padding:40px 0 110px}
-.pgrid{display:grid;gap:44px}
-.pcol h4{font-family:Cardo,serif;font-weight:400;font-size:22px;color:var(--gold);margin-bottom:6px;font-style:italic}
-.pr{position:relative;display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:19px 0}
-.pr::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:#3d3d3d;transform:scaleX(0);transform-origin:0 50%;transition:transform 1.2s var(--ease);transition-delay:var(--d,0s)}
-.pr.in::after{transform:scaleX(1)}
-.pr .nm{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#bdb8b3;font-weight:400}
-.pr .pc{font-family:Cardo,serif;font-size:32px;color:#fff;white-space:nowrap}
-.pr .pc small{font-size:14px;color:var(--gold);margin-right:6px}
-@media(min-width:900px){.pgrid{grid-template-columns:1fr 1fr;gap:80px}}
-/* LOCATION */
-.loc{padding:110px 0 120px;position:relative}
-.loc-grid{display:grid;gap:36px;align-items:center}
-.addr{font-size:14px;color:#c8c3be;margin:22px 0 28px;line-height:1.9}
-.addr b{display:block;font-family:Cardo,serif;font-weight:400;font-size:26px;color:#fff;margin-bottom:6px}
-.map{position:relative;border-radius:22px;overflow:hidden;border:1px solid #333;aspect-ratio:5/4;background:#e9e9e9;box-shadow:0 30px 80px rgba(0,0,0,.55)}
-.map img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:transform}
-.pin{position:absolute;left:50%;top:57.8%;width:0;height:0}
-.pin::before,.pin::after{content:"";position:absolute;left:-8px;top:-8px;width:16px;height:16px;border-radius:50%;border:2px solid #e8372b;animation:ring 2.4s infinite var(--ease)}
-.pin::after{animation-delay:1.2s}
-@keyframes ring{0%{transform:scale(.4);opacity:.95}100%{transform:scale(6);opacity:0}}
-@media(min-width:900px){.loc-grid{grid-template-columns:1fr 1.25fr;gap:80px}.map{aspect-ratio:6/5}}
+.lead{color:var(--mut);font-size:clamp(14.5px,3.7vw,17px);max-width:60ch}
+.sec{padding:clamp(72px,13vw,132px) 0}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:clamp(26px,5vw,44px)}
+.sec-head .h2{margin-top:12px}
 
-.top{padding-top:max(20px,env(safe-area-inset-top))}
-a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-.dock{position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:40;display:flex;gap:8px;transform:translateY(160%);transition:transform .5s var(--ease)}
-.dock.on{transform:none}
-.dock .chip{flex:1;justify-content:center;padding:15px 10px;background:rgba(14,14,14,.86);box-shadow:0 8px 30px rgba(0,0,0,.5)}
-.dock .chip.solid{background:var(--gold)}
-.foot{padding-bottom:calc(44px + 76px)}
-@media(min-width:900px){.dock{left:auto;right:24px;bottom:24px;width:360px}.foot{padding-bottom:44px}}
-/* CTA */
-.cta{position:relative;height:100vh;height:100svh;min-height:620px;overflow:hidden;display:flex;align-items:flex-end}
-.cta-bg{position:absolute;inset:-8% 0;will-change:transform}
-.cta-bg img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
-.cta::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(to bottom,var(--bg) 0,transparent 22%,transparent 40%,rgba(0,0,0,.85) 100%)}
-.cta .wrap{position:relative;z-index:2;padding-bottom:70px}
-.cta .h2{font-size:clamp(52px,15vw,130px);margin:12px 0 26px}
-.foot{padding:34px 22px 44px;text-align:center;font-size:10.5px;letter-spacing:.32em;text-transform:uppercase;color:#77726e;background:var(--bg)}
-.foot .mark{width:116px;margin:0 auto 16px}
-.foot small{display:block;margin-top:12px;font-size:9.5px;letter-spacing:.5em;color:rgba(216,185,166,.6)}
-@media(min-width:900px){.cta-bg img{object-position:50% 25%}}
-@media(prefers-reduced-motion:reduce){
- html{scroll-behavior:auto}.pf::before{animation:none;opacity:.9}.rv{transition:none;transform:none;opacity:1}.name .ch{animation:none;transform:none}.tag,.hero .chips{animation:none;opacity:1}.pin::before,.pin::after,.cue::after{animation:none}
-}
+/* botões */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:15px 26px;border-radius:999px;border:1px solid var(--line);
+     background:transparent;font-size:12px;letter-spacing:.17em;text-transform:uppercase;font-weight:400;cursor:pointer;
+     transition:background .35s var(--ease),border-color .35s var(--ease),color .35s var(--ease),transform .2s var(--ease)}
+.btn:hover{border-color:var(--gold);color:var(--gold)}
+.btn:active{transform:scale(.98)}
+.btn.pri{background:var(--gold);border-color:var(--gold);color:#140f0c;font-weight:500}
+.btn.pri:hover{background:#e7cdbd;border-color:#e7cdbd;color:#140f0c}
+.btn.sm{padding:11px 18px;font-size:11px}
+.btn[disabled]{opacity:.42;cursor:not-allowed;transform:none}
 
-/* ===== PORTFÓLIO ===== */
-.pf{padding:92px 0 100px;background:#050505;--pw:min(320px,74vw);position:relative;overflow:hidden;isolation:isolate}
-.pf::before{content:'';position:absolute;left:50%;top:56%;width:min(1000px,165vw);aspect-ratio:1/1;transform:translate(-50%,-50%);z-index:-1;pointer-events:none;
-  background:radial-gradient(circle,rgba(226,38,46,.58) 0%,rgba(168,18,30,.34) 30%,rgba(104,10,20,.16) 52%,rgba(40,4,8,.05) 70%,transparent 80%);
+/* barra fixa */
+.bar{position:fixed;inset:0 0 auto;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:16px;
+     padding:11px clamp(16px,4vw,30px);background:rgba(8,8,8,.72);backdrop-filter:blur(14px);border-bottom:1px solid transparent;
+     transform:translateY(-102%);transition:transform .5s var(--ease),border-color .5s var(--ease)}
+.bar.on{transform:none;border-color:var(--line)}
+.bar img{width:40px}
+.bar nav{display:none;gap:30px;font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
+.bar nav a:hover{color:var(--ink)}
+@media(min-width:900px){.bar nav{display:flex}}
+
+/* capa */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 0 clamp(26px,6vw,54px);overflow:hidden}
+.hero-bg{position:absolute;inset:0;z-index:-2}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:52% 18%}
+.hero::after{content:'';position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(180deg,rgba(8,8,8,.62) 0%,rgba(8,8,8,.12) 26%,rgba(8,8,8,.58) 62%,rgba(8,8,8,.96) 100%)}
+.hero-top{position:absolute;top:0;left:0;right:0;display:flex;align-items:flex-start;justify-content:space-between;padding:clamp(16px,4vw,26px)}
+.hero-top img{width:clamp(62px,14vw,86px)}
+.hero-in{width:var(--wrap);margin-inline:auto}
+.hero .h1{margin:10px 0 16px}
+.hero .lead{max-width:34ch}
+.cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:clamp(22px,5vw,30px)}
+.facts{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:clamp(26px,6vw,38px);padding-top:20px;border-top:1px solid rgba(255,255,255,.1);
+       font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--mut)}
+.facts b{color:var(--gold);font-weight:400}
+
+/* serviços */
+.svc-grid{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:720px){.svc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1040px){.svc-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}}
+.svc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;
+     transition:border-color .4s var(--ease),transform .4s var(--ease)}
+.svc:hover{border-color:#3a3433;transform:translateY(-3px)}
+.svc-ph{aspect-ratio:4/3;overflow:hidden;background:#1a1818}
+@media(min-width:1040px){.svc-ph{aspect-ratio:3/4}}
+.svc-ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--ease)}
+.svc:hover .svc-ph img{transform:scale(1.05)}
+.svc-b{padding:18px 18px 20px;display:flex;flex-direction:column;gap:9px;flex:1}
+.svc-b h3{font-family:Cardo,serif;font-weight:400;font-size:21px;line-height:1.2}
+.svc-b p{color:var(--mut);font-size:13.5px;line-height:1.6;flex:1}
+.svc-b .go{align-self:flex-start;margin-top:4px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);border-bottom:1px solid rgba(216,185,166,.35);padding-bottom:3px;cursor:pointer;background:none;border-top:0;border-left:0;border-right:0}
+
+/* agendamento */
+.book{background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 18%,var(--bg2) 82%,var(--bg) 100%)}
+.steps{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+.steps>*,.box{min-width:0}
+@media(min-width:980px){.steps{grid-template-columns:minmax(0,1.25fr) minmax(0,.95fr);align-items:start;gap:18px}}
+.box{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:clamp(16px,3.6vw,24px)}
+.box + .box{margin-top:14px}
+.step-t{display:flex;align-items:center;gap:11px;margin-bottom:14px}
+.step-n{width:25px;height:25px;flex:none;border-radius:50%;border:1px solid var(--gold);color:var(--gold);display:grid;place-items:center;font-size:11.5px}
+.step-t h3{font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:400}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:11px 15px;border-radius:12px;border:1px solid var(--line);background:#191717;cursor:pointer;font-size:13px;text-align:left;
+      transition:border-color .25s var(--ease),background .25s var(--ease),color .25s var(--ease)}
+.chip small{display:block;font-size:11px;color:var(--mut);letter-spacing:.04em;margin-top:2px}
+.chip:hover{border-color:#453e3c}
+.chip[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#140f0c}
+.chip[aria-pressed=true] small{color:#4a362a}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none;scroll-snap-type:x proximity}
+.days::-webkit-scrollbar{display:none}
+.day{flex:none;width:76px;padding:11px 6px;border-radius:14px;border:1px solid var(--line);background:#191717;cursor:pointer;text-align:center;scroll-snap-align:start;
+     transition:border-color .25s var(--ease),background .25s var(--ease),color .25s var(--ease)}
+.day b{display:block;font-family:Cardo,serif;font-size:23px;font-weight:400;line-height:1.1}
+.day span{display:block;font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--mut)}
+.day em{display:block;font-size:9.5px;color:var(--gold);font-style:normal;margin-top:3px}
+.day[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#140f0c}
+.day[aria-pressed=true] span,.day[aria-pressed=true] em{color:#4a362a}
+.hours{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:8px}
+.hour{padding:12px 6px;border-radius:12px;border:1px solid var(--line);background:#191717;cursor:pointer;text-align:center;font-size:14.5px;letter-spacing:.04em;
+      transition:border-color .25s var(--ease),background .25s var(--ease),color .25s var(--ease)}
+.hour:hover{border-color:var(--gold)}
+.hour[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#140f0c;font-weight:500}
+.fld{margin-bottom:13px}
+.fld label{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);margin-bottom:7px}
+.fld input,.fld textarea{width:100%;background:#191717;border:1px solid var(--line);border-radius:12px;padding:13px 14px;font-size:15px;line-height:1.5}
+.fld input:focus,.fld textarea:focus{border-color:var(--gold);outline:none}
+.fld textarea{resize:vertical;min-height:74px}
+.sum{display:grid;gap:7px;font-size:13.5px;color:var(--mut);margin:4px 0 16px;padding:14px;border-radius:14px;background:#191717;border:1px dashed var(--line)}
+.sum div{display:flex;justify-content:space-between;gap:14px}
+.sum b{color:var(--ink);font-weight:400;text-align:right}
+.msg{font-size:13.5px;line-height:1.55;margin-top:12px;padding:12px 14px;border-radius:12px;display:none}
+.msg.on{display:block}
+.msg.err{background:rgba(180,60,55,.14);border:1px solid rgba(214,80,70,.35);color:#f0b7b2}
+.msg.ok{background:rgba(120,170,120,.12);border:1px solid rgba(130,190,130,.3);color:#bfe3bf}
+.msg.wait{background:#191717;border:1px solid var(--line);color:var(--mut)}
+.done{text-align:center;padding:clamp(20px,5vw,34px) 18px}
+.done .tick{width:56px;height:56px;margin:0 auto 16px;border-radius:50%;border:1px solid var(--gold);display:grid;place-items:center;color:var(--gold);font-size:25px}
+.done h3{font-family:Cardo,serif;font-weight:400;font-size:clamp(23px,6vw,32px);margin-bottom:8px}
+.done p{color:var(--mut);font-size:14.5px;max-width:46ch;margin:0 auto 20px}
+.hint{font-size:12px;color:var(--mut);margin-top:10px;line-height:1.55}
+
+/* portfólio */
+.pf{position:relative;overflow:hidden;isolation:isolate;background:#050505;--pw:min(320px,74vw);padding:clamp(76px,13vw,120px) 0}
+.pf::before{content:'';position:absolute;left:50%;top:58%;width:min(1000px,165vw);aspect-ratio:1/1;transform:translate(-50%,-50%);z-index:-1;pointer-events:none;
+  background:radial-gradient(circle,rgba(226,38,46,.55) 0%,rgba(168,18,30,.32) 30%,rgba(104,10,20,.15) 52%,rgba(40,4,8,.05) 70%,transparent 80%);
   filter:blur(34px);animation:pfGlow 7.5s ease-in-out infinite alternate}
 .pf::after{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;
-  background:linear-gradient(to bottom,var(--bg) 0%,rgba(8,8,8,0) 22%,rgba(8,8,8,0) 78%,var(--bg) 100%)}
-@keyframes pfGlow{from{opacity:.7;transform:translate(-50%,-50%) scale(.94)}to{opacity:1;transform:translate(-50%,-50%) scale(1.08)}}
-.pf-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:26px}
-.pf-count{font-size:10.5px;letter-spacing:.3em;color:var(--mut);white-space:nowrap;padding-bottom:8px}
-.pf-count b{color:var(--gold);font-weight:500}
-.pf-track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;-ms-overflow-style:none;padding:8px calc(50% - var(--pw)/2);-webkit-overflow-scrolling:touch}
+  background:linear-gradient(to bottom,var(--bg) 0%,rgba(8,8,8,0) 20%,rgba(8,8,8,0) 80%,var(--bg) 100%)}
+@keyframes pfGlow{from{opacity:.68;transform:translate(-50%,-50%) scale(.94)}to{opacity:1;transform:translate(-50%,-50%) scale(1.08)}}
+.pf-count{font-size:10.5px;letter-spacing:.3em;color:var(--mut)}
+.pf-count b{color:var(--gold);font-weight:400}
+.pf-track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;
+          padding:8px calc(50% - var(--pw)/2);-webkit-overflow-scrolling:touch}
 .pf-track::-webkit-scrollbar{display:none}
-.pf-slide{flex:0 0 var(--pw);scroll-snap-align:center;aspect-ratio:3/4;border-radius:20px;overflow:hidden;background:#121212;opacity:.4;transform:scale(.9);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.pf-slide{flex:0 0 var(--pw);scroll-snap-align:center;aspect-ratio:3/4;border-radius:20px;overflow:hidden;background:#121212;opacity:.4;transform:scale(.9);
+          transition:opacity .7s var(--ease),transform .7s var(--ease)}
 .pf-slide.on{opacity:1;transform:scale(1);box-shadow:0 26px 70px rgba(214,30,40,.42),0 0 0 1px rgba(255,255,255,.06)}
-.pf-slide img{width:100%;height:100%;object-fit:cover;display:block}
-.pf-dots{display:flex;gap:6px;justify-content:center;align-items:center;margin-top:24px;flex-wrap:wrap;padding:0 22px}
+.pf-slide img{width:100%;height:100%;object-fit:cover}
+.pf-dots{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:22px;padding:0 22px}
 .pf-dot{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.2);border:0;padding:0;cursor:pointer;transition:background .4s var(--ease),width .4s var(--ease)}
 .pf-dot.on{background:var(--gold);width:18px;border-radius:3px}
-@media(min-width:900px){.pf{--pw:min(340px,26vw)}.pf{padding:120px 0 130px}}
+
+/* sobre */
+.about-grid{display:grid;gap:clamp(26px,5vw,60px);align-items:center}
+@media(min-width:900px){.about-grid{grid-template-columns:minmax(0,.85fr) minmax(0,1fr)}}
+.about-ph{border-radius:999px 999px var(--r) var(--r);overflow:hidden;aspect-ratio:3/4;background:#161414}
+.about-ph img{width:100%;height:100%;object-fit:cover}
+.about-tx p{color:var(--mut);margin-top:14px;font-size:15px}
+.about-tx p:first-of-type{margin-top:18px}
+
+/* valores */
+.price-wrap{display:grid;gap:14px}
+@media(min-width:860px){.price-wrap{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}}
+.price-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:clamp(20px,4vw,30px)}
+.price-card h3{font-family:Cardo,serif;font-weight:400;font-size:clamp(20px,4.6vw,26px);color:var(--gold);margin-bottom:16px}
+.price-row{display:flex;align-items:baseline;gap:10px;padding:11px 0;border-bottom:1px dashed rgba(255,255,255,.08);font-size:14.5px}
+.price-row:last-child{border-bottom:0}
+.price-row i{flex:1;height:1px;background:rgba(255,255,255,.12);font-style:normal}
+.price-row b{font-weight:400;color:var(--gold);white-space:nowrap}
+.price-note{font-size:12.5px;color:var(--mut);margin-top:16px}
+
+/* local */
+.local{display:grid;gap:18px;align-items:center}
+@media(min-width:900px){.local{grid-template-columns:repeat(2,minmax(0,1fr));gap:34px}}
+.map{border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:#141313}
+.map img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3}
+.addr{font-size:15px;color:var(--mut);margin:14px 0 20px;line-height:1.75}
+.addr b{color:var(--ink);font-weight:400}
+.open{display:grid;gap:7px;margin:18px 0 22px;font-size:13.5px;max-width:320px}
+.open div{display:flex;justify-content:space-between;gap:12px;color:var(--mut)}
+.open b{color:var(--ink);font-weight:400}
+
+/* rodapé */
+.foot{padding:clamp(54px,9vw,78px) 0 calc(104px + env(safe-area-inset-bottom));text-align:center;border-top:1px solid var(--line)}
+.foot img{width:112px;margin:0 auto 18px}
+.foot p{font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:#77726e;line-height:2}
+.foot .soc{display:flex;gap:10px;justify-content:center;margin:22px 0 10px}
+
+/* barra flutuante */
+.dock{position:fixed;left:50%;transform:translate(-50%,160%);bottom:calc(14px + env(safe-area-inset-bottom));z-index:55;display:flex;gap:8px;
+      padding:7px;border-radius:999px;background:rgba(14,13,13,.82);backdrop-filter:blur(14px);border:1px solid var(--line);
+      transition:transform .55s var(--ease)}
+.dock.on{transform:translate(-50%,0)}
+.dock .btn{padding:12px 20px;font-size:11px}
+
+/* revelações */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+  .rv{opacity:1;transform:none}
+  .pf::before{animation:none;opacity:.9}
+}
 </style>
 </head>
 <body>
-<div id="pbar"></div>
-<nav class="dock" id="dock" aria-label="Atalhos"></nav>
 
-<!-- HERO -->
-<section class="hero" id="hero">
-  <div class="hero-bg"><img data-photo="hero" fetchpriority="high" decoding="async" width="866" height="1300" src="/assets/img/hero.webp" alt="Raiane Dias, nail designer"></div>
-  <div class="hero-shade"></div>
-  <div class="top"><div class="mark"><img src="/assets/img/logo-rd2.webp" alt="Espaço RD"></div></div>
-  <div class="hero-txt" id="heroTxt">
-    <p class="eyebrow">nail designer</p>
-    <h1 class="name" aria-label="Raiane Dias"><span class="ln" data-split>Raiane</span><span class="ln" data-split>Dias</span></h1>
-    <p class="tag">2009, o ano onde marquei meu destino, rumo ao extraordinário.</p>
-  </div>
-  <div class="cue">role</div>
-</section>
+<header class="bar" id="bar">
+  <a href="#topo" aria-label="Início"><img src="/assets/img/logo-rd2.webp" alt="Espaço RD" width="40"></a>
+  <nav>
+    <a href="#servicos">Serviços</a>
+    <a href="#agendar">Agendar</a>
+    <a href="#portfolio">Portfólio</a>
+    <a href="#valores">Valores</a>
+    <a href="#local">Local</a>
+  </nav>
+  <a class="btn pri sm" href="#agendar">Agendar</a>
+</header>
 
-<!-- SERVIÇOS (imagens trocam conforme o scroll) -->
-<section class="svcs" id="svcs">
-  <div class="svcs-in">
-    <div class="svcs-head"><span class="kicker">Tipos de serviços</span><span class="count"><b id="sn">01</b> / 04</span></div>
-    <div class="svcs-mid"><div class="arch" id="arch">
-      <div class="lay"><img data-photo="svc1" src="/assets/img/svc1.webp" alt="Banho de gel" loading="lazy" decoding="async"></div>
-      <div class="lay"><img data-photo="svc2" src="/assets/img/svc2.webp" alt="Alongamento simples" loading="lazy" decoding="async"></div>
-      <div class="lay"><img data-photo="svc3" src="/assets/img/svc3.webp" alt="Alongamento decorado" loading="lazy" decoding="async"></div>
-      <div class="lay"><img data-photo="svc4" src="/assets/img/svc4.webp" alt="Alongamento extremo" loading="lazy" decoding="async"></div>
-    </div></div>
-    <div class="svcs-txt" id="stxt">
-      <article class="st on"><h3>Banho de Gel</h3><p>Perfeito para quem deseja unhas mais resistentes, com brilho natural e que dispensem retoques frequentes. Uma excelente alternativa para quem quer praticidade no dia a dia, sem se preocupar com esmaltes descascados.</p></article>
-      <article class="st"><h3>Alongamento Simples</h3><p>Uma técnica que alonga e fortalece as unhas de forma prática e natural. Feito com gel ou acrílico, proporciona unhas mais longas, resistentes e com acabamento discreto, ideal para um visual elegante e clean.</p></article>
-      <article class="st"><h3>Alongamento Decorado</h3><p>Une unhas longas e resistentes a designs personalizados, como nail art, pedrarias e glitter. Ideal para quem deseja destacar as unhas com criatividade e sofisticação.</p></article>
-      <article class="st"><h3>Alongamento Extremo</h3><p>Para unhas superlongas e marcantes, ideal para quem busca um visual ousado e artístico, com formatos diferenciados e decorações elaboradas.</p></article>
+<!-- CAPA -->
+<section class="hero" id="topo">
+  <div class="hero-bg"><img data-photo="hero" src="/assets/img/hero.webp" alt="Raiane Dias, nail designer" fetchpriority="high" width="866" height="1300"></div>
+  <div class="hero-top"><img src="/assets/img/logo-rd2.webp" alt="Espaço RD"></div>
+  <div class="hero-in">
+    <span class="kicker">Nail designer · desde 2009</span>
+    <h1 class="h1 serif">Raiane<br>Dias</h1>
+    <p class="lead">Unhas feitas à mão, com calma e técnica, no seu horário — em Samambaia, DF.</p>
+    <div class="cta-row">
+      <a class="btn pri" href="#agendar">Ver horários livres</a>
+      <a class="btn" id="waHero" href="#agendar">WhatsApp</a>
     </div>
-    <div class="sbar"><i id="sbar"></i></div>
-  </div>
-</section>
-
-<!-- SOBRE -->
-<section class="about" id="about">
-  <div class="ghost" id="ghost">sobre</div>
-  <div class="wrap about-grid">
-    <div class="rv-clip"><div class="about-img" id="aboutImg"><img data-photo="about" src="/assets/img/about.webp" alt="Raiane Dias" id="aboutPh" loading="lazy" decoding="async"></div></div>
-    <div>
-      <span class="kicker rv">um pouco de mim</span>
-      <h2 class="h2 rv" style="--d:.08s">Prazer,<br><i>Raiane.</i></h2>
-      <p class="rv" style="--d:.16s">Manicure desde 2009 e nail designer desde 2020. Natural de Colinas do Tocantins e moradora do Distrito Federal, minha paixão pela arte das unhas começou ainda jovem e, ao longo dos anos, fui me aprimorando para oferecer o melhor serviço possível às minhas clientes.</p>
-      <p class="rv" style="--d:.24s">Meu trabalho vai além de cuidar das unhas. Crio designs personalizados que realçam a beleza de cada cliente, com resultados duradouros que aumentam a autoestima. Meu estúdio é um lugar onde cada detalhe é pensado com carinho, para que cada pessoa se sinta especial e bem cuidada.</p>
-      <p class="rv" style="--d:.32s">Minhas especialidades incluem alongamentos, banho de gel e decorações exclusivas, sempre com foco na saúde das unhas e na qualidade do serviço.</p>
+    <div class="facts">
+      <span><b>Terça</b> a <b>sábado</b></span>
+      <span>Hora marcada</span>
+      <span>QN 204 · Samambaia</span>
     </div>
   </div>
 </section>
 
-<!-- GALERIA horizontal -->
-<section class="hz" id="hz">
-  <div class="hz-in">
-    <div class="hz-head"><span class="kicker">Trabalhos</span><h2 class="h2" style="margin-top:10px">Cada unha, <i>uma obra.</i></h2></div>
-    <div class="track" id="track">
-      <div class="card"><img data-photo="svc3" src="/assets/img/svc3.webp" alt="" loading="eager" decoding="async"></div>
-      <div class="card"><img data-photo="svc4" src="/assets/img/svc4.webp" alt="" loading="eager" decoding="async"></div>
-      <div class="card"><img data-photo="aboutNails" src="/assets/img/aboutNails.webp" alt="" loading="eager" decoding="async"></div>
-      <div class="card"><img data-photo="pricesHeader" src="/assets/img/pricesHeader.webp" alt="" loading="eager" decoding="async"></div>
-      <div class="card"><img data-photo="svc1" src="/assets/img/svc1.webp" alt="" loading="eager" decoding="async"></div>
-      <div class="card"><img data-photo="svc2" src="/assets/img/svc2.webp" alt="" loading="eager" decoding="async"></div>
+<!-- SERVIÇOS -->
+<section class="sec" id="servicos">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><span class="kicker">O que eu faço</span><h2 class="h2">Serviços <i>do estúdio</i></h2></div>
+    </div>
+    <div class="svc-grid" id="svcGrid">
+      <article class="svc rv">
+        <div class="svc-ph"><img data-photo="svc1" src="/assets/img/svc1.webp" alt="Banho de gel" loading="lazy"></div>
+        <div class="svc-b"><h3>Banho de Gel</h3><p>Perfeito para quem deseja unhas mais resistentes, com brilho natural e que dispensem retoques frequentes.</p><button class="go" data-agendar="banho">Agendar este →</button></div>
+      </article>
+      <article class="svc rv">
+        <div class="svc-ph"><img data-photo="svc2" src="/assets/img/svc2.webp" alt="Alongamento simples" loading="lazy"></div>
+        <div class="svc-b"><h3>Alongamento Simples</h3><p>Alonga e fortalece as unhas de forma natural, com acabamento discreto e elegante.</p><button class="go" data-agendar="simples">Agendar este →</button></div>
+      </article>
+      <article class="svc rv">
+        <div class="svc-ph"><img data-photo="svc3" src="/assets/img/svc3.webp" alt="Alongamento decorado" loading="lazy"></div>
+        <div class="svc-b"><h3>Alongamento Decorado</h3><p>Unhas longas com nail art, pedrarias e glitter — criatividade e sofisticação em cada detalhe.</p><button class="go" data-agendar="decorado">Agendar este →</button></div>
+      </article>
+      <article class="svc rv">
+        <div class="svc-ph"><img data-photo="svc4" src="/assets/img/svc4.webp" alt="Alongamento extremo" loading="lazy"></div>
+        <div class="svc-b"><h3>Alongamento Extremo</h3><p>Para unhas superlongas e marcantes, com formatos diferenciados e decorações elaboradas.</p><button class="go" data-agendar="extremo">Agendar este →</button></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- AGENDAMENTO -->
+<section class="sec book" id="agendar">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><span class="kicker">Agende em 1 minuto</span><h2 class="h2">Escolha <i>seu horário.</i></h2></div>
+      <p class="lead" style="max-width:34ch">Veja os horários livres de terça a sábado e reserve o seu. Eu confirmo com você pelo WhatsApp.</p>
+    </div>
+
+    <div id="bookApp">
+      <div class="steps">
+        <div>
+          <div class="box rv">
+            <div class="step-t"><span class="step-n">1</span><h3>Serviço</h3></div>
+            <div class="chips" id="svcChips"><p class="hint">Carregando serviços…</p></div>
+          </div>
+          <div class="box rv">
+            <div class="step-t"><span class="step-n">2</span><h3>Dia</h3></div>
+            <div class="days" id="dayStrip"><p class="hint">Carregando a agenda…</p></div>
+            <p class="hint" id="dayHint">Atendimento de terça a sábado.</p>
+          </div>
+          <div class="box rv">
+            <div class="step-t"><span class="step-n">3</span><h3>Horário</h3></div>
+            <div class="hours" id="hourGrid"></div>
+            <p class="hint" id="hourHint">Escolha um dia para ver os horários.</p>
+          </div>
+        </div>
+
+        <div class="box rv" id="formBox">
+          <div class="step-t"><span class="step-n">4</span><h3>Seus dados</h3></div>
+          <div class="sum" id="sum">
+            <div><span>Serviço</span><b id="sSvc">—</b></div>
+            <div><span>Dia</span><b id="sDay">—</b></div>
+            <div><span>Horário</span><b id="sHour">—</b></div>
+            <div><span>Duração</span><b id="sDur">—</b></div>
+          </div>
+          <div class="fld"><label for="fNome">Seu nome</label><input id="fNome" autocomplete="name" placeholder="Como posso te chamar?"></div>
+          <div class="fld"><label for="fTel">Seu WhatsApp</label><input id="fTel" inputmode="numeric" autocomplete="tel" placeholder="(61) 90000-0000"></div>
+          <div class="fld"><label for="fObs">Alguma observação? (opcional)</label><textarea id="fObs" rows="2" placeholder="Ex.: quero um tom nude, tenho alergia a…"></textarea></div>
+          <button class="btn pri" id="bGo" style="width:100%" disabled>Reservar e confirmar no WhatsApp</button>
+          <p class="hint">Ao reservar, abro o WhatsApp com a mensagem pronta. Seu horário fica guardado como <b>pedido</b> até eu confirmar por lá.</p>
+          <div class="msg" id="bMsg"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="box done rv" id="bookDone" hidden>
+      <div class="tick">✓</div>
+      <h3 class="serif">Horário reservado!</h3>
+      <p id="doneTxt">—</p>
+      <a class="btn pri" id="doneWa" href="#" target="_blank" rel="noopener">Confirmar no WhatsApp</a>
+      <p class="hint" style="margin-top:14px">Se o WhatsApp não abrir sozinho, toque no botão acima.</p>
+      <p class="hint"><button class="go" id="bAgain" style="color:var(--gold);background:none;border:0;cursor:pointer">Marcar outro horário</button></p>
     </div>
   </div>
 </section>
 
 <!-- PORTFÓLIO -->
 <section class="pf" id="portfolio">
-  <div class="wrap pf-head">
-    <div><span class="kicker">Portfólio</span><h2 class="h2" style="margin-top:10px">Feito <i>à mão.</i></h2></div>
+  <div class="wrap sec-head rv" style="margin-bottom:26px">
+    <div><span class="kicker">Portfólio</span><h2 class="h2">Feito <i>à mão.</i></h2></div>
     <span class="pf-count"><b id="pfN">01</b> / 18</span>
   </div>
-  <div class="pf-track" id="pfTrack">
-      <div class="pf-slide"><img src="/assets/img/pf/p01.webp" alt="Unhas feitas por Raiane Dias — trabalho 1" width="780" height="1040" loading="eager" decoding="async"></div>
-      <div class="pf-slide"><img src="/assets/img/pf/p02.webp" alt="Unhas feitas por Raiane Dias — trabalho 2" width="780" height="1040" loading="eager" decoding="async"></div>
-      <div class="pf-slide"><img src="/assets/img/pf/p03.webp" alt="Unhas feitas por Raiane Dias — trabalho 3" width="780" height="1040" loading="lazy" decoding="async"></div>
-      <div class="pf-slide"><img src="/assets/img/pf/p04.webp" alt="Unhas feitas por Raiane Dias — trabalho 4" width="780" height="1040" loading="lazy" decoding="async"></div>
-      <div class="pf-slide"><img src="/assets/img/pf/p05.webp" alt="Unhas feitas por Raiane Dias — trabalho 5" width="780" height="1040" loading="lazy" decoding="async"></div>
-      <div class="pf-slide"><img src="/assets/img/pf/p06.webp" alt="Unhas feitas por Raiane Dias — trabalho 6" width="780" height="1040" loading="lazy" decoding="async"></div>
-      <div class="pf-slide"><img src="/assets/img/pf/p07.webp" alt="Unhas feitas por Raiane Dias — trabalho 7" width="780" height="1040" loading="lazy" decoding="async"></div>
-      <div class="pf-slide"><img src="/assets/img/pf/p08.webp" alt="Unhas feitas por Raiane Dias — trabalho 8" width="780" height="1040" loading="lazy" decoding="async"></div>
-      <div class="pf-slide"><img src="/assets/img/pf/p09.webp" alt="Unhas feitas por Raiane Dias — trabalho 9" width="780" height="1040" loading="lazy" decoding="async"></div>
-      <div class="pf-slide"><img src="/assets/img/pf/p10.webp" alt="Unhas feitas por Raiane Dias — trabalho 10" width="780" height="1040" loading="lazy" decoding="async"></div>
-      <div class="pf-slide"><img src="/assets/img/pf/p11.webp" alt="Unhas feitas por Raiane Dias — trabalho 11" width="780" height="1040" loading="lazy" decoding="async"></div>
-      <div class="pf-slide"><img src="/assets/img/pf/p12.webp" alt="Unhas feitas por Raiane Dias — trabalho 12" width="780" height="1040" loading="lazy" decoding="async"></div>
-      <div class="pf-slide"><img src="/assets/img/pf/p13.webp" alt="Unhas feitas por Raiane Dias — trabalho 13" width="780" height="1040" loading="lazy" decoding="async"></div>
-      <div class="pf-slide"><img src="/assets/img/pf/p14.webp" alt="Unhas feitas por Raiane Dias — trabalho 14" width="780" height="1040" loading="lazy" decoding="async"></div>
-      <div class="pf-slide"><img src="/assets/img/pf/p15.webp" alt="Unhas feitas por Raiane Dias — trabalho 15" width="780" height="1040" loading="lazy" decoding="async"></div>
-      <div class="pf-slide"><img src="/assets/img/pf/p16.webp" alt="Unhas feitas por Raiane Dias — trabalho 16" width="780" height="1040" loading="lazy" decoding="async"></div>
-      <div class="pf-slide"><img src="/assets/img/pf/p17.webp" alt="Unhas feitas por Raiane Dias — trabalho 17" width="780" height="1040" loading="lazy" decoding="async"></div>
-      <div class="pf-slide"><img src="/assets/img/pf/p18.webp" alt="Unhas feitas por Raiane Dias — trabalho 18" width="780" height="1040" loading="lazy" decoding="async"></div>
-  </div>
+  <div class="pf-track" id="pfTrack"></div>
   <div class="pf-dots" id="pfDots"></div>
 </section>
 
-<!-- VALORES -->
-<section id="valores">
-  <div class="vh"><img data-photo="pricesHeader" src="/assets/img/pricesHeader.webp" alt="" id="vhImg" loading="lazy" decoding="async">
-    <div class="wrap"><span class="kicker">tabela de</span><h2 class="h2" style="margin-top:8px">Valores</h2></div>
-  </div>
-  <div class="prices"><div class="wrap pgrid" id="pgrid"></div></div>
-</section>
-
-<!-- LOCALIZAÇÃO -->
-<section class="loc" id="local">
-  <div class="wrap loc-grid">
-    <div>
-      <span class="kicker rv">Como chegar</span>
-      <h2 class="h2 rv" style="--d:.08s;margin-top:12px">Onde <i>estamos</i></h2>
-      <p class="addr rv" style="--d:.16s"><b>Studio Raiane Dias</b>QN 204 Sl 104 · Samambaia<br>Brasília – DF · CEP 72316-072</p>
-      <div class="chips rv" style="--d:.24s" id="locChips"></div>
+<!-- SOBRE -->
+<section class="sec" id="sobre">
+  <div class="wrap about-grid">
+    <div class="about-ph rv"><img data-photo="about" src="/assets/img/about.webp" alt="Raiane Dias no estúdio" loading="lazy"></div>
+    <div class="about-tx">
+      <span class="kicker rv">Um pouco de mim</span>
+      <h2 class="h2 rv" style="margin-top:10px">Técnica, carinho <i>e tempo.</i></h2>
+      <p class="rv">Sou a Raiane, nail designer há mais de uma década. Meu trabalho é unir técnica e delicadeza para criar unhas bonitas e saudáveis, com resultados que duram.</p>
+      <p class="rv">No estúdio cada detalhe é pensado com cuidado, para que cada pessoa se sinta especial e bem cuidada — do primeiro café até o acabamento final.</p>
+      <p class="rv">Minhas especialidades são alongamentos, banho de gel e decorações exclusivas, sempre com foco na saúde das unhas.</p>
     </div>
-    <a class="map rv" id="mapBox" style="--d:.1s" target="_blank" rel="noopener" aria-label="Abrir a localização no Google Maps">
-      <img src="/assets/img/map.webp" alt="Mapa mostrando o Studio Raiane Dias em Samambaia, DF" id="mapImg" loading="lazy" decoding="async">
-      <span class="pin"></span>
-    </a>
   </div>
 </section>
 
-<!-- CTA FINAL -->
-<section class="cta" id="cta">
-  <div class="cta-bg" id="ctaBg"><img data-photo="cta" src="/assets/img/cta.webp" alt="" loading="lazy" decoding="async"></div>
+<!-- VALORES -->
+<section class="sec" id="valores">
   <div class="wrap">
-    <span class="kicker rv">agenda aberta</span>
-    <h2 class="h2 rv" style="--d:.08s">Agende seu<br><i>horário</i></h2>
-    <div class="chips rv" style="--d:.2s" id="ctaChips"></div>
+    <div class="sec-head rv">
+      <div><span class="kicker">Valores</span><h2 class="h2">Tabela <i>de serviços</i></h2></div>
+      <a class="btn sm" href="#agendar">Agendar horário</a>
+    </div>
+    <div class="price-wrap" id="priceWrap"></div>
+    <p class="price-note rv">Os valores podem variar conforme o tamanho da unha e a decoração escolhida. Qualquer dúvida, é só me chamar.</p>
   </div>
 </section>
-<footer class="foot"><div class="mark"><img src="/assets/img/logo-rd2.webp" alt="Espaço RD"></div>Espaço RD · Raiane Dias · Nails Designer<small>Samambaia · DF</small></footer>
+
+<!-- LOCAL -->
+<section class="sec" id="local">
+  <div class="wrap local">
+    <div class="map rv"><img src="/assets/img/map.webp" alt="Mapa do estúdio em Samambaia" loading="lazy"></div>
+    <div>
+      <span class="kicker rv">Onde fica</span>
+      <h2 class="h2 rv" style="margin-top:10px">Studio <i>Raiane Dias</i></h2>
+      <p class="addr rv"><b>QN 204, Sala 104</b><br>Samambaia · Brasília — DF<br>CEP 72316-072</p>
+      <div class="open rv">
+        <div><span>Terça a quinta</span><b>09:00 — 18:00</b></div>
+        <div><span>Sexta</span><b>09:00 — 19:00</b></div>
+        <div><span>Sábado</span><b>08:00 — 17:00</b></div>
+        <div><span>Domingo e segunda</span><b>Fechado</b></div>
+      </div>
+      <div class="cta-row rv" style="margin-top:0">
+        <a class="btn pri" id="bRota" href="#" target="_blank" rel="noopener">Traçar rota</a>
+        <a class="btn" id="bIg2" href="#" target="_blank" rel="noopener">Instagram</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <img src="/assets/img/logo-rd2.webp" alt="Espaço RD" loading="lazy">
+  <p>Espaço RD · Raiane Dias · Nails Designer</p>
+  <p style="color:rgba(216,185,166,.6)">Samambaia · DF</p>
+  <div class="soc">
+    <a class="btn sm" id="bIg3" href="#" target="_blank" rel="noopener">Instagram</a>
+    <a class="btn sm" id="bWa3" href="#agendar">WhatsApp</a>
+  </div>
+</footer>
+
+<nav class="dock" id="dock" aria-label="Atalhos">
+  <a class="btn pri" href="#agendar">Agendar</a>
+  <a class="btn" id="bWaDock" href="#agendar">WhatsApp</a>
+</nav>
 
 <script src="/config.js"></script>
 <script>
-var ENDERECO=SITE.endereco;
 (function(){
-var $=function(s,c){return (c||document).querySelector(s)}, $$=function(s,c){return [].slice.call((c||document).querySelectorAll(s))};
-var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-var q=encodeURIComponent(ENDERECO);
-var mapsUrl='https://www.google.com/maps/search/?api=1&query='+q, rotaUrl='https://www.google.com/maps/dir/?api=1&destination='+q;
-$('#mapBox').href=mapsUrl;
+"use strict";
+var $=function(s,r){return (r||document).querySelector(s)};
+var $$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+var SITE=window.SITE||{};
+var PREVIEW=/[?&]preview=1/.test(location.search);
+var CACHE='rd-content-v2';
 
-/* links */
-function chip(href,txt,solid){return '<a class="chip'+(solid?' solid':'')+'" href="'+href+'" target="_blank" rel="noopener">'+txt+'</a>'}
-var wa='',ig='';
+/* ---------- conteúdo editável (painel) ---------- */
+function setPhoto(slot,url){ if(!url) return; $$('[data-photo="'+slot+'"]').forEach(function(img){ if(img.src!==url) img.src=url }) }
+
+function linkWa(texto){
+  var n=(SITE.links&&SITE.links.whatsapp||'').replace(/\D/g,'');
+  if(!n) return '';
+  return 'https://wa.me/'+n+(texto?'?text='+encodeURIComponent(texto):'');
+}
+function linkIg(){ var u=(SITE.links&&SITE.links.instagram||'').replace(/^@/,''); return u?'https://instagram.com/'+u:'' }
+function linkRota(){ return 'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(SITE.endereco||'Samambaia, Brasília - DF') }
+
 function buildLinks(){
-  var L=SITE.links||{};
-  wa=L.whatsapp?'https://wa.me/'+String(L.whatsapp).replace(/\D/g,'')+'?text='+encodeURIComponent('Olá, Raiane! Gostaria de agendar um horário.'):'';
-  ig=L.instagram?'https://instagram.com/'+String(L.instagram).replace(/^@/,''):'';
-  $('#ctaChips').innerHTML=(wa?chip(wa,'Agendar pelo WhatsApp',true):'')+(ig?chip(ig,'Instagram'):'')+chip(rotaUrl,'Traçar rota',!wa);
-  $('#dock').innerHTML=(wa?chip(wa,'Agendar',true):'')+chip(rotaUrl,'Como chegar',!wa)+(ig&&!wa?chip(ig,'Instagram'):'');
-  $('#locChips').innerHTML=chip(rotaUrl,'Traçar rota',true)+chip(mapsUrl,'Abrir no Maps');
-}
-buildLinks();
-
-/* split do nome */
-$$('[data-split]').forEach(function(el,li){var t=el.textContent;el.textContent='';el.setAttribute('aria-hidden','true');t.split('').forEach(function(c,i){var s=document.createElement('span');s.className='ch';s.style.setProperty('--i',i+li*6);s.textContent=c;el.appendChild(s)})});
-
-/* preços */
-function fmt(n){return n.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})}
-function buildPrices(){
-  $('#pgrid').innerHTML=['esq','dir'].map(function(k){var g=SITE.precos[k];return '<div class="pcol"><h4 class="rv">'+g.t+'</h4>'+g.r.map(function(r,i){return '<div class="pr" style="--d:'+(i*.07)+'s"><span class="nm">'+r[0]+'</span><span class="pc"><small>R$</small><b data-v="'+r[1]+'">'+fmt(r[1])+'</b></span></div>'}).join('')+'</div>'}).join('');
-  if(typeof io!=='undefined'&&io) $$('#pgrid .rv, #pgrid .pr').forEach(function(el){io.observe(el)});
-}
-function buildServices(){
-  var L=SITE.servicos||[],arts=$$('.st'),imgs=$$('.lay img');
-  arts.forEach(function(a,i){ var v=L[i]; if(!v) return;
-    var h=a.querySelector('h3'),p=a.querySelector('p');
-    if(h&&v.t) h.textContent=v.t;
-    if(p&&v.d) p.textContent=v.d;
-    if(imgs[i]&&v.t) imgs[i].alt=v.t;
+  var wa=linkWa('Olá, Raiane! Gostaria de agendar um horário.'), ig=linkIg();
+  [['#waHero',wa],['#bWaDock',wa],['#bWa3',wa],['#bIg2',ig],['#bIg3',ig],['#bRota',linkRota()]].forEach(function(p){
+    var el=$(p[0]); if(!el) return;
+    if(p[1]){ el.href=p[1]; el.hidden=false; el.target='_blank'; el.rel='noopener' }
+    else { el.hidden=true }
   });
 }
-buildPrices();
-buildServices();
-
-/* reveal + contagem */
-function countUp(b){var v=parseFloat(b.dataset.v),t0=performance.now(),d=1100;(function f(t){var p=Math.min(1,(t-t0)/d),e=1-Math.pow(1-p,3);b.textContent=fmt(v*e);if(p<1)requestAnimationFrame(f)})(t0)}
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');var b=$('b[data-v]',e.target);if(b&&!reduce)countUp(b);io.unobserve(e.target)}})},{threshold:.18,rootMargin:'0px 0px -6% 0px'});
-$$('.rv,.pr,.rv-clip').forEach(function(el){io.observe(el)});
-
-/* motor de scroll */
-var vh=innerHeight,vw=innerWidth;
-var clamp=function(v,a,b){return Math.min(b===undefined?1:b,Math.max(a===undefined?0:a,v))};
-var hero=$('#hero'),heroBg=$('.hero-bg'),heroTxt=$('#heroTxt'),pbar=$('#pbar');
-var svcs=$('#svcs'),lays=$$('.lay'),limgs=$$('.lay img'),sts=$$('.st'),sn=$('#sn'),sbar=$('#sbar');
-var about=$('#about'),ghost=$('#ghost'),aboutPh=$('#aboutPh');
-var hz=$('#hz'),track=$('#track'),cards=$$('.card');
-var vhEl=$('.vh'),vhImg=$('#vhImg');
-var mapBox=$('#mapBox'),mapImg=$('#mapImg');
-var cta=$('#cta'),ctaBg=$('#ctaBg');
-var curSvc=-1,dock=$('#dock');
-function secProg(el){var r=el.getBoundingClientRect();return clamp(-r.top/(r.height-vh))}
-function pass(el){var r=el.getBoundingClientRect();return clamp((vh-r.top)/(vh+r.height))}
-function frame(){
-  var y=window.scrollY||0, doc=document.documentElement.scrollHeight-vh;
-  pbar.style.transform='scaleX('+(doc>0?y/doc:0)+')';
-  var cr=cta.getBoundingClientRect();var sr=svcs.getBoundingClientRect(),inSv=sr.top<vh*.5&&sr.bottom>vh*.5;dock.classList.toggle('on',y>vh*.35&&cr.top>vh*.45&&!inSv);
-  if(reduce) return;
-  /* hero */
-  var hp=clamp(y/vh);
-  heroBg.style.transform='translate3d(0,'+(hp*vh*.22)+'px,0) scale('+(1+hp*.12)+')';
-  heroTxt.style.transform='translate3d(0,'+(-hp*60)+'px,0)';heroTxt.style.opacity=1-hp*1.25;
-  /* serviços: revela cada foto de baixo para cima */
-  var p=secProg(svcs), u=p*4;
-  for(var k=1;k<4;k++){var r=clamp((u-(k-1)-.35)/.65);r=r<.5?2*r*r:1-Math.pow(-2*r+2,2)/2;lays[k].style.clipPath='inset('+((1-r)*100)+'% 0 0 0)';limgs[k].style.transform='scale('+(1.28-.28*r)+')'}
-  for(var k=0;k<3;k++){var rn=clamp((u-k-.35)/.65);limgs[k].style.transform='scale('+(1+.08*rn)+') translateY('+(-rn*3)+'%)'}
-  var idx=0;for(var k=1;k<4;k++){if(clamp((u-(k-1)-.35)/.65)>.5)idx=k}
-  if(idx!==curSvc){curSvc=idx;sts.forEach(function(s,i){s.classList.toggle('on',i===idx)});sn.textContent='0'+(idx+1)}
-  sbar.style.transform='scaleX('+p+')';
-  /* sobre */
-  var ap=pass(about);ghost.style.transform='translate3d('+(-ap*38-2)+'vw,0,0)';
-  aboutPh.style.transform='translate3d(0,'+((ap-.5)*-8)+'%,0)';
-  /* galeria horizontal */
-  var gp=secProg(hz),max=track.scrollWidth-vw+vw*.08;
-  track.style.transform='translate3d('+(-gp*max)+'px,0,0)';
-  cards.forEach(function(c){var r=c.getBoundingClientRect(),d=((r.left+r.width/2)-vw/2)/vw;var s=1-Math.min(.1,Math.abs(d)*.12);c.style.transform='scale('+s+') rotate('+(d*3)+'deg)';c.firstElementChild.style.transform='translate3d('+(-d*40)+'px,0,0)'});
-  /* valores */
-  var vp=pass(vhEl);vhImg.style.transform='translate3d(0,'+((vp-.5)*16)+'%,0)';
-  /* mapa */
-  var mp=pass(mapBox);mapImg.style.transform='scale('+(1.55-.55*clamp(mp*1.8))+')';
-  /* cta */
-  var cp=pass(cta);ctaBg.style.transform='translate3d(0,'+((cp-.5)*-14)+'%,0)';
+function money(v){ return 'R$ '+Number(v).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}) }
+function buildPrices(){
+  var w=$('#priceWrap'); if(!w||!SITE.precos) return;
+  w.innerHTML=['esq','dir'].map(function(k){
+    var c=SITE.precos[k]; if(!c) return '';
+    var rows=(c.r||[]).filter(function(r){return r&&r[0]&&r[1]!=null}).map(function(r){
+      return '<div class="price-row"><span>'+esc(r[0])+'</span><i></i><b>'+money(r[1])+'</b></div>';
+    }).join('');
+    return '<div class="price-card rv in"><h3>'+esc(c.t||'')+'</h3>'+rows+'</div>';
+  }).join('');
 }
+function buildServices(){
+  var L=SITE.servicos||[], cards=$$('#svcGrid .svc');
+  cards.forEach(function(card,i){
+    var v=L[i]; if(!v) return;
+    var h=$('h3',card), p=$('p',card), img=$('img',card);
+    if(h&&v.t) h.textContent=v.t;
+    if(p&&v.d) p.textContent=v.d;
+    if(img&&v.t) img.alt=v.t;
+  });
+}
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]}) }
 
-/* conteúdo editável (vem do painel /admin) */
-function setPhoto(slot,url){ $$('img[data-photo="'+slot+'"]').forEach(function(i){ if(i.getAttribute('src')!==url) i.src=url }) }
 function applyContent(c){
   if(!c) return;
   if(c.links) SITE.links=Object.assign({},SITE.links,c.links);
@@ -424,28 +477,26 @@ function applyContent(c){
   Object.keys(SITE.photos||{}).forEach(function(k){ setPhoto(k,(c.photos&&c.photos[k])||SITE.photos[k]) });
   buildLinks(); buildPrices(); buildServices();
 }
-var PREVIEW=/[?&]preview=1/.test(location.search), CK='rb-content-v1';
-addEventListener('message',function(e){ if(e.origin===location.origin&&e.data&&e.data.type==='rb-preview') applyContent(e.data.content) });
-if(!PREVIEW){
-  try{ var cached=JSON.parse(localStorage.getItem(CK)||'null'); if(cached&&cached.v) applyContent(cached) }catch(e){}
-  if(location.protocol.indexOf('http')===0){
-    fetch('/api/content',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(c){
-      if(c&&c.v){ applyContent(c); try{localStorage.setItem(CK,JSON.stringify(c))}catch(e){} }
-    }).catch(function(){});
-  }
-}
-var tick=false;function onS(){if(!tick){tick=true;requestAnimationFrame(function(){tick=false;frame()})}}
-addEventListener('scroll',onS,{passive:true});
-addEventListener('resize',function(){vh=innerHeight;vw=innerWidth;frame()});
-addEventListener('load',frame);frame();
-})();
-</script>
-<script>
-/* Carrossel do portfólio: gira sozinho, pausa quando a pessoa mexe ou sai da tela */
+buildLinks(); buildPrices(); buildServices();
+try{ var cached=localStorage.getItem(CACHE); if(cached) applyContent(JSON.parse(cached)) }catch(e){}
+fetch('/api/content',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(c){
+  if(!c) return; applyContent(c);
+  try{ localStorage.setItem(CACHE,JSON.stringify(c)) }catch(e){}
+}).catch(function(){});
+window.addEventListener('message',function(ev){
+  if(ev.origin!==location.origin||!ev.data||ev.data.type!=='rb-preview') return;
+  applyContent(ev.data.content);
+});
+
+/* ---------- portfólio ---------- */
 (function(){
-  var track=document.getElementById('pfTrack'); if(!track) return;
-  var slides=[].slice.call(track.children), dots=document.getElementById('pfDots'), num=document.getElementById('pfN');
-  var cur=0, paused=false, userUntil=0;
+  var track=$('#pfTrack'), dots=$('#pfDots'), num=$('#pfN'); if(!track) return;
+  var html=''; for(var i=1;i<=18;i++){
+    var n=('0'+i).slice(-2);
+    html+='<div class="pf-slide"><img src="/assets/img/pf/p'+n+'.webp" alt="Unhas feitas por Raiane Dias — trabalho '+i+'" width="780" height="1040" loading="'+(i<=2?'eager':'lazy')+'" decoding="async"></div>';
+  }
+  track.innerHTML=html;
+  var slides=$$('.pf-slide',track), cur=0, paused=false, userUntil=0;
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   slides.forEach(function(s,k){
     var b=document.createElement('button'); b.type='button'; b.className='pf-dot';
@@ -455,8 +506,8 @@ addEventListener('load',frame);frame();
   });
   function mark(k){
     cur=k;
-    slides.forEach(function(s,j){ s.classList.toggle('on', j===k) });
-    [].forEach.call(dots.children,function(d,j){ d.classList.toggle('on', j===k) });
+    slides.forEach(function(s,j){ s.classList.toggle('on',j===k) });
+    $$('.pf-dot',dots).forEach(function(d,j){ d.classList.toggle('on',j===k) });
     if(num) num.textContent=('0'+(k+1)).slice(-2);
   }
   function go(k,instant){
@@ -465,26 +516,202 @@ addEventListener('load',frame);frame();
     try{ track.scrollTo({left:left,behavior:instant?'auto':'smooth'}) }catch(e){ track.scrollLeft=left }
     mark(k);
   }
-  var t;
-  track.addEventListener('scroll',function(){ clearTimeout(t); t=setTimeout(sync,90) },{passive:true});
+  var t; track.addEventListener('scroll',function(){ clearTimeout(t); t=setTimeout(sync,90) },{passive:true});
   function sync(){
     var c=track.scrollLeft+track.clientWidth/2, best=0, bd=1e9;
     slides.forEach(function(s,j){ var d=Math.abs(s.offsetLeft+s.clientWidth/2-c); if(d<bd){bd=d;best=j} });
     mark(best);
   }
-  ['pointerdown','touchstart','wheel'].forEach(function(ev){
-    track.addEventListener(ev,function(){ userUntil=Date.now()+10000 },{passive:true});
-  });
-  if('IntersectionObserver' in window){
-    new IntersectionObserver(function(es){ paused=!es[0].isIntersecting },{threshold:.2}).observe(track);
-  }
-  document.addEventListener('visibilitychange',function(){ if(document.hidden) paused=true; else paused=false });
+  ['pointerdown','touchstart','wheel'].forEach(function(ev){ track.addEventListener(ev,function(){ userUntil=Date.now()+10000 },{passive:true}) });
+  if('IntersectionObserver' in window) new IntersectionObserver(function(e){ paused=!e[0].isIntersecting },{threshold:.2}).observe(track);
+  document.addEventListener('visibilitychange',function(){ paused=document.hidden });
   mark(0);
-  if(!reduce) setInterval(function(){
-    if(paused||Date.now()<userUntil) return;
-    var next=cur+1; go(next%slides.length, next>=slides.length);
-  },3800);
+  if(!reduce) setInterval(function(){ if(paused||Date.now()<userUntil) return; var n=cur+1; go(n%slides.length,n>=slides.length) },3800);
 })();
+
+/* ---------- agendamento ---------- */
+(function(){
+  var DIAS=['dom','seg','ter','qua','qui','sex','sáb'];
+  var MES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+  var EXT=['domingo','segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado'];
+  var MESES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+  var state={servicos:[],servico:null,dias:[],data:null,hora:null,carregando:false};
+
+  var elSvc=$('#svcChips'), elDays=$('#dayStrip'), elHours=$('#hourGrid'), elHint=$('#hourHint'), elDayHint=$('#dayHint');
+  var bGo=$('#bGo'), bMsg=$('#bMsg');
+
+  function dow(iso){ var p=iso.split('-').map(Number); return new Date(Date.UTC(p[0],p[1]-1,p[2])).getUTCDay() }
+  function diaCurto(iso){ var p=iso.split('-'); return {d:+p[2], m:MES[+p[1]-1], s:DIAS[dow(iso)]} }
+  function porExtenso(iso){ var p=iso.split('-').map(Number); return EXT[dow(iso)]+', '+p[2]+' de '+MESES[p[1]-1] }
+  function dur(){ return state.servico?state.servico.dur:0 }
+  function durTxt(m){ var h=Math.floor(m/60), r=m%60; return (h?h+'h':'')+(r?(h?' ':'')+r+'min':'') }
+
+  function msg(txt,tipo){ bMsg.textContent=txt||''; bMsg.className='msg'+(txt?' on '+(tipo||'wait'):'') }
+
+  function resumo(){
+    $('#sSvc').textContent=state.servico?state.servico.nome:'—';
+    $('#sDay').textContent=state.data?porExtenso(state.data):'—';
+    $('#sHour').textContent=state.hora||'—';
+    $('#sDur').textContent=state.servico?durTxt(state.servico.dur):'—';
+    bGo.disabled=!(state.servico&&state.data&&state.hora);
+  }
+
+  function pintaServicos(){
+    elSvc.innerHTML=state.servicos.map(function(s){
+      return '<button class="chip" type="button" data-sid="'+esc(s.id)+'" aria-pressed="'+(state.servico&&state.servico.id===s.id)+'">'+esc(s.nome)+'<small>'+durTxt(s.dur)+'</small></button>';
+    }).join('');
+  }
+  function pintaDias(){
+    if(!state.dias.length){
+      elDays.innerHTML='<p class="hint">Sem horários livres nos próximos dias. Me chame no WhatsApp que a gente dá um jeito.</p>';
+      elDayHint.textContent='';
+      return;
+    }
+    elDays.innerHTML=state.dias.map(function(d){
+      var c=diaCurto(d.data);
+      return '<button class="day" type="button" data-dia="'+d.data+'" aria-pressed="'+(state.data===d.data)+'"><span>'+c.s+'</span><b>'+c.d+'</b><span>'+c.m+'</span><em>'+d.horas.length+' livre'+(d.horas.length>1?'s':'')+'</em></button>';
+    }).join('');
+    elDayHint.textContent='Atendimento de terça a sábado · '+state.dias.length+' dias com horário livre.';
+  }
+  function pintaHoras(){
+    var d=state.dias.filter(function(x){return x.data===state.data})[0];
+    if(!d){ elHours.innerHTML=''; elHint.textContent='Escolha um dia para ver os horários.'; return }
+    elHours.innerHTML=d.horas.map(function(h){
+      return '<button class="hour" type="button" data-hora="'+h+'" aria-pressed="'+(state.hora===h)+'">'+h+'</button>';
+    }).join('');
+    elHint.textContent=d.horas.length+' horário'+(d.horas.length>1?'s':'')+' em '+porExtenso(d.data)+' · duração de '+durTxt(dur())+'.';
+  }
+
+  function carrega(idServico){
+    state.carregando=true;
+    elDays.innerHTML='<p class="hint">Carregando a agenda…</p>';
+    return fetch('/api/slots'+(idServico?'?servico='+encodeURIComponent(idServico):''),{cache:'no-store'})
+      .then(function(r){ if(!r.ok) throw new Error('falhou'); return r.json() })
+      .then(function(j){
+        state.servicos=j.servicos||[];
+        state.servico=state.servicos.filter(function(s){return s.id===j.servico})[0]||state.servicos[0]||null;
+        state.dias=j.dias||[];
+        if(state.data&&!state.dias.some(function(d){return d.data===state.data})) state.data=null;
+        if(!state.data&&state.dias.length) state.data=state.dias[0].data;
+        state.hora=null;
+        pintaServicos(); pintaDias(); pintaHoras(); resumo();
+      })
+      .catch(function(){
+        elSvc.innerHTML='<p class="hint">Não consegui carregar a agenda agora.</p>';
+        elDays.innerHTML='<p class="hint">Me chame no WhatsApp que eu marco seu horário na hora.</p>';
+        elDayHint.textContent='';
+      })
+      .then(function(){ state.carregando=false });
+  }
+
+  elSvc.addEventListener('click',function(e){
+    var b=e.target.closest('[data-sid]'); if(!b||state.carregando) return;
+    carrega(b.dataset.sid);
+  });
+  elDays.addEventListener('click',function(e){
+    var b=e.target.closest('[data-dia]'); if(!b) return;
+    state.data=b.dataset.dia; state.hora=null; pintaDias(); pintaHoras(); resumo();
+  });
+  elHours.addEventListener('click',function(e){
+    var b=e.target.closest('[data-hora]'); if(!b) return;
+    state.hora=b.dataset.hora; pintaHoras(); resumo();
+    $('#formBox').scrollIntoView({behavior:'smooth',block:'center'});
+  });
+  $$('[data-agendar]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var id=b.dataset.agendar;
+      $('#agendar').scrollIntoView({behavior:'smooth'});
+      if(state.servicos.some(function(s){return s.id===id})) carrega(id);
+    });
+  });
+
+  // telefone com máscara leve
+  var fTel=$('#fTel');
+  fTel.addEventListener('input',function(){
+    var v=fTel.value.replace(/\D/g,'').slice(0,11);
+    fTel.value = v.length>10 ? v.replace(/(\d{2})(\d{5})(\d{0,4})/,'($1) $2-$3')
+               : v.length>6 ? v.replace(/(\d{2})(\d{4})(\d{0,4})/,'($1) $2-$3')
+               : v.length>2 ? v.replace(/(\d{2})(\d{0,5})/,'($1) $2') : v;
+  });
+
+  bGo.addEventListener('click',function(){
+    var nome=$('#fNome').value.trim(), tel=$('#fTel').value.replace(/\D/g,''), obs=$('#fObs').value.trim();
+    if(nome.length<2) return msg('Escreva seu nome, por favor.','err');
+    if(tel.length<10) return msg('Escreva seu WhatsApp com DDD.','err');
+    if(PREVIEW) return msg('Pré-visualização: o agendamento não é enviado daqui.','wait');
+    bGo.disabled=true; msg('Reservando seu horário…','wait');
+    fetch('/api/book',{method:'POST',headers:{'content-type':'application/json'},
+      body:JSON.stringify({servico:state.servico.id,data:state.data,hora:state.hora,nome:nome,tel:tel,obs:obs})})
+      .then(function(r){ return r.json().then(function(j){ if(!r.ok) throw new Error(j.error||'Não consegui reservar.'); return j }) })
+      .then(function(j){
+        var texto='Olá, Raiane! Reservei um horário pelo site:\n\n'
+          +'• '+j.resumo.servico+'\n'
+          +'• '+j.resumo.dataTexto+' às '+j.resumo.hora+'\n'
+          +'• Nome: '+nome+'\n'
+          +(obs?'• Obs.: '+obs+'\n':'')
+          +'\nPode confirmar, por favor?';
+        var url=linkWa(texto);
+        $('#doneTxt').textContent=j.resumo.servico+' · '+j.resumo.dataTexto+' às '+j.resumo.hora+'. Agora é só confirmar comigo no WhatsApp.';
+        var a=$('#doneWa'); if(url){ a.href=url } else { a.hidden=true }
+        $('#bookApp').hidden=true; $('#bookDone').hidden=false; $('#bookDone').classList.add('in');
+        $('#bookDone').scrollIntoView({behavior:'smooth',block:'center'});
+        if(url) setTimeout(function(){ window.open(url,'_blank','noopener') },400);
+      })
+      .catch(function(e){
+        bGo.disabled=false;
+        msg(e.message||'Não consegui reservar agora. Tente outro horário ou me chame no WhatsApp.','err');
+        carrega(state.servico&&state.servico.id);
+      });
+  });
+
+  $('#bAgain').addEventListener('click',function(){
+    $('#bookDone').hidden=true; $('#bookApp').hidden=false;
+    state.hora=null; $('#fObs').value='';
+    msg(''); bGo.disabled=false; carrega(state.servico&&state.servico.id);
+    $('#agendar').scrollIntoView({behavior:'smooth'});
+  });
+
+  carrega();
+})();
+
+/* ---------- barra, dock e revelações ---------- */
+(function(){
+  var bar=$('#bar'), dock=$('#dock'), book=$('#agendar'), last=0;
+  function onScroll(){
+    var y=window.scrollY||0, vh=innerHeight;
+    bar.classList.toggle('on', y>vh*.65);
+    var r=book.getBoundingClientRect();
+    var dentroDoAgendar = r.top < vh*.8 && r.bottom > vh*.2;
+    dock.classList.toggle('on', y>vh*.35 && !dentroDoAgendar);
+    last=y;
+  }
+  addEventListener('scroll',onScroll,{passive:true}); onScroll();
+
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target) } });
+    },{rootMargin:'0px 0px -8% 0px',threshold:.08});
+    $$('.rv').forEach(function(el){ io.observe(el) });
+  } else { $$('.rv').forEach(function(el){ el.classList.add('in') }) }
+
+  // leve paralaxe só na capa
+  var heroImg=$('.hero-bg img');
+  if(heroImg && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+    var tick=false;
+    addEventListener('scroll',function(){
+      if(tick) return; tick=true;
+      requestAnimationFrame(function(){
+        var y=Math.min(window.scrollY,innerHeight);
+        heroImg.style.transform='translate3d(0,'+(y*.16).toFixed(1)+'px,0) scale(1.06)';
+        tick=false;
+      });
+    },{passive:true});
+  }
+})();
+})();
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BeautySalon","name":"Studio Raiane Dias","description":"Nail designer em Samambaia, DF: banho de gel, alongamentos e nail art, com hora marcada.","image":"https://site-raiane-dias.vercel.app/assets/img/og.jpg","url":"https://site-raiane-dias.vercel.app","priceRange":"$$","address":{"@type":"PostalAddress","streetAddress":"QN 204 Sl 104","addressLocality":"Samambaia","addressRegion":"DF","postalCode":"72316-072","addressCountry":"BR"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Tuesday","Wednesday","Thursday"],"opens":"09:00","closes":"18:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Friday","opens":"09:00","closes":"19:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"08:00","closes":"17:00"}]}
 </script>
 </body>
 </html>
