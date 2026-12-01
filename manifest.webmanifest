@@ -1,20 +1,24 @@
 {
-  "name": "Raiane Dias \u00b7 Nail Designer",
+  "name": "Raiane Dias · Nail Designer",
   "short_name": "Raiane Dias",
+  "description": "Agende seu horário com a Raiane: banho de gel, alongamentos e nail art em Samambaia, DF.",
+  "lang": "pt-BR",
+  "dir": "ltr",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait",
   "background_color": "#080808",
   "theme_color": "#080808",
+  "categories": ["lifestyle", "beauty"],
   "icons": [
-    {
-      "src": "assets/icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png"
-    },
-    {
-      "src": "assets/icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png"
-    }
+    { "src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Agendar horário", "short_name": "Agendar", "url": "/#agendar", "icons": [{ "src": "/assets/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Ver trabalhos", "short_name": "Trabalhos", "url": "/#trabalhos", "icons": [{ "src": "/assets/icon-192.png", "sizes": "192x192" }] }
   ]
 }
