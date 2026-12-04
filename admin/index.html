@@ -581,7 +581,9 @@ function renderClientes(){
       +'</div>'
       +'<div class="row2" style="flex-wrap:wrap"><button class="btn pri" data-ag="salvarcli" data-id="'+c.id+'">Salvar ficha</button>'
       +(c.tel?'<a class="btn" target="_blank" rel="noopener" href="'+waLink(c.tel,'Oi, '+c.nome.split(' ')[0]+'!')+'">WhatsApp</a>':'')
-      +'<button class="btn" data-ag="novo" data-cli="'+c.id+'">Marcar horário</button></div></div>';
+      +'<button class="btn" data-ag="novo" data-cli="'+c.id+'">Marcar horário</button>'
+      +'<button class="btn" data-ag="apagarcli" data-id="'+c.id+'" data-n="'+hist.length+'">Apagar ficha</button></div>'
+      +'<p class="hint" id="avisoApagar"></p></div>';
     h+='<div class="kpis"><div class="kpi"><span>Atendimentos</span><b>'+hist.filter(function(r){return r.status!=='cancelado'}).length+'</b></div>'
       +'<div class="kpi gold"><span>Total gasto</span><b>'+reais(gasto)+'</b></div></div>';
     h+='<h3 class="g">Histórico</h3>';
@@ -728,6 +730,16 @@ sc.addEventListener('click',function(e){
   if(a==='pagar'){ agEnvia({acao:'editar',id:b.dataset.id,pago:true},'Marcado como pago.').catch(function(){}); return }
   if(a==='ficha'){ agCliente=b.dataset.id; render(); return }
   if(a==='voltarcli'){ agCliente=null; render(); return }
+  if(a==='apagarcli'){
+    var n=+b.dataset.n||0, av=$('#avisoApagar');
+    if(!b.dataset.ok){
+      b.dataset.ok='1'; b.textContent = n? 'Confirmar: apagar ficha e '+n+' atendimento(s)' : 'Confirmar exclusão';
+      if(av) av.textContent = n? 'Essa cliente tem '+n+' atendimento(s) no histórico. Apagar remove também esses atendimentos do financeiro. Toque de novo para confirmar, ou troque de aba para desistir.' : 'Toque de novo para confirmar.';
+      return;
+    }
+    agEnvia({acao:'cliente',remover:b.dataset.id,comHistorico:n>0},'Ficha apagada.').then(function(){ agCliente=null; render() }).catch(function(){});
+    return;
+  }
   if(a==='versumidas'){ agBusca='__sumidas'; render(); return }
   if(a==='novacli'){
     agEnvia({acao:'cliente',cliente:{nome:'Nova cliente',tel:''}},'Ficha criada.').then(function(j){
