@@ -153,7 +153,28 @@ button,input,textarea{font:inherit;color:inherit;background:none;border:0}
 .opt .t span{display:block;font-size:12px;color:var(--mut);margin-top:2px}
 .opt .chev{color:var(--mut);font-size:20px}
 .opt.on .chev{color:var(--gold)}
-.days{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 calc(var(--pad) * -1);padding:2px var(--pad) 10px;scroll-snap-type:x proximity}
+.cal{margin:0 0 16px}
+    .cal-topo{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+    .cal-topo b{font-family:Cardo,serif;font-size:19px;font-weight:400;letter-spacing:.01em}
+    .cal-nav{width:38px;height:38px;border-radius:50%;background:var(--card);border:1px solid var(--line);color:var(--ink);font-size:17px;line-height:1;
+      display:grid;place-items:center;transition:background .2s var(--ease),opacity .2s}
+    .cal-nav:disabled{opacity:.3}
+    .cal-nav:active{background:#241d19}
+    .cal-sem,.cal-grade{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+    .cal-sem span{text-align:center;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);padding-bottom:8px}
+    .dia{aspect-ratio:1/1.08;border-radius:14px;background:var(--card);border:1px solid var(--line);color:var(--ink);
+      display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:0;
+      transition:background .22s var(--ease),border-color .22s var(--ease),transform .14s var(--ease)}
+    .dia b{font-family:Cardo,serif;font-size:19px;font-weight:400;line-height:1}
+    .dia i{font-style:normal;width:4px;height:4px;border-radius:50%;background:var(--gold);opacity:.85}
+    .dia:active{transform:scale(.94)}
+    .dia.fora{background:none;border:0;pointer-events:none}
+    .dia.off{background:none;border-color:transparent;color:#4b4541;pointer-events:none}
+    .dia.off i{display:none}
+    .dia.hoje{border-color:#6a5648}
+    .dia.on{background:var(--gold);border-color:var(--gold);color:#120d0a}
+    .dia.on i{background:#5c4535;opacity:1}
+    .days{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 calc(var(--pad) * -1);padding:2px var(--pad) 10px;scroll-snap-type:x proximity}
 .day{flex:none;width:72px;padding:11px 4px;border-radius:16px;background:var(--card);border:1px solid var(--line);text-align:center;scroll-snap-align:start;
      transition:background .25s var(--ease),border-color .25s var(--ease),transform .15s var(--ease)}
 .day:active{transform:scale(.95)}
@@ -302,9 +323,9 @@ button,input,textarea{font:inherit;color:inherit;background:none;border:0}
         <div id="step2" hidden>
           <span class="kick">Passo 2 de 3</span>
           <h2 class="h2">Dia e horário</h2>
-          <p class="mut" style="margin:6px 0 14px">Atendimento de terça a sábado.</p>
+          <p class="mut" style="margin:6px 0 14px">Atendimento de terça a sábado. Os dias com ponto dourado têm horário livre.</p>
           <div id="profBox" hidden><span class="lbl">Com quem?</span><div class="profs" id="profList"></div></div>
-          <div class="days" id="dayStrip"></div>
+          <div class="cal" id="dayStrip"></div>
           <div class="hours" id="hourGrid"></div>
           <p class="hint" id="hourHint"></p>
         </div>
@@ -560,6 +581,7 @@ var fecharLb;
 (function(){
   var DIAS=['dom','seg','ter','qua','qui','sex','sáb'];
   var MES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+  var MESL=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
   var EXT=['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
   var MESES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
   var st={servicos:[],servico:null,dias:[],data:null,hora:null,passo:1,carregando:false};
@@ -612,13 +634,41 @@ var fecharLb;
       }).join('');
   }
   function pintaDias(){
-    if(!st.dias.length){ $('#dayStrip').innerHTML='<p class="hint">Sem horários livres agora. Me chame no WhatsApp.</p>'; return }
-    $('#dayStrip').innerHTML=st.dias.map(function(d){
-      var p=d.data.split('-');
-      return '<button class="day'+(st.data===d.data?' on':'')+'" data-dia="'+d.data+'"><span>'+DIAS[dow(d.data)]+'</span><b>'+(+p[2])+'</b><span>'+MES[+p[1]-1]+'</span><em>'+d.horas.length+'</em></button>';
-    }).join('');
-    var sel=$('#dayStrip .day.on'); if(sel&&sel.scrollIntoView) sel.scrollIntoView({block:'nearest',inline:'center'});
+    var el=$('#dayStrip');
+    if(!st.dias.length){ el.innerHTML='<p class="hint">Sem horários livres agora. Me chame no WhatsApp.</p>'; return }
+
+    var primeiro=st.dias[0].data, ultimo=st.dias[st.dias.length-1].data;
+    var pa=primeiro.split('-').map(Number);
+    if(st.mes===undefined||st.mes===null) st.mes=0;
+    // o mês mostrado nunca sai da janela de agendamento
+    var maxMes=(+ultimo.split('-')[0]-pa[0])*12+(+ultimo.split('-')[1]-pa[1]);
+    if(st.mes<0) st.mes=0; if(st.mes>maxMes) st.mes=maxMes;
+    var base=new Date(Date.UTC(pa[0],pa[1]-1+st.mes,1));
+    var ano=base.getUTCFullYear(), mes=base.getUTCMonth();
+    var diasNoMes=new Date(Date.UTC(ano,mes+1,0)).getUTCDate();
+    var comeca=new Date(Date.UTC(ano,mes,1)).getUTCDay();
+    var livres={}; st.dias.forEach(function(d){ livres[d.data]=d.horas.length });
+    var hojeISO=st.hoje||primeiro;
+
+    var h='<div class="cal-topo">'
+      +'<button class="cal-nav" data-mes="-1"'+(st.mes<=0?' disabled':'')+' aria-label="Mês anterior">‹</button>'
+      +'<b>'+MESL[mes]+' de '+ano+'</b>'
+      +'<button class="cal-nav" data-mes="1"'+(st.mes>=maxMes?' disabled':'')+' aria-label="Próximo mês">›</button></div>';
+    h+='<div class="cal-sem">'+['dom','seg','ter','qua','qui','sex','sáb'].map(function(d){return '<span>'+d.charAt(0)+'</span>'}).join('')+'</div>';
+    h+='<div class="cal-grade">';
+    for(var i=0;i<comeca;i++) h+='<span class="dia fora"></span>';
+    for(var d=1;d<=diasNoMes;d++){
+      var iso=new Date(Date.UTC(ano,mes,d)).toISOString().slice(0,10);
+      var qtd=livres[iso]||0;
+      var cls='dia'+(qtd?'':' off')+(iso===hojeISO?' hoje':'')+(st.data===iso?' on':'');
+      h+= qtd
+        ? '<button class="'+cls+'" data-dia="'+iso+'" aria-label="'+d+' — '+qtd+' horários"><b>'+d+'</b><i></i></button>'
+        : '<span class="'+cls+'"><b>'+d+'</b></span>';
+    }
+    h+='</div>';
+    el.innerHTML=h;
   }
+
   function pintaHoras(){
     var d=st.dias.filter(function(x){return x.data===st.data})[0];
     if(!d){ $('#hourGrid').innerHTML=''; $('#hourHint').textContent=''; return }
@@ -660,6 +710,11 @@ var fecharLb;
         st.dias=j.dias||[];
         if(st.data&&!st.dias.some(function(d){return d.data===st.data})) st.data=null;
         if(!st.data&&st.dias.length) st.data=st.dias[0].data;
+        if(st.data&&st.dias.length){
+          var p0=st.dias[0].data.split('-').map(Number), pd=st.data.split('-').map(Number);
+          st.mes=(pd[0]-p0[0])*12+(pd[1]-p0[1]);
+        }
+        st.hoje=j.hoje||st.hoje;
         if(st.hora){ var d=st.dias.filter(function(x){return x.data===st.data})[0]; if(!d||d.horas.indexOf(st.hora)<0) st.hora=null }
         pintaServicos(); pintaEquipe(); pintaDias(); pintaHoras(); resumo(); proximos(); botao();
       })
@@ -685,6 +740,9 @@ var fecharLb;
       pintaEquipe();
       carrega(st.servico&&st.servico.id);
       return;
+    }
+    if((b=e.target.closest('[data-mes]'))){
+      st.mes=(st.mes||0)+(+b.dataset.mes); pintaDias(); return;
     }
     if((b=e.target.closest('[data-dia]'))){ st.data=b.dataset.dia; st.hora=null; pintaDias(); pintaHoras(); resumo(); botao(); return }
     if((b=e.target.closest('[data-hora]'))){ st.hora=b.dataset.hora; pintaHoras(); resumo(); botao(); return }
