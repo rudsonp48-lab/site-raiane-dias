@@ -296,12 +296,14 @@ button,input,textarea{font:inherit;color:inherit;background:none;border:0}
           <h2 class="h2">Qual serviço?</h2>
           <p class="mut" style="margin:6px 0 16px">A duração muda os horários que aparecem.</p>
           <div id="svcList"><p class="hint">Carregando serviços…</p></div>
+          <button class="btn sm" data-go="meus" style="width:100%;margin-top:16px">Já tenho horário marcado</button>
         </div>
 
         <div id="step2" hidden>
           <span class="kick">Passo 2 de 3</span>
           <h2 class="h2">Dia e horário</h2>
           <p class="mut" style="margin:6px 0 14px">Atendimento de terça a sábado.</p>
+          <div id="profBox" hidden><span class="lbl">Com quem?</span><div class="profs" id="profList"></div></div>
           <div class="days" id="dayStrip"></div>
           <div class="hours" id="hourGrid"></div>
           <p class="hint" id="hourHint"></p>
@@ -336,6 +338,18 @@ button,input,textarea{font:inherit;color:inherit;background:none;border:0}
         <p class="hint">Seu horário fica guardado como pedido até a Raiane confirmar por lá.</p>
         <button class="btn sm" id="okAgain" style="margin-top:14px">Marcar outro</button>
       </div>
+    </section>
+
+    <!-- MEUS HORÁRIOS -->
+    <section class="view" id="v-meus" data-title="Meus horários">
+      <span class="kick">Seus agendamentos</span>
+      <h2 class="h2">Consultar, remarcar ou desmarcar</h2>
+      <p class="mut" style="margin:6px 0 16px">Confirme seu nome e o WhatsApp que você usou para marcar.</p>
+      <div class="fld"><label for="mNome">Seu nome</label><input id="mNome" autocomplete="name" placeholder="Primeiro nome já basta"></div>
+      <div class="fld"><label for="mTel">Seu WhatsApp</label><input id="mTel" inputmode="numeric" autocomplete="tel" placeholder="(61) 90000-0000"></div>
+      <button class="btn pri" id="mVer" style="width:100%">Ver meus horários</button>
+      <div class="msg" id="mMsg"></div>
+      <div id="mLista"></div>
     </section>
 
     <!-- TRABALHOS -->
@@ -481,7 +495,7 @@ window.addEventListener('message',function(ev){
 });
 
 /* ---------- navegação entre telas ---------- */
-var VIEWS=['inicio','agendar','trabalhos','valores','estudio'], atual='inicio', pos={};
+var VIEWS=['inicio','agendar','trabalhos','valores','estudio','meus'], atual='inicio', pos={};
 function go(nome,semHash){
   if(VIEWS.indexOf(nome)<0) nome='inicio';
   var ant=$('#v-'+atual); if(ant) pos[atual]=ant.scrollTop;
@@ -583,6 +597,15 @@ var fecharLb;
         +'<span class="t"><b>'+esc(s.nome)+'</b><span>'+durTxt(s.dur)+'</span></span><span class="chev">›</span></button>';
     }).join('');
   }
+  function pintaEquipe(){
+    var box=$('#profBox');
+    if(!st.equipe||st.equipe.length<2){ box.hidden=true; return }
+    box.hidden=false;
+    $('#profList').innerHTML='<button data-prof=""'+(st.prof?'':' class="on"')+'>Tanto faz</button>'
+      +st.equipe.map(function(p){
+        return '<button data-prof="'+esc(p.id)+'"'+(st.prof===p.id?' class="on"':'')+'>'+esc(p.nome.split(' ')[0])+'</button>';
+      }).join('');
+  }
   function pintaDias(){
     if(!st.dias.length){ $('#dayStrip').innerHTML='<p class="hint">Sem horários livres agora. Me chame no WhatsApp.</p>'; return }
     $('#dayStrip').innerHTML=st.dias.map(function(d){
@@ -620,16 +643,20 @@ var fecharLb;
 
   function carrega(idServico){
     st.carregando=true;
-    return fetch('/api/slots'+(idServico?'?servico='+encodeURIComponent(idServico):''),{cache:'no-store'})
+    var q=[]; if(idServico) q.push('servico='+encodeURIComponent(idServico));
+    if(st.prof) q.push('prof='+encodeURIComponent(st.prof));
+    return fetch('/api/slots'+(q.length?'?'+q.join('&'):''),{cache:'no-store'})
       .then(function(r){ if(!r.ok) throw 0; return r.json() })
       .then(function(j){
         st.servicos=j.servicos||[];
+        st.equipe=j.equipe||[];
+        st.prof=j.prof||'';
         st.servico=st.servicos.filter(function(s){return s.id===j.servico})[0]||st.servicos[0]||null;
         st.dias=j.dias||[];
         if(st.data&&!st.dias.some(function(d){return d.data===st.data})) st.data=null;
         if(!st.data&&st.dias.length) st.data=st.dias[0].data;
         if(st.hora){ var d=st.dias.filter(function(x){return x.data===st.data})[0]; if(!d||d.horas.indexOf(st.hora)<0) st.hora=null }
-        pintaServicos(); pintaDias(); pintaHoras(); resumo(); proximos(); botao();
+        pintaServicos(); pintaEquipe(); pintaDias(); pintaHoras(); resumo(); proximos(); botao();
       })
       .catch(function(){
         $('#svcList').innerHTML='<p class="hint">Não consegui carregar a agenda. Me chame no WhatsApp que eu marco na hora.</p>';
@@ -645,6 +672,13 @@ var fecharLb;
       st.servico=st.servicos.filter(function(s){return s.id===b.dataset.sid})[0]||st.servico;
       st.hora=null; pintaServicos(); botao();
       carrega(b.dataset.sid).then(function(){ passo(2) });
+      return;
+    }
+    if((b=e.target.closest('[data-prof]'))){
+      if(st.carregando) return;
+      st.prof=b.dataset.prof; st.hora=null;
+      pintaEquipe();
+      carrega(st.servico&&st.servico.id);
       return;
     }
     if((b=e.target.closest('[data-dia]'))){ st.data=b.dataset.dia; st.hora=null; pintaDias(); pintaHoras(); resumo(); botao(); return }
@@ -689,12 +723,13 @@ var fecharLb;
     if(PREVIEW) return msg('Prévia: aqui o agendamento não é enviado.','wait');
     $('#bNext').disabled=true; msg('Reservando seu horário…','wait');
     fetch('/api/book',{method:'POST',headers:{'content-type':'application/json'},
-      body:JSON.stringify({servico:st.servico.id,data:st.data,hora:st.hora,nome:nome,tel:tel,obs:obs})})
+      body:JSON.stringify({servico:st.servico.id,data:st.data,hora:st.hora,nome:nome,tel:tel,obs:obs,prof:st.prof||''})})
       .then(function(r){ return r.json().then(function(j){ if(!r.ok) throw new Error(j.error||'Não consegui reservar.'); return j }) })
       .then(function(j){
-        var txt='Olá, Raiane! Reservei um horário pelo app:\n\n• '+j.resumo.servico+'\n• '+j.resumo.dataTexto+' às '+j.resumo.hora+'\n• Nome: '+nome+'\n'+(obs?'• Obs.: '+obs+'\n':'')+'\nPode confirmar, por favor?';
+        var comQuem=(st.equipe&&st.equipe.length>1&&j.resumo.com)?'\n• Com: '+j.resumo.com:'';
+        var txt='Olá, Raiane! Reservei um horário pelo app:\n\n• '+j.resumo.servico+'\n• '+j.resumo.dataTexto+' às '+j.resumo.hora+comQuem+'\n• Nome: '+nome+'\n'+(obs?'• Obs.: '+obs+'\n':'')+'\nPode confirmar, por favor?';
         var url=linkWa(txt);
-        $('#okTxt').textContent=j.resumo.servico+' · '+j.resumo.dataTexto+' às '+j.resumo.hora+'.';
+        $('#okTxt').textContent=j.resumo.servico+' · '+j.resumo.dataTexto+' às '+j.resumo.hora+((st.equipe&&st.equipe.length>1&&j.resumo.com)?' com '+j.resumo.com:'')+'.';
         var a=$('#okWa'); if(url) a.href=url; else a.hidden=true;
         $('#bookFlow').hidden=true; $('#bookOk').hidden=false; $('#v-agendar').scrollTop=0;
         msg(''); $('#bNext').disabled=false;
@@ -714,6 +749,98 @@ var fecharLb;
   });
 
   carrega();
+})();
+
+/* ---------- meus horários: consultar, remarcar, desmarcar ---------- */
+(function(){
+  var dados=null, pedindo=false;
+  function msgM(t,k){ var e=$('#mMsg'); e.textContent=t||''; e.className='msg'+(t?' on '+(k||'wait'):'') }
+  function creds(){ return { nome:$('#mNome').value.trim(), tel:$('#mTel').value.replace(/\D/g,'') } }
+
+  $('#mTel').addEventListener('input',function(){
+    var v=this.value.replace(/\D/g,'').slice(0,11);
+    this.value = v.length>10 ? v.replace(/(\d{2})(\d{5})(\d{0,4})/,'($1) $2-$3')
+      : v.length>6 ? v.replace(/(\d{2})(\d{4})(\d{0,4})/,'($1) $2-$3')
+      : v.length>2 ? v.replace(/(\d{2})(\d{0,5})/,'($1) $2') : v;
+  });
+
+  function pinta(){
+    if(!dados){ $('#mLista').innerHTML=''; return }
+    if(!dados.proximos.length){
+      $('#mLista').innerHTML='<p class="hint">Você não tem horário marcado por aqui'
+        +(dados.anteriores?'. Já te atendemos '+dados.anteriores+' vez'+(dados.anteriores>1?'es':'')+' — que bom te ver de novo!':'.')
+        +'</p><button class="btn pri" data-go="agendar" style="width:100%;margin-top:12px">Marcar um horário</button>';
+      return;
+    }
+    $('#mLista').innerHTML='<p class="hint" style="margin-top:18px">Olá, '+esc(String(dados.nome||'').split(' ')[0])+'! '
+      +(dados.proximos.length>1?'Seus próximos horários:':'Seu próximo horário:')+'</p>'
+      +dados.proximos.map(function(r){
+        return '<div class="mcard"><h4>'+esc(r.servico)+'</h4>'
+          +'<p>'+esc(r.dataTexto)+' às '+esc(r.hora)+(r.com?' · com '+esc(r.com):'')+'</p>'
+          +'<p style="margin-top:4px">'+(r.status==='confirmado'?'Confirmado':'Aguardando confirmação no WhatsApp')+'</p>'
+          +'<div class="acoes">'
+          +'<button class="btn" data-remarcar="'+r.id+'">Remarcar</button>'
+          +'<button class="btn" data-desmarcar="'+r.id+'">Desmarcar</button>'
+          +'</div></div>';
+      }).join('');
+  }
+
+  function consultar(silencioso){
+    var c=creds();
+    if(c.nome.length<2||c.tel.length<10) return msgM('Escreva seu nome e o WhatsApp com DDD.','err');
+    if(PREVIEW){ msgM('Prévia: aqui a consulta não é enviada.','wait'); return }
+    pedindo=true; if(!silencioso) msgM('Procurando seus horários…','wait');
+    return fetch('/api/meus',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(c)})
+      .then(function(r){ return r.json().then(function(j){ if(!r.ok) throw new Error(j.error||'Não consegui consultar.'); return j }) })
+      .then(function(j){ dados=j; msgM(''); pinta() })
+      .catch(function(err){ dados=null; pinta(); msgM(err.message,'err') })
+      .then(function(){ pedindo=false });
+  }
+
+  function desmarcar(id,motivo){
+    var c=creds();
+    msgM('Desmarcando…','wait');
+    return fetch('/api/meus',{method:'POST',headers:{'content-type':'application/json'},
+      body:JSON.stringify({nome:c.nome,tel:c.tel,cancelar:id,motivo:motivo||''})})
+      .then(function(r){ return r.json().then(function(j){ if(!r.ok) throw new Error(j.error||'Não consegui desmarcar.'); return j }) })
+      .then(function(j){
+        var cc=j.cancelado;
+        if(cc){
+          var txt='Olá, Raiane! Desmarquei pelo app o meu horário de '+cc.servico+' em '+cc.dataTexto+' às '+cc.hora+'.'
+            +(motivo?'\nMotivo: '+motivo:'')+'\nObrigada!';
+          var url=linkWa(txt); if(url) window.open(url,'_blank','noopener');
+        }
+        return consultar(true).then(function(){ msgM('Horário desmarcado. A Raiane já foi avisada.','ok') });
+      })
+      .catch(function(err){ msgM(err.message,'err') });
+  }
+
+  $('#mVer').addEventListener('click',function(){ consultar() });
+  $('#mTel').addEventListener('keydown',function(e){ if(e.key==='Enter') consultar() });
+
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('[data-desmarcar]');
+    if(b){
+      if(b.dataset.ok!=='1'){ b.dataset.ok='1'; b.textContent='Confirmar que desmarca'; b.classList.add('pri'); return }
+      desmarcar(b.dataset.desmarcar, '');
+      return;
+    }
+    var r=e.target.closest('[data-remarcar]');
+    if(r){
+      var alvo=(dados&&dados.proximos.filter(function(x){return x.id===r.dataset.remarcar})[0])||null;
+      if(r.dataset.ok!=='1'){
+        r.dataset.ok='1'; r.textContent='Desmarcar e escolher outro'; r.classList.add('pri');
+        msgM('Remarcar libera esse horário para outra cliente e te leva para a agenda.','wait');
+        return;
+      }
+      desmarcar(r.dataset.remarcar,'vou remarcar').then(function(){
+        go('agendar');
+        if(alvo){ var el=document.querySelector('[data-svc]'); }
+        msgM('');
+      });
+      return;
+    }
+  });
 })();
 
 /* ---------- destaca o dia de hoje ---------- */

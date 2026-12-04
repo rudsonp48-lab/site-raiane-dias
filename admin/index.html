@@ -96,6 +96,19 @@ h3.g{font-family:Cardo,serif;font-weight:400;font-size:19px;margin:6px 0 10px}
 .at .vv{text-align:right;font-size:13px;color:#d8b9a6;white-space:nowrap}
 .at .vv i{display:block;font-style:normal;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#777;margin-top:2px}
 .vago{display:flex;justify-content:space-between;align-items:center;padding:7px 11px;border-radius:10px;border:1px dashed #2e2e2e;color:#6f6a66;font-size:12.5px;margin-bottom:7px;width:100%}
+.prow{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+.prow input[data-pnome]{flex:1;min-width:0;background:#1a1a1a;border:1px solid #333;color:#eee;border-radius:9px;padding:9px 10px}
+.pcor{width:12px;height:12px;border-radius:50%;flex:none;display:inline-block;margin-right:5px}
+.chk.mini{margin:0;font-size:12px;white-space:nowrap}
+.seg.sm2{margin:-4px 0 12px}
+.seg.sm2 button{font-size:12px;padding:7px 10px}
+.tturno{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tturno table{border-collapse:collapse;width:100%;font-size:12px}
+.tturno th,.tturno td{border:1px solid #2a2a2a;padding:6px 7px;text-align:center;white-space:nowrap}
+.tturno tbody th{text-align:left;font-weight:600;color:#eee}
+.tturno td i{display:block;font-style:normal;color:#8a8580;font-size:11px}
+.tturno td.off{color:#5a5550}
+.at .pq{font-size:10px;color:#8a8580;display:block}
 .tf{display:flex;align-items:center;gap:10px;padding:10px 11px;border-radius:12px;background:#181818;border:1px solid #2a2a2a;margin-bottom:7px}
 .tf.ok{opacity:.5}
 .tf.ok .tt{text-decoration:line-through}
@@ -376,7 +389,7 @@ $('#bSave').addEventListener('click',async function(){
 
 /* ---------------- AGENDA, CLIENTES E FINANCEIRO ---------------- */
 var AG=null, agCarregando=false, agDirty=false;
-var agView='semana', agSemana=0, agDia=null, agEdit=null, agNovo=null, agCliente=null, agBusca='', finMes=0;
+var agView='semana', agProf='', agProfSel=0, agSemana=0, agDia=null, agEdit=null, agNovo=null, agCliente=null, agBusca='', finMes=0;
 var DIAS_NOME=['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
 var DIAS_CURTO=['dom','seg','ter','qua','qui','sex','sáb'];
 var MESES_C=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
@@ -409,7 +422,11 @@ function agEnvia(body,okMsg){
     .catch(function(e){ status(e.message||'Não consegui salvar.','err'); throw e });
 }
 function pronta(){ return AG && !AG.erro && AG.config }
-function reservasDe(iso){ return AG.reservas.filter(function(r){return r.data===iso&&r.status!=='cancelado'}).sort(function(a,b){return minutos(a.hora)-minutos(b.hora)}) }
+function equipe(){ return (AG.config.profissionais||[]).filter(function(p){return p.ativo}) }
+function profPorId(id){ return (AG.config.profissionais||[]).filter(function(p){return p.id===id})[0]||null }
+function escalaDe(p,d){ return ((p&&p.horarios)?p.horarios[d]:AG.config.horarios[d])||[] }
+function pausaDe(p,d){ return ((p&&p.pausas)?p.pausas[d]:(AG.config.pausas||{})[d])||[] }
+function reservasDe(iso){ return AG.reservas.filter(function(r){return r.data===iso&&r.status!=='cancelado'&&(!agProf||r.profId===agProf)}).sort(function(a,b){return minutos(a.hora)-minutos(b.hora)}) }
 function clientePorId(id){ return AG.clientes.filter(function(c){return c.id===id})[0]||null }
 function histDe(c){ return AG.reservas.filter(function(r){return (r.clienteId&&r.clienteId===c.id)||(c.tel&&String(r.tel).slice(-11)===c.tel)}).sort(function(a,b){return a.data<b.data?1:-1}) }
 function precoSugerido(nome){
@@ -425,11 +442,16 @@ function renderAgenda(){
   if(!AG){ if(!agCarregando) setTimeout(function(){carregaAgenda()},0); return '<p class="hint">Carregando a agenda…</p>' }
   if(AG.erro) return '<p class="hint">'+esc(AG.erro)+'</p><button class="btn sm" data-ag="recarregar">Tentar de novo</button>';
   var h='<div class="seg">'
-    +['semana|Semana','dia|Dia','ajustes|Ajustes','importar|Importar'].map(function(x){var p=x.split('|');
+    +['semana|Semana','dia|Dia','equipe|Equipe','ajustes|Ajustes','importar|Importar'].map(function(x){var p=x.split('|');
       return '<button data-ag="view" data-v="'+p[0]+'"'+(agView===p[0]?' class="on"':'')+'>'+p[1]+'</button>'}).join('')
     +'</div>';
   if(agNovo) return h+formAtendimento();
   if(agEdit) return h+formAtendimento(agEdit);
+  if(equipe().length>1&&(agView==='semana'||agView==='dia')&&!agNovo&&!agEdit){
+    h+='<div class="seg sm2"><button data-ag="filtroprof" data-v=""'+(agProf?'':' class="on"')+'>Todas</button>'
+      +equipe().map(function(p){return '<button data-ag="filtroprof" data-v="'+p.id+'"'+(agProf===p.id?' class="on"':'')+'>'+esc(p.nome.split(' ')[0])+'</button>'}).join('')+'</div>';
+  }
+  if(agView==='equipe') return h+renderEquipe();
   if(agView==='ajustes') return h+renderAjustes();
   if(agView==='importar') return h+renderImportar();
   if(agView==='dia') return h+renderDia();
@@ -471,7 +493,8 @@ function renderSemana(){
 function linhaAt(r){
   return '<button class="at '+r.status+'" data-ag="abrir" data-id="'+r.id+'">'
     +'<span class="hh">'+esc(r.hora)+'</span>'
-    +'<span class="mid"><b>'+esc(r.nome||'—')+'</b><span>'+esc(r.servico)+' · '+durTxt(r.dur)+(r.obs?' · '+esc(r.obs):'')+'</span></span>'
+    +'<span class="mid"><b>'+esc(r.nome||'—')+'</b><span>'+esc(r.servico)+' · '+durTxt(r.dur)+(r.obs?' · '+esc(r.obs):'')+'</span>'
+    +(equipe().length>1&&profPorId(r.profId)?'<span class="pq">com '+esc(profPorId(r.profId).nome.split(' ')[0])+'</span>':'')+'</span>'
     +'<span class="vv">'+(r.valor?reais(r.valor):'—')+'<i>'+(r.valor?(r.pago?'pago':'a receber'):(r.status==='pendente'?'pedido':''))+'</i></span>'
     +'</button>';
 }
@@ -512,6 +535,8 @@ function formAtendimento(r){
     +servicos.map(function(sv){return '<option value="'+esc(sv.nome)+'" data-dur="'+sv.dur+'"'+((c.servico||'')===sv.nome?' selected':'')+'>'+esc(sv.nome)+'</option>'}).join('')
     +'<option value="__outro"'+(c.servico&&!servicos.some(function(sv){return sv.nome===c.servico})?' selected':'')+'>Outro…</option></select></div>';
   if(c.servico&&!servicos.some(function(sv){return sv.nome===c.servico})) h+='<div class="fld wide"><label>Qual serviço</label><input id="aServOutro" value="'+esc(c.servico)+'"></div>';
+  if((AG.config.profissionais||[]).length>1) h+='<div class="fld"><label>Quem atende</label><select id="aProf">'
+    +(AG.config.profissionais||[]).map(function(p){return '<option value="'+p.id+'"'+((c.profId||(equipe()[0]||{}).id)===p.id?' selected':'')+'>'+esc(p.nome)+'</option>'}).join('')+'</select></div>';
   h+='<div class="fld"><label>Data</label><input id="aData" type="date" value="'+esc(c.data||AG.hoje)+'"></div>';
   h+='<div class="fld"><label>Hora</label><input id="aHora" type="time" value="'+esc(c.hora||'09:00')+'"></div>';
   h+='<div class="fld"><label>Duração (min)</label><input id="aDur" inputmode="numeric" value="'+(c.dur||90)+'"></div>';
@@ -541,8 +566,51 @@ function lerForm(){
     nome:$('#aNome').value.trim(), tel:$('#aTel').value.replace(/\D/g,''),
     servico:serv, data:$('#aData').value, hora:$('#aHora').value,
     dur:parseInt($('#aDur').value,10)||90, valor:parseInt(String($('#aValor').value).replace(/\D/g,''),10)||0,
-    obs:$('#aObs').value.trim(), pago:$('#aPago').checked, forcar:$('#aForcar').checked
+    obs:$('#aObs').value.trim(), pago:$('#aPago').checked, forcar:$('#aForcar').checked,
+    prof:($('#aProf')&&$('#aProf').value)||''
   };
+}
+
+function renderEquipe(){
+  var cfg=AG.config, ps=cfg.profissionais||[];
+  var h='<p class="hint">Quem atende no estúdio. Cada profissional tem a sua própria agenda: duas podem atender no mesmo horário sem conflito, e a cliente escolhe com quem quer marcar.</p>';
+  h+=ps.map(function(p,i){
+    return '<div class="prow"><span class="pcor" style="background:'+esc(p.cor)+'"></span>'
+      +'<input data-pnome="'+i+'" value="'+esc(p.nome)+'" maxlength="40" placeholder="Nome">'
+      +'<label class="chk mini"><input type="checkbox" data-pativo="'+i+'"'+(p.ativo?' checked':'')+'> atende</label>'
+      +(ps.length>1?'<button class="x" data-ag="rmprof" data-i="'+i+'" aria-label="Tirar da equipe">×</button>':'')
+      +'</div>';
+  }).join('');
+  h+='<button class="btn sm" data-ag="addprof">+ Adicionar profissional</button>';
+
+  h+='<div class="sep"></div><h3 class="g">Tabela de turno</h3><p class="hint">Quem trabalha em cada dia da semana.</p><div class="tturno"><table><thead><tr><th></th>'
+    +[1,2,3,4,5,6,0].map(function(d){return '<th>'+DIAS_NOME[d].slice(0,3)+'</th>'}).join('')+'</tr></thead><tbody>';
+  h+=ps.map(function(p){
+    return '<tr><th><span class="pcor" style="background:'+esc(p.cor)+'"></span>'+esc(p.nome.split(' ')[0])+'</th>'
+      +[1,2,3,4,5,6,0].map(function(d){
+        var f=(escalaDe(p,d)||[])[0];
+        return '<td'+(p.ativo&&f?'':' class="off"')+'>'+(p.ativo&&f?f[0].slice(0,5)+'<i>'+f[1].slice(0,5)+'</i>':'—')+'</td>';
+      }).join('')+'</tr>';
+  }).join('')+'</tbody></table></div>';
+
+  var ix=Math.min(agProfSel, ps.length-1), sel=ps[ix];
+  h+='<div class="sep"></div><h3 class="g">Escala de '+esc((sel.nome||('profissional '+(ix+1))).split(' ')[0])+'</h3>';
+  if(ps.length>1) h+='<div class="seg sm2">'+ps.map(function(p,i){return '<button data-ag="selprof" data-i="'+i+'"'+(i===ix?' class="on"':'')+'>'+esc((p.nome||('#'+(i+1))).split(' ')[0])+'</button>'}).join('')+'</div>';
+  h+='<label class="chk"><input type="checkbox" data-pprop="'+ix+'"'+(sel.horarios?' checked':'')+'> Tem escala própria (diferente do horário do estúdio)</label>';
+  if(!sel.horarios) h+='<p class="hint">Hoje ela segue o horário do estúdio, em Ajustes.</p>';
+  else {
+    for(var d=0;d<7;d++){
+      var f=(sel.horarios[d]||[])[0]||null, pz=((sel.pausas||{})[d]||[])[0]||null;
+      h+='<div class="hrow"><b>'+DIAS_NOME[d]+'</b>'
+        +'<input type="time" data-pho="'+ix+'" data-d="'+d+'" data-pos="0" value="'+(f?esc(f[0]):'')+'"><span class="off">às</span>'
+        +'<input type="time" data-pho="'+ix+'" data-d="'+d+'" data-pos="1" value="'+(f?esc(f[1]):'')+'">'
+        +'<span class="off">pausa</span>'
+        +'<input type="time" data-ppa="'+ix+'" data-d="'+d+'" data-pos="0" value="'+(pz?esc(pz[0]):'')+'">'
+        +'<input type="time" data-ppa="'+ix+'" data-d="'+d+'" data-pos="1" value="'+(pz?esc(pz[1]):'')+'"></div>';
+    }
+  }
+  h+='<div class="row2" style="margin-top:12px"><button class="btn pri" data-ag="salvarcfg">Salvar equipe e escala</button></div>';
+  return h;
 }
 
 function renderAjustes(){
@@ -746,6 +814,15 @@ sc.addEventListener('input',function(e){
     var d=+t.dataset.hor, f=(AG.config.horarios[d]||[['','']])[0]||['',''];
     f=[f[0]||'',f[1]||'']; f[+t.dataset.pos]=t.value;
     AG.config.horarios[d]=[[f[0],f[1]]]; agMarca();
+  } else if(t.dataset.pnome!==undefined){
+    AG.config.profissionais[+t.dataset.pnome].nome=t.value; agMarca();
+  } else if(t.dataset.pho!==undefined||t.dataset.ppa!==undefined){
+    var ehHor=t.dataset.pho!==undefined, campo=ehHor?'horarios':'pausas';
+    var pp=(AG.config.profissionais||[])[+(ehHor?t.dataset.pho:t.dataset.ppa)]; if(!pp) return;
+    pp[campo]=pp[campo]||{};
+    var dd2=+t.dataset.d, atual=(pp[campo][dd2]||[['','']])[0]||['',''];
+    atual=[atual[0]||'',atual[1]||'']; atual[+t.dataset.pos]=t.value;
+    pp[campo][dd2]=[[atual[0],atual[1]]]; agMarca();
   } else if(t.dataset.pau!==undefined){
     var dd=+t.dataset.pau; AG.config.pausas=AG.config.pausas||{};
     var pf=(AG.config.pausas[dd]||[['','']])[0]||['',''];
@@ -759,6 +836,18 @@ sc.addEventListener('input',function(e){
 });
 
 sc.addEventListener('change',function(e){
+  if(e.target.dataset.pativo!==undefined&&AG){
+    AG.config.profissionais[+e.target.dataset.pativo].ativo=e.target.checked; agMarca(); render(); return;
+  }
+  if(e.target.dataset.pprop!==undefined&&AG){
+    var pp=(AG.config.profissionais||[])[+e.target.dataset.pprop];
+    if(pp){
+      if(e.target.checked){ pp.horarios=JSON.parse(JSON.stringify(AG.config.horarios)); pp.pausas=JSON.parse(JSON.stringify(AG.config.pausas||{})) }
+      else { pp.horarios=null; pp.pausas=null }
+      agMarca(); render();
+    }
+    return;
+  }
   if(e.target.id==='aServ'){
     var o=e.target.options[e.target.selectedIndex];
     var dur=o&&o.dataset?o.dataset.dur:null;
@@ -779,6 +868,21 @@ sc.addEventListener('click',function(e){
   var b=e.target.closest('[data-ag]'); if(!b) return;
   var a=b.dataset.ag;
   if(a==='recarregar'){ carregaAgenda(true); return }
+  if(a==='filtroprof'){ agProf=b.dataset.v; render(); return }
+  if(a==='selprof'){ agProfSel=+b.dataset.i; render(); return }
+  if(a==='addprof'){
+    AG.config.profissionais=(AG.config.profissionais||[]).concat([{id:'',nome:'',cor:'',ativo:true,horarios:null,pausas:null}]);
+    agProfSel=AG.config.profissionais.length-1;
+    agMarca(); render(); return;
+  }
+  if(a==='rmprof'){
+    var ix=+b.dataset.i, fora=(AG.config.profissionais||[])[ix];
+    var quantos=AG.reservas.filter(function(r){return fora&&r.profId===fora.id}).length;
+    if(quantos&&b.dataset.ok!=='1'){ b.dataset.ok='1'; b.textContent='tirar mesmo assim?'; return status('Ela tem '+quantos+' atendimento(s) na agenda. Eles passam para a primeira profissional da lista.','warn') }
+    AG.config.profissionais=(AG.config.profissionais||[]).filter(function(x,i){return i!==ix});
+    if(agProf===(fora||{}).id) agProf='';
+    agMarca(); render(); return;
+  }
   if(a==='view'){ agView=b.dataset.v; agEdit=null; agNovo=null; render(); return }
   if(a==='sem'){ agSemana = b.dataset.v==='0' ? 0 : agSemana+(+b.dataset.v); render(); return }
   if(a==='dia'){ agDia=somaD(agDia||AG.hoje, +b.dataset.v); render(); return }

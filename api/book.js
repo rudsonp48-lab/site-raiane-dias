@@ -1,6 +1,6 @@
 // Público: registra um pedido de horário. A confirmação final é feita pela Raiane no WhatsApp.
 import { lerEstado, gravarEstado } from '../lib/store.js';
-import { normalizaEstado, estadoVazio, podeAgendar, novoId, dataPorExtenso, hojeISO, achaOuCriaCliente } from '../lib/agenda.js';
+import { normalizaEstado, estadoVazio, podeAgendar, novoId, dataPorExtenso, hojeISO, achaOuCriaCliente, quemEstaLivre, profissionaisAtivos } from '../lib/agenda.js';
 
 const limpo = (v, n) => String(v == null ? '' : v).replace(/\s+/g, ' ').trim().slice(0, n);
 
@@ -25,8 +25,22 @@ export default async function handler(req, res) {
 
     const data = String(b.data || '');
     const hora = String(b.hora || '');
-    const erro = podeAgendar(estado, { data, hora, dur: servico.dur });
+    const equipe = profissionaisAtivos(estado.config);
+    const pedida = String(b.prof || '');
+    const escolhida = equipe.find((p) => p.id === pedida);
+    if (pedida && !escolhida) return res.status(400).json({ error: 'Escolha quem vai te atender.' });
+
+    const erro = podeAgendar(estado, { data, hora, dur: servico.dur, profId: escolhida ? escolhida.id : '' });
     if (erro) return res.status(409).json({ error: erro });
+
+    // sem escolha: fica com quem estiver livre naquele horário (a menos ocupada da semana primeiro)
+    let prof = escolhida;
+    if (!prof) {
+      const livres = quemEstaLivre(estado.config, estado.reservas, data, hora, servico.dur);
+      const carga = (p) => estado.reservas.filter((r) => r.profId === p.id && r.data >= hojeISO() && r.status !== 'cancelado').length;
+      prof = livres.sort((a, c) => carga(a) - carga(c))[0];
+      if (!prof) return res.status(409).json({ error: 'Esse horário acabou de ser ocupado. Escolha outro, por favor.' });
+    }
 
     const futuras = estado.reservas.filter((r) => r.tel === tel && r.status !== 'cancelado' && r.data >= hojeISO());
     if (futuras.length >= 3) {
@@ -51,6 +65,7 @@ export default async function handler(req, res) {
       pago: false,
       origem: 'site',
       clienteId: cliente.id,
+      profId: prof.id,
     };
     estado.reservas.push(reserva);
     await gravarEstado(estado, antigas);
@@ -58,7 +73,7 @@ export default async function handler(req, res) {
     return res.status(200).json({
       ok: true,
       id: reserva.id,
-      resumo: { servico: servico.nome, data, hora, dataTexto: dataPorExtenso(data) },
+      resumo: { servico: servico.nome, data, hora, dataTexto: dataPorExtenso(data), com: prof.nome },
     });
   } catch (e) {
     return res.status(500).json({ error: 'Não consegui registrar agora. Tente de novo ou chame no WhatsApp.' });

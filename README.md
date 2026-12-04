@@ -38,3 +38,27 @@ Site (link da bio) feito para celular, com um **painel em `/admin`** para mudar 
   aleatório e com as versões antigas apagadas a cada escrita.
 - **Regras padrão:** terça a quinta 09–18h, sexta 09–19h, sábado 08–17h, grade de 30 em
   30 minutos, 3h de antecedência mínima e agenda aberta por 35 dias.
+
+## Equipe e escala
+
+Em **Agenda → Equipe** você adiciona quem atende no estúdio. Cada profissional tem
+a sua própria agenda: duas podem atender no mesmo horário sem conflito, e a visão
+de semana ganha um filtro por pessoa.
+
+- **Escala própria**: por padrão todas seguem o horário do estúdio (Ajustes). Marcando
+  "tem escala própria", aquela profissional passa a ter os seus dias, horários e pausas.
+- **Tabela de turno**: mostra quem trabalha em cada dia da semana.
+- **No app da cliente**: quando há mais de uma profissional ativa, aparece "Com quem?"
+  com a opção *Tanto faz*. Nesse caso o horário fica com quem estiver livre e com menos
+  atendimentos marcados na frente.
+
+## Meus horários (a cliente remarca sozinha)
+
+No app, em **Agendar → "Já tenho horário marcado"** (ou no endereço `#meus`), a cliente
+escreve o nome e o WhatsApp que usou para marcar e vê os próprios horários.
+
+- Só aparece algo quando **telefone e primeiro nome** batem com a ficha.
+- **Desmarcar** cancela na hora e abre o WhatsApp com o aviso pronto.
+- **Remarcar** desmarca e leva direto para a agenda, liberando o horário para outra cliente.
+- No painel, esses atendimentos aparecem como cancelados com a observação
+  "cancelado pela cliente".
