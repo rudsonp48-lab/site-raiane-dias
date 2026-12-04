@@ -458,7 +458,7 @@ function buildSvcStrip(){
   var ids=['banho','simples','decorado','extremo'];
   $('#svcStrip').innerHTML=L.slice(0,4).map(function(s,i){
     var d=s.d?esc(String(s.d).slice(0,42))+'…':'Toque para agendar';
-    return '<button class="svc" data-svc="'+ids[i]+'"><img data-photo="svc'+(i+1)+'" src="/assets/img/svc'+(i+1)+'.webp" alt="'+esc(s.t||'')+'" loading="lazy">'
+    return '<button class="svc" data-svc="'+esc(ids[i])+'" data-svcnome="'+esc(s.t||'')+'"><img data-photo="svc'+(i+1)+'" src="/assets/img/svc'+(i+1)+'.webp" alt="'+esc(s.t||'')+'" loading="lazy">'
       +'<div><b>'+esc(s.t||'')+'</b><span>'+d+'</span></div></button>';
   }).join('');
 }
@@ -554,6 +554,17 @@ var fecharLb;
   function durTxt(m){var h=Math.floor(m/60),r=m%60;return (h?h+'h':'')+(r?(h?' ':'')+r+'min':'')}
   function msg(t,k){var e=$('#bMsg');e.textContent=t||'';e.className='msg'+(t?' on '+(k||'wait'):'')}
 
+  function norm(t){return String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim()}
+  function acharServico(nome,id){
+    var n=norm(nome);
+    if(n){
+      var exato=st.servicos.filter(function(s){return norm(s.nome)===n})[0];
+      if(exato) return exato;
+      var parcial=st.servicos.filter(function(s){var a=norm(s.nome);return a&&(a.indexOf(n)===0||n.indexOf(a)===0)})[0];
+      if(parcial) return parcial;
+    }
+    return st.servicos.filter(function(s){return s.id===id})[0]||null;
+  }
   function passo(n){
     st.passo=n;
     [1,2,3].forEach(function(i){ $('#step'+i).hidden=(i!==n) });
@@ -639,10 +650,10 @@ var fecharLb;
     if((b=e.target.closest('[data-dia]'))){ st.data=b.dataset.dia; st.hora=null; pintaDias(); pintaHoras(); resumo(); botao(); return }
     if((b=e.target.closest('[data-hora]'))){ st.hora=b.dataset.hora; pintaHoras(); resumo(); botao(); return }
     if((b=e.target.closest('[data-svc]'))){
-      var id=b.dataset.svc;
-      if(st.servicos.some(function(s){return s.id===id})){
-        st.servico=st.servicos.filter(function(s){return s.id===id})[0]; st.hora=null;
-        pintaServicos(); carrega(id).then(function(){ passo(2) });
+      var achado=acharServico(b.dataset.svcnome, b.dataset.svc);
+      if(achado){
+        st.servico=achado; st.hora=null;
+        pintaServicos(); carrega(achado.id).then(function(){ passo(2) });
       } else passo(1);
       return;
     }
