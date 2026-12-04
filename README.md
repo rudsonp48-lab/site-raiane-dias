@@ -90,3 +90,17 @@ navegador apagar a inscrição, o servidor descarta sozinho na primeira tentativ
 Na tela de confirmação e em "Meus horários", a cliente tem o botão **Salvar na agenda do
 meu celular**: baixa um arquivo `.ics` com o horário, lembrete de um dia antes e outro de
 duas horas antes, direto no calendário dela (`/api/ics`).
+
+## Férias e dias fechados
+
+Em **Agenda → Férias**: escolha de/até, um motivo opcional e "Fechar esses dias".
+
+- Os dias somem na hora da agenda do app — nenhuma cliente consegue marcar neles.
+- Quem já tinha horário marcado aparece numa lista, cada uma com a conversa do
+  WhatsApp pronta ("preciso remarcar o seu horário de… me diz qual dia fica melhor").
+  Um toque por cliente; quem já foi avisada fica esmaecida.
+- No fim, dá para cancelar todos esses horários de uma vez (eles saem da agenda com a
+  observação do motivo) ou deixar marcados para remarcar com calma.
+- Os períodos fechados ficam listados e podem ser reabertos a qualquer momento.
+- A mesma lista aparece quando a Raiane muda os dias de atendimento em Ajustes e
+  algum horário já marcado cai num dia que passou a ser fechado.

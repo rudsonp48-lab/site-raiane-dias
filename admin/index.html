@@ -46,6 +46,15 @@ button,input{font-family:inherit;font-size:inherit}
 .scroll{overflow:auto;padding:18px 20px 40px;min-height:0;flex:1}
 h3.g{font-family:Cardo,serif;font-weight:400;font-size:19px;margin:6px 0 10px}
 .hint{color:#8d8d8d;font-size:12px;line-height:1.6;margin:0 0 14px}
+.fer{display:flex;gap:9px;margin-bottom:9px}
+.fld2{flex:1;min-width:0}
+.fld2 label{display:block;font-size:11px;color:#8a8580;margin-bottom:5px}
+.fld2 input{width:100%;background:#1a1a1a;border:1px solid #333;color:#eee;border-radius:10px;padding:10px;box-sizing:border-box}
+.mot{width:100%;background:#1a1a1a;border:1px solid #333;color:#eee;border-radius:10px;padding:10px 12px;box-sizing:border-box}
+.per{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 12px;border-radius:12px;background:#181818;border:1px solid #2a2a2a;margin-bottom:7px}
+.per b{display:block;font-size:14px;font-weight:500}
+.per span{display:block;font-size:11.5px;color:#8a8580;margin-top:2px}
+.at[data-avisada].visitada{opacity:.5}
 .cal{margin:2px 0 4px}
 .cal-h,.cal-g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
 .cal-h span{text-align:center;font-size:10px;letter-spacing:.1em;color:#7d7772;padding:2px 0 6px}
@@ -307,6 +316,10 @@ sc.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)r
  else if(b.dataset.pick){sc.querySelector('input[data-file="'+b.dataset.pick+'"]').click()}
  else if(b.dataset.reset){D.photos[b.dataset.reset]=null;delete pending[b.dataset.reset];render();changed()}
 });
+sc.addEventListener('click',function(e){
+  var av=e.target.closest('[data-avisada]');
+  if(av) av.classList.add('visitada');
+});
 sc.addEventListener('change',function(e){var t=e.target;if(t.dataset.file&&t.files&&t.files[0])pick(t.files[0],t.dataset.file)});
 
 function loadScript(src){return new Promise(function(res,rej){var el=document.createElement('script');el.src=src;el.onload=res;el.onerror=function(){rej(new Error('cdn'))};document.head.appendChild(el)})}
@@ -411,7 +424,7 @@ $('#bSave').addEventListener('click',async function(){
 
 /* ---------------- AGENDA, CLIENTES E FINANCEIRO ---------------- */
 var AG=null, agCarregando=false, agDirty=false;
-var agView='mes', agMes=0, agDiaSel=null, agProf='', agProfSel=0, agSemana=0, agDia=null, agEdit=null, agNovo=null, agCliente=null, agBusca='', finMes=0;
+var agView='mes', agAfetados=null, agMes=0, agDiaSel=null, agProf='', agProfSel=0, agSemana=0, agDia=null, agEdit=null, agNovo=null, agCliente=null, agBusca='', finMes=0;
 var DIAS_NOME=['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
 var DIAS_CURTO=['dom','seg','ter','qua','qui','sex','sáb'];
 var MESES_C=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
@@ -464,7 +477,7 @@ function renderAgenda(){
   if(!AG){ if(!agCarregando) setTimeout(function(){carregaAgenda()},0); return '<p class="hint">Carregando a agenda…</p>' }
   if(AG.erro) return '<p class="hint">'+esc(AG.erro)+'</p><button class="btn sm" data-ag="recarregar">Tentar de novo</button>';
   var h='<div class="seg">'
-    +['mes|Mês','semana|Semana','dia|Dia','equipe|Equipe','ajustes|Ajustes','importar|Importar'].map(function(x){var p=x.split('|');
+    +['mes|Mês','semana|Semana','dia|Dia','ferias|Férias','equipe|Equipe','ajustes|Ajustes','importar|Importar'].map(function(x){var p=x.split('|');
       return '<button data-ag="view" data-v="'+p[0]+'"'+(agView===p[0]?' class="on"':'')+'>'+p[1]+'</button>'}).join('')
     +'</div>';
   if(agNovo) return h+formAtendimento();
@@ -474,6 +487,7 @@ function renderAgenda(){
       +equipe().map(function(p){return '<button data-ag="filtroprof" data-v="'+p.id+'"'+(agProf===p.id?' class="on"':'')+'>'+esc(p.nome.split(' ')[0])+'</button>'}).join('')+'</div>';
   }
   if(agView==='mes') return h+renderMes();
+  if(agView==='ferias') return h+renderFerias();
   if(agView==='equipe') return h+renderEquipe();
   if(agView==='ajustes') return h+renderAjustes();
   if(agView==='importar') return h+renderImportar();
@@ -633,6 +647,74 @@ function lerForm(){
     obs:$('#aObs').value.trim(), pago:$('#aPago').checked, forcar:$('#aForcar').checked,
     prof:($('#aProf')&&$('#aProf').value)||''
   };
+}
+
+function periodos(dias){
+  // junta datas seguidas num período só
+  var fora=[], atual=null;
+  dias.slice().sort().forEach(function(d){
+    if(atual&&somaD(atual.ate,1)===d){ atual.ate=d; return }
+    atual={de:d,ate:d}; fora.push(atual);
+  });
+  return fora;
+}
+
+function renderFerias(){
+  var cfg=AG.config, hoje=AG.hoje, h='';
+  h+='<p class="hint">Feche um período inteiro de uma vez. Os dias somem na hora da agenda do app, e quem já tinha horário marcado aparece aqui para ser avisada.</p>';
+
+  h+='<div class="fer"><div class="fld2"><label>De</label><input type="date" id="ferDe" value="'+hoje+'"></div>'
+    +'<div class="fld2"><label>Até</label><input type="date" id="ferAte" value="'+hoje+'"></div></div>';
+  h+='<input id="ferMotivo" class="mot" maxlength="60" placeholder="Motivo (opcional): férias, viagem, feriado…">';
+  h+='<button class="btn pri" data-ag="fechaperiodo" style="width:100%;margin-top:9px">Fechar esses dias</button>';
+
+  var ps=periodos((cfg.bloqueios||[]).filter(function(d){return d>=somaD(hoje,-30)}));
+  h+='<div class="sep"></div><h3 class="g">Períodos fechados</h3>';
+  if(!ps.length) h+='<p class="hint">Nenhum. A agenda está aberta em todos os dias de atendimento.</p>';
+  else h+=ps.map(function(x){
+    var qtd=AG.reservas.filter(function(r){return r.data>=x.de&&r.data<=x.ate&&r.status!=='cancelado'}).length;
+    return '<div class="per"><div><b>'+(x.de===x.ate?dataCurta(x.de):dataCurta(x.de)+' até '+dataCurta(x.ate))+'</b>'
+      +'<span>'+(x.de===x.ate?'1 dia':(Math.round((new Date(x.ate)-new Date(x.de))/864e5)+1)+' dias')
+      +(qtd?' · '+qtd+' horário(s) ainda marcado(s)':'')+'</span></div>'
+      +'<button class="btn sm" data-ag="abreperiodo" data-de="'+x.de+'" data-ate="'+x.ate+'">Reabrir</button></div>';
+  }).join('');
+
+  h+='<div class="sep"></div><h3 class="g">Dias de atendimento</h3>';
+  h+='<p class="hint">'+[1,2,3,4,5,6,0].map(function(d){
+      var f=(cfg.horarios[d]||[])[0];
+      return DIAS_NOME[d]+': '+(f?f[0]+'–'+f[1]:'fechado');
+    }).join(' · ')+'</p>';
+  h+='<button class="btn sm" data-ag="view" data-v="ajustes">Mudar dias e horários</button>';
+  return h;
+}
+
+function msgRemarcar(r, motivo){
+  var p=String(r.nome||'').split(' ')[0];
+  return 'Oi, '+p+'! Preciso remarcar o seu horário de '+r.servico+', que estava marcado para '
+    +dataCurta(r.data)+' às '+r.hora+(motivo?' — '+motivo:'')+'. '
+    +'Me diz qual dia fica melhor para você que eu já encaixo. Desculpe o transtorno!';
+}
+
+function mostraAfetados(lista, motivo, titulo){
+  agAfetados={lista:lista, motivo:motivo};
+  var h='<div class="sheet"><h4>'+titulo+'</h4>';
+  if(!lista.length){
+    h+='<p class="hint">Nenhuma cliente tinha horário marcado nesses dias. Nada a avisar.</p>'
+      +'<button class="btn" data-ag="view" data-v="ferias">Fechar</button></div>';
+    $('#scroll').innerHTML=h; return;
+  }
+  h+='<p class="hint">'+lista.length+' cliente'+(lista.length>1?'s têm':' tem')+' horário nesses dias. Toque em cada uma para abrir a conversa com a mensagem pronta.</p>';
+  h+=lista.map(function(r){
+    return '<a class="at confirmado" target="_blank" rel="noopener" data-avisada="'+r.id+'" href="'+waLink(r.tel,msgRemarcar(r,motivo))+'">'
+      +'<span class="hh">'+esc(r.hora)+'</span>'
+      +'<span class="mid"><b>'+esc(r.nome)+'</b><span>'+esc(dataCurta(r.data))+' · '+esc(r.servico)+'</span></span>'
+      +'<span class="vv">avisar</span></a>';
+  }).join('');
+  h+='<div class="sep"></div><div class="row2" style="flex-wrap:wrap">'
+    +'<button class="btn pri" data-ag="cancelalote">Cancelar esses horários</button>'
+    +'<button class="btn" data-ag="view" data-v="ferias">Deixar marcados</button></div>'
+    +'<p class="hint">Cancelando, os horários somem da agenda e liberam o dia. Se preferir remarcar com cada uma antes, deixe marcados.</p></div>';
+  $('#scroll').innerHTML=h;
 }
 
 function renderEquipe(){
@@ -1007,6 +1089,33 @@ sc.addEventListener('click',function(e){
   var b=e.target.closest('[data-ag]'); if(!b) return;
   var a=b.dataset.ag;
   if(a==='recarregar'){ carregaAgenda(true); return }
+  if(a==='fechaperiodo'){
+    var de=$('#ferDe').value, ate=$('#ferAte').value||de, mot=($('#ferMotivo')&&$('#ferMotivo').value||'').trim();
+    if(!de) return status('Escolha a data inicial.','warn');
+    if(ate<de) return status('A data final é antes da inicial.','warn');
+    status('Fechando os dias…','');
+    api('bookings',{acao:'bloquear',de:de,ate:ate}).then(function(j){
+      agAplica(j);
+      var texto = mot || (de===ate ? 'o estúdio vai estar fechado nesse dia' : 'vou estar fora de '+dataCurta(de)+' a '+dataCurta(ate));
+      status(j.dias+' dia(s) fechado(s). O app já parou de oferecer esses horários.','ok');
+      mostraAfetados(j.afetados||[], texto, 'Dias fechados: '+(de===ate?dataCurta(de):dataCurta(de)+' a '+dataCurta(ate)));
+    }).catch(function(e){ status(e.message||'Não consegui fechar esses dias.','warn') });
+    return;
+  }
+  if(a==='abreperiodo'){
+    api('bookings',{acao:'bloquear',de:b.dataset.de,ate:b.dataset.ate,remover:true}).then(function(j){
+      agAplica(j); render(); status('Período reaberto. A agenda voltou a oferecer esses dias.','ok');
+    }).catch(function(e){ status(e.message||'Não consegui reabrir.','warn') });
+    return;
+  }
+  if(a==='cancelalote'){
+    if(!agAfetados||!agAfetados.lista.length) return;
+    if(b.dataset.ok!=='1'){ b.dataset.ok='1'; b.textContent='Confirmar: cancelar '+agAfetados.lista.length+' horário(s)'; return }
+    api('bookings',{acao:'cancelarLote', ids:agAfetados.lista.map(function(r){return r.id}), motivo:agAfetados.motivo})
+      .then(function(j){ agAplica(j); agAfetados=null; agView='ferias'; render(); status(j.cancelados+' horário(s) cancelado(s).','ok') })
+      .catch(function(e){ status(e.message||'Não consegui cancelar.','warn') });
+    return;
+  }
   if(a==='mes'){
     agMes = b.dataset.v==='0' ? 0 : agMes+(+b.dataset.v);
     // ao trocar de mês, a seleção vai para o dia 1 (ou para hoje, se for o mês corrente)
@@ -1111,7 +1220,13 @@ sc.addEventListener('click',function(e){
     Object.keys(cfg.horarios).forEach(function(d){ var f=(cfg.horarios[d]||[])[0]; if(!f||!f[0]||!f[1]) delete cfg.horarios[d] });
     cfg.pausas=cfg.pausas||{};
     Object.keys(cfg.pausas).forEach(function(d){ var f=(cfg.pausas[d]||[])[0]; if(!f||!f[0]||!f[1]) delete cfg.pausas[d] });
-    agEnvia({acao:'config',config:cfg},'Agenda salva. O app já mostra os horários novos.').catch(function(){});
+    var antes=AG.reservas.filter(function(r){return r.data>=AG.hoje&&r.status!=='cancelado'});
+    agEnvia({acao:'config',config:cfg},'Agenda salva. O app já mostra os horários novos.').then(function(){
+      var orfas=antes.filter(function(r){
+        return !((AG.config.horarios[dowISO(r.data)]||[]).length) || AG.config.bloqueios.indexOf(r.data)>=0;
+      });
+      if(orfas.length) mostraAfetados(orfas, 'mudei os dias de atendimento', 'Horários em dias que fecharam');
+    }).catch(function(){});
     return;
   }
   if(a==='importar'){ importar(); return }
