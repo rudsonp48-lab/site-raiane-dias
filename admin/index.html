@@ -96,6 +96,18 @@ h3.g{font-family:Cardo,serif;font-weight:400;font-size:19px;margin:6px 0 10px}
 .at .vv{text-align:right;font-size:13px;color:#d8b9a6;white-space:nowrap}
 .at .vv i{display:block;font-style:normal;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#777;margin-top:2px}
 .vago{display:flex;justify-content:space-between;align-items:center;padding:7px 11px;border-radius:10px;border:1px dashed #2e2e2e;color:#6f6a66;font-size:12.5px;margin-bottom:7px;width:100%}
+.tf{display:flex;align-items:center;gap:10px;padding:10px 11px;border-radius:12px;background:#181818;border:1px solid #2a2a2a;margin-bottom:7px}
+.tf.ok{opacity:.5}
+.tf.ok .tt{text-decoration:line-through}
+.tf .bola{width:21px;height:21px;flex:none;border-radius:50%;border:1.5px solid #4a4440;display:grid;place-items:center;color:#d8b9a6;font-size:12px;background:none}
+.tf.ok .bola{background:#d8b9a6;border-color:#d8b9a6;color:#171210}
+.tf .tt{flex:1;font-size:14px;min-width:0}
+.tf .tt small{display:block;font-size:11px;color:#8a8580}
+.tf .st{color:#6a635f;font-size:15px;background:none;border:0}
+.tf.pri .st{color:#d8b9a6}
+.addt{display:flex;gap:7px;margin-bottom:12px;flex-wrap:wrap}
+.addt input{flex:1;min-width:150px;background:#1a1a1a;border:1px solid #333;color:#eee;border-radius:10px;padding:10px 12px}
+.addt select{background:#1a1a1a;border:1px solid #333;color:#eee;border-radius:10px;padding:10px}
 .kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:14px}
 .kpi{background:#181818;border:1px solid #2a2a2a;border-radius:13px;padding:12px}
 .kpi span{display:block;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#8a8580}
@@ -153,6 +165,7 @@ h3.g{font-family:Cardo,serif;font-weight:400;font-size:19px;margin:6px 0 10px}
     </div>
     <div class="tabs">
       <button class="tab on" data-t="agenda">Agenda</button>
+      <button class="tab" data-t="tarefas">Tarefas</button>
       <button class="tab" data-t="clientes">Clientes</button>
       <button class="tab" data-t="fin">Financeiro</button>
       <button class="tab" data-t="prices">Valores</button>
@@ -225,6 +238,7 @@ function priceCol(k,title){
 function render(){
   var sc=$('#scroll'),h='';
   if(tab==='agenda') h=renderAgenda();
+  else if(tab==='tarefas') h=renderTarefas();
   else if(tab==='clientes') h=renderClientes();
   else if(tab==='fin') h=renderFinanceiro();
   else if(tab==='prices') h='<p class="hint">Edite nomes e valores, depois clique em <b>Salvar e publicar</b>. As linhas sem valor não são publicadas.</p>'+priceCol('esq','Coluna da esquerda')+'<div class="sep"></div>'+priceCol('dir','Coluna da direita');
@@ -381,14 +395,14 @@ function waLink(tel,txt){var t=String(tel||'').replace(/\D/g,'');if(!t)return ''
 
 function carregaAgenda(forcar){
   if(agCarregando) return;
-  if(AG&&!forcar){ if(tab==='agenda'||tab==='clientes'||tab==='fin') render(); return }
+  if(AG&&!forcar){ if(tab==='agenda'||tab==='clientes'||tab==='fin'||tab==='tarefas') render(); return }
   agCarregando=true;
   api('bookings',{acao:'listar'}).then(function(j){
-    AG={config:j.config,reservas:j.reservas,clientes:j.clientes||[],hoje:j.hoje}; agDirty=false;
+    AG={config:j.config,reservas:j.reservas,clientes:j.clientes||[],tarefas:j.tarefas||[],hoje:j.hoje}; agDirty=false;
   }).catch(function(e){ AG={erro:e.message||'Não consegui abrir a agenda.'} })
-   .then(function(){ agCarregando=false; if(tab==='agenda'||tab==='clientes'||tab==='fin') render() });
+   .then(function(){ agCarregando=false; if(tab==='agenda'||tab==='clientes'||tab==='fin'||tab==='tarefas') render() });
 }
-function agAplica(j){ AG={config:j.config,reservas:j.reservas,clientes:j.clientes||[],hoje:j.hoje}; agDirty=false; agEdit=null; agNovo=null; render() }
+function agAplica(j){ AG={config:j.config,reservas:j.reservas,clientes:j.clientes||[],tarefas:j.tarefas||[],hoje:j.hoje}; agDirty=false; agEdit=null; agNovo=null; render() }
 function agEnvia(body,okMsg){
   status('Salvando…');
   return api('bookings',body).then(function(j){ agAplica(j); status(okMsg||'Pronto.','ok'); return j })
@@ -541,6 +555,15 @@ function renderAjustes(){
       +'<input type="time" data-hor="'+d+'" data-pos="1" value="'+(f?esc(f[1]):'')+'">'
       +(f?'<button class="btn sm" data-ag="fechar-dia" data-d="'+d+'">Fechar</button>':'<span class="off">fechado</span>')+'</div>';
   }
+  h+='<div class="sep"></div><h3 class="g">Pausas (almoço, intervalo)</h3><p class="hint">Esse intervalo some dos horários oferecidos às clientes.</p>';
+  for(var d2=0;d2<7;d2++){
+    if(!(cfg.horarios[d2]||[]).length) continue;
+    var pz=((cfg.pausas||{})[d2]||[])[0]||null;
+    h+='<div class="hrow"><b>'+DIAS_NOME[d2]+'</b>'
+      +'<input type="time" data-pau="'+d2+'" data-pos="0" value="'+(pz?esc(pz[0]):'')+'"><span class="off">às</span>'
+      +'<input type="time" data-pau="'+d2+'" data-pos="1" value="'+(pz?esc(pz[1]):'')+'">'
+      +(pz?'<button class="btn sm" data-ag="rmpausa" data-d="'+d2+'">Tirar</button>':'<span class="off">sem pausa</span>')+'</div>';
+  }
   h+='<div class="sep"></div><h3 class="g">Serviços e duração</h3><p class="hint">A duração define os horários que aparecem para a cliente.</p>';
   cfg.servicos.forEach(function(sv,i){
     h+='<div class="sv-row"><input class="nm" data-sva="'+i+'" data-f="nome" value="'+esc(sv.nome)+'"><input class="du" data-sva="'+i+'" data-f="dur" inputmode="numeric" value="'+sv.dur+'"><span class="off">min</span><button class="x" data-ag="rmserv" data-i="'+i+'">×</button></div>';
@@ -562,6 +585,46 @@ function renderImportar(){
     +'<div class="fld"><label>Ou cole aqui</label><textarea id="impTxt" rows="7" placeholder="nome;telefone;data;hora;servico;valor&#10;Ana Paula;61999990000;2026-12-10;14:00;Alongamento;165"></textarea></div>'
     +'<button class="btn pri" data-ag="importar">Conferir e importar</button>'
     +'<div id="impOut" class="hint"></div>';
+}
+
+/* ---------- aba TAREFAS (planejador) ---------- */
+function tarefasDoDiaP(iso){
+  var d=dowISO(iso);
+  return (AG.tarefas||[]).filter(function(t){ return t.data===iso || (t.dow===d && !t.data) })
+    .map(function(t){ return Object.assign({},t,{concluida: t.dow===null||t.dow===undefined ? t.feita : t.feitaEm===iso}) })
+    .sort(function(a,b){ return (b.prioridade?1:0)-(a.prioridade?1:0) });
+}
+function linhaTarefa(t,iso){
+  return '<div class="tf'+(t.concluida?' ok':'')+(t.prioridade?' pri':'')+'">'
+    +'<button class="bola" data-ag="tconcluir" data-id="'+t.id+'" data-dia="'+iso+'" aria-label="Concluir">'+(t.concluida?'✓':'')+'</button>'
+    +'<span class="tt">'+esc(t.titulo)+(t.dow!==null&&t.dow!==undefined?'<small>toda '+DIAS_NOME[t.dow].toLowerCase()+'</small>':'')+'</span>'
+    +'<button class="st" data-ag="tprio" data-id="'+t.id+'" data-v="'+(t.prioridade?0:1)+'" aria-label="Prioridade">'+(t.prioridade?'★':'☆')+'</button>'
+    +'<button class="x" data-ag="tremover" data-id="'+t.id+'" aria-label="Apagar">×</button></div>';
+}
+function renderTarefas(){
+  if(!AG){ if(!agCarregando) setTimeout(function(){carregaAgenda()},0); return '<p class="hint">Carregando…</p>' }
+  if(AG.erro) return '<p class="hint">'+esc(AG.erro)+'</p>';
+  var hoje=AG.hoje;
+  var h='<p class="hint">O que precisa ser feito antes, durante e depois dos atendimentos. As tarefas de "toda semana" voltam sozinhas no dia certo.</p>';
+  h+='<div class="addt"><input id="tTxt" placeholder="Ex.: repor algodão, pagar fornecedor" maxlength="120">'
+    +'<select id="tQuando">'
+    +'<option value="hoje">Hoje</option><option value="amanha">Amanhã</option>'
+    +'<option value="semanal">Toda '+DIAS_NOME[dowISO(hoje)].toLowerCase()+'</option>'
+    +'<option value="sem">Sem data</option></select>'
+    +'<button class="btn pri sm" data-ag="tadd">Adicionar</button></div>';
+  for(var i=0;i<7;i++){
+    var d=somaD(hoje,i), ts=tarefasDoDiaP(d);
+    if(!ts.length && i>0) continue;
+    var pend=ts.filter(function(t){return !t.concluida}).length;
+    h+='<div class="dia-h"><b>'+(i===0?'Hoje':i===1?'Amanhã':DIAS_NOME[dowISO(d)]+' '+(+d.split('-')[2])+'/'+(+d.split('-')[1]))+'</b><span>'+(ts.length?pend+' pendente(s)':'nada marcado')+'</span></div>';
+    h+=ts.map(function(t){return linhaTarefa(t,d)}).join('')||'<p class="hint">Dia livre de tarefas.</p>';
+  }
+  var sem=(AG.tarefas||[]).filter(function(t){return !t.data&&(t.dow===null||t.dow===undefined)});
+  if(sem.length){
+    h+='<div class="dia-h"><b>Sem data</b><span>'+sem.filter(function(t){return !t.feita}).length+' pendente(s)</span></div>';
+    h+=sem.map(function(t){return linhaTarefa(Object.assign({},t,{concluida:t.feita}),hoje)}).join('');
+  }
+  return h;
 }
 
 /* ---------- aba CLIENTES ---------- */
@@ -683,6 +746,11 @@ sc.addEventListener('input',function(e){
     var d=+t.dataset.hor, f=(AG.config.horarios[d]||[['','']])[0]||['',''];
     f=[f[0]||'',f[1]||'']; f[+t.dataset.pos]=t.value;
     AG.config.horarios[d]=[[f[0],f[1]]]; agMarca();
+  } else if(t.dataset.pau!==undefined){
+    var dd=+t.dataset.pau; AG.config.pausas=AG.config.pausas||{};
+    var pf=(AG.config.pausas[dd]||[['','']])[0]||['',''];
+    pf=[pf[0]||'',pf[1]||'']; pf[+t.dataset.pos]=t.value;
+    AG.config.pausas[dd]=[[pf[0],pf[1]]]; agMarca();
   } else if(t.dataset.sva!==undefined){
     var sv=AG.config.servicos[+t.dataset.sva]; if(!sv) return;
     if(t.dataset.f==='nome') sv.nome=t.value; else sv.dur=parseInt(t.value,10)||0;
@@ -729,6 +797,18 @@ sc.addEventListener('click',function(e){
   if(a==='status'){ agEnvia({acao:'status',id:b.dataset.id,status:b.dataset.v},'Pronto.').catch(function(){}); return }
   if(a==='pagar'){ agEnvia({acao:'editar',id:b.dataset.id,pago:true},'Marcado como pago.').catch(function(){}); return }
   if(a==='ficha'){ agCliente=b.dataset.id; render(); return }
+  if(a==='tadd'){
+    var txtv=($('#tTxt')&&$('#tTxt').value||'').trim(); if(!txtv) return status('Escreva a tarefa.','warn');
+    var q=$('#tQuando').value, t={titulo:txtv};
+    if(q==='hoje') t.data=AG.hoje;
+    else if(q==='amanha') t.data=somaD(AG.hoje,1);
+    else if(q==='semanal') t.dow=dowISO(AG.hoje);
+    agEnvia({acao:'tarefa',tarefa:t},'Tarefa adicionada.').catch(function(){});
+    return;
+  }
+  if(a==='tconcluir'){ agEnvia({acao:'tarefa',concluir:b.dataset.id,dia:b.dataset.dia},'').catch(function(){}); return }
+  if(a==='tprio'){ agEnvia({acao:'tarefa',tarefa:{id:b.dataset.id,prioridade:b.dataset.v==='1'}},'').catch(function(){}); return }
+  if(a==='tremover'){ agEnvia({acao:'tarefa',remover:b.dataset.id},'Tarefa apagada.').catch(function(){}); return }
   if(a==='voltarcli'){ agCliente=null; render(); return }
   if(a==='apagarcli'){
     var n=+b.dataset.n||0, av=$('#avisoApagar');
@@ -760,6 +840,7 @@ sc.addEventListener('click',function(e){
     $('#scroll').innerHTML=h; return;
   }
   if(a==='fechar-dia'){ AG.config.horarios[+b.dataset.d]=[]; agMarca(); render(); return }
+  if(a==='rmpausa'){ if(AG.config.pausas) delete AG.config.pausas[+b.dataset.d]; agMarca(); render(); return }
   if(a==='addserv'){ AG.config.servicos.push({id:'',nome:'Novo serviço',dur:60}); agMarca(); render(); return }
   if(a==='rmserv'){ AG.config.servicos.splice(+b.dataset.i,1); agMarca(); render(); return }
   if(a==='bloquear'){ var v=$('#agData')&&$('#agData').value; if(!v) return status('Escolha a data.','warn'); agEnvia({acao:'bloquear',data:v},'Dia fechado.').catch(function(){}); return }
@@ -767,6 +848,8 @@ sc.addEventListener('click',function(e){
   if(a==='salvarcfg'){
     var cfg=JSON.parse(JSON.stringify(AG.config));
     Object.keys(cfg.horarios).forEach(function(d){ var f=(cfg.horarios[d]||[])[0]; if(!f||!f[0]||!f[1]) delete cfg.horarios[d] });
+    cfg.pausas=cfg.pausas||{};
+    Object.keys(cfg.pausas).forEach(function(d){ var f=(cfg.pausas[d]||[])[0]; if(!f||!f[0]||!f[1]) delete cfg.pausas[d] });
     agEnvia({acao:'config',config:cfg},'Agenda salva. O app já mostra os horários novos.').catch(function(){});
     return;
   }
