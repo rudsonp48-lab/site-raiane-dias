@@ -1,6 +1,6 @@
 // Público: registra um pedido de horário. A confirmação final é feita pela Raiane no WhatsApp.
 import { lerEstado, gravarEstado } from '../lib/store.js';
-import { normalizaEstado, estadoVazio, podeAgendar, novoId, dataPorExtenso, hojeISO } from '../lib/agenda.js';
+import { normalizaEstado, estadoVazio, podeAgendar, novoId, dataPorExtenso, hojeISO, achaOuCriaCliente } from '../lib/agenda.js';
 
 const limpo = (v, n) => String(v == null ? '' : v).replace(/\s+/g, ' ').trim().slice(0, n);
 
@@ -33,6 +33,9 @@ export default async function handler(req, res) {
       return res.status(429).json({ error: 'Você já tem horários marcados. Fale com a Raiane no WhatsApp para marcar mais um.' });
     }
 
+    const cliente = achaOuCriaCliente(estado, { nome, tel });
+    if (obs && !cliente.obs) cliente.obs = obs;
+
     const reserva = {
       id: novoId(),
       data,
@@ -44,6 +47,10 @@ export default async function handler(req, res) {
       obs,
       status: 'pendente',
       criado: new Date().toISOString(),
+      valor: 0,
+      pago: false,
+      origem: 'site',
+      clienteId: cliente.id,
     };
     estado.reservas.push(reserva);
     await gravarEstado(estado, antigas);
