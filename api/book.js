@@ -1,5 +1,6 @@
 // Público: registra um pedido de horário. A confirmação final é feita pela Raiane no WhatsApp.
 import { lerEstado, gravarEstado } from '../lib/store.js';
+import { avisaTodos } from '../lib/push.js';
 import { normalizaEstado, estadoVazio, podeAgendar, novoId, dataPorExtenso, hojeISO, achaOuCriaCliente, quemEstaLivre, profissionaisAtivos } from '../lib/agenda.js';
 
 const limpo = (v, n) => String(v == null ? '' : v).replace(/\s+/g, ' ').trim().slice(0, n);
@@ -68,6 +69,21 @@ export default async function handler(req, res) {
       profId: prof.id,
     };
     estado.reservas.push(reserva);
+
+    // avisa a Raiane no celular (se falhar, o agendamento continua valendo)
+    try {
+      if (estado.avisos && estado.avisos.length) {
+        const mortas = await avisaTodos(estado.avisos, {
+          titulo: 'Novo horário pedido',
+          corpo: nome + ' · ' + dataPorExtenso(data) + ' às ' + hora + ' · ' + servico.nome
+            + (estado.config.profissionais.length > 1 ? ' · com ' + prof.nome : ''),
+          url: '/admin',
+          tag: 'pedido-' + reserva.id,
+        });
+        if (mortas.length) estado.avisos = estado.avisos.filter((a) => !mortas.includes(a.endpoint));
+      }
+    } catch (e) { /* aviso é extra, nunca derruba o agendamento */ }
+
     await gravarEstado(estado, antigas);
 
     return res.status(200).json({

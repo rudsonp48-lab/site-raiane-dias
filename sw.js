@@ -49,3 +49,27 @@ self.addEventListener('fetch', (e) => {
     }).catch(() => hit))
   );
 });
+
+/* ---------- avisos para a Raiane ---------- */
+self.addEventListener('push', (e) => {
+  let d = { titulo: 'Studio Raiane Dias', corpo: 'Você tem novidade na agenda.', url: '/admin' };
+  try { if (e.data) d = Object.assign(d, e.data.json()); } catch (err) { try { d.corpo = e.data.text(); } catch (err2) {} }
+  e.waitUntil(self.registration.showNotification(d.titulo, {
+    body: d.corpo,
+    icon: '/assets/icon-192.png',
+    badge: '/assets/icon-192.png',
+    tag: d.tag || 'agenda',
+    renotify: true,
+    data: { url: d.url || '/admin' },
+    vibrate: [60, 40, 60],
+  }));
+});
+
+self.addEventListener('notificationclick', (e) => {
+  e.notification.close();
+  const destino = (e.notification.data && e.notification.data.url) || '/admin';
+  e.waitUntil(clients.matchAll({ type: 'window', includeUncontrolled: true }).then((js) => {
+    for (const c of js) if (c.url.includes('/admin') && 'focus' in c) return c.focus();
+    return clients.openWindow(destino);
+  }));
+});

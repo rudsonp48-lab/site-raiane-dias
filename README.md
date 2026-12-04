@@ -62,3 +62,31 @@ escreve o nome e o WhatsApp que usou para marcar e vê os próprios horários.
 - **Remarcar** desmarca e leva direto para a agenda, liberando o horário para outra cliente.
 - No painel, esses atendimentos aparecem como cancelados com a observação
   "cancelado pela cliente".
+
+## Avisos no celular da Raiane
+
+O app avisa a Raiane por notificação (Web Push), sem depender de a cliente mandar
+mensagem no WhatsApp:
+
+- **a cada horário novo** marcado pelo app, com nome, dia, hora e serviço;
+- **todo dia por volta das 18h**, o resumo dos atendimentos do dia seguinte, e o toque
+  na notificação abre direto a lista de lembretes prontos para disparar no WhatsApp.
+
+Para ligar, uma vez só:
+
+1. Na Vercel, em Settings › Environment Variables, cadastre `VAPID_PUBLICA`,
+   `VAPID_PRIVADA` e `VAPID_CONTATO` (as chaves foram geradas junto com este projeto).
+   Opcionalmente `CRON_SECRET`, que a Vercel usa para proteger o cron.
+2. Faça um novo deploy para as variáveis valerem.
+3. No celular da Raiane: abra `/admin`, adicione à Tela de Início (no iPhone isso é
+   obrigatório para notificações) e, em Agenda → Ajustes → Avisos no celular, toque em
+   "Ligar avisos neste celular". Chega um aviso de teste na hora.
+
+Dá para ligar em mais de um aparelho; cada um recebe. Se um aparelho for trocado ou o
+navegador apagar a inscrição, o servidor descarta sozinho na primeira tentativa falha.
+
+## Lembrete da cliente
+
+Na tela de confirmação e em "Meus horários", a cliente tem o botão **Salvar na agenda do
+meu celular**: baixa um arquivo `.ics` com o horário, lembrete de um dia antes e outro de
+duas horas antes, direto no calendário dela (`/api/ics`).

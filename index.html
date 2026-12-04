@@ -335,6 +335,7 @@ button,input,textarea{font:inherit;color:inherit;background:none;border:0}
         <h3 class="serif">Horário reservado</h3>
         <p id="okTxt">—</p>
         <a class="btn pri" id="okWa" style="width:100%" target="_blank" rel="noopener">Confirmar no WhatsApp</a>
+        <a class="btn" id="okIcs" style="width:100%;margin-top:8px">Salvar na agenda do meu celular</a>
         <p class="hint">Seu horário fica guardado como pedido até a Raiane confirmar por lá.</p>
         <button class="btn sm" id="okAgain" style="margin-top:14px">Marcar outro</button>
       </div>
@@ -566,6 +567,10 @@ var fecharLb;
   function dow(iso){var p=iso.split('-').map(Number);return new Date(Date.UTC(p[0],p[1]-1,p[2])).getUTCDay()}
   function ext(iso){var p=iso.split('-').map(Number);return EXT[dow(iso)]+', '+p[2]+' de '+MESES[p[1]-1]}
   function durTxt(m){var h=Math.floor(m/60),r=m%60;return (h?h+'h':'')+(r?(h?' ':'')+r+'min':'')}
+  function icsLink(servico,data,hora,dur){
+    return '/api/ics?s='+encodeURIComponent(servico)+'&d='+data+'&h='+hora+'&dur='+(dur||90);
+  }
+  window.icsLink=icsLink;
   function msg(t,k){var e=$('#bMsg');e.textContent=t||'';e.className='msg'+(t?' on '+(k||'wait'):'')}
 
   function norm(t){return String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim()}
@@ -729,6 +734,7 @@ var fecharLb;
         var comQuem=(st.equipe&&st.equipe.length>1&&j.resumo.com)?'\n• Com: '+j.resumo.com:'';
         var txt='Olá, Raiane! Reservei um horário pelo app:\n\n• '+j.resumo.servico+'\n• '+j.resumo.dataTexto+' às '+j.resumo.hora+comQuem+'\n• Nome: '+nome+'\n'+(obs?'• Obs.: '+obs+'\n':'')+'\nPode confirmar, por favor?';
         var url=linkWa(txt);
+        $('#okIcs').href=icsLink(j.resumo.servico,st.data,st.hora,st.servico.dur);
         $('#okTxt').textContent=j.resumo.servico+' · '+j.resumo.dataTexto+' às '+j.resumo.hora+((st.equipe&&st.equipe.length>1&&j.resumo.com)?' com '+j.resumo.com:'')+'.';
         var a=$('#okWa'); if(url) a.href=url; else a.hidden=true;
         $('#bookFlow').hidden=true; $('#bookOk').hidden=false; $('#v-agendar').scrollTop=0;
@@ -779,6 +785,7 @@ var fecharLb;
           +'<p>'+esc(r.dataTexto)+' às '+esc(r.hora)+(r.com?' · com '+esc(r.com):'')+'</p>'
           +'<p style="margin-top:4px">'+(r.status==='confirmado'?'Confirmado':'Aguardando confirmação no WhatsApp')+'</p>'
           +'<div class="acoes">'
+          +'<a class="btn" href="'+window.icsLink(r.servico,r.data,r.hora,90)+'">Salvar na agenda</a>'
           +'<button class="btn" data-remarcar="'+r.id+'">Remarcar</button>'
           +'<button class="btn" data-desmarcar="'+r.id+'">Desmarcar</button>'
           +'</div></div>';
