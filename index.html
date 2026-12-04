@@ -650,6 +650,7 @@ var fecharLb;
     if((b=e.target.closest('[data-dia]'))){ st.data=b.dataset.dia; st.hora=null; pintaDias(); pintaHoras(); resumo(); botao(); return }
     if((b=e.target.closest('[data-hora]'))){ st.hora=b.dataset.hora; pintaHoras(); resumo(); botao(); return }
     if((b=e.target.closest('[data-svc]'))){
+      go('agendar');
       var achado=acharServico(b.dataset.svcnome, b.dataset.svc);
       if(achado){
         st.servico=achado; st.hora=null;
@@ -658,6 +659,7 @@ var fecharLb;
       return;
     }
     if((b=e.target.closest('[data-slot]'))){
+      go('agendar');
       var pr=b.dataset.slot.split('|');
       st.data=pr[0]; st.hora=pr[1];
       pintaDias(); pintaHoras(); resumo(); passo(2);
