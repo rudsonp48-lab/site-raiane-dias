@@ -27,80 +27,16 @@ Site (link da bio) feito para celular, com um **painel em `/admin`** para mudar 
 - `api/` — `content` (lê), `login`, `save`, `upload` (exigem senha)
 - `lib/` — autenticação e validação
 
-## Agenda online (novo)
+## O que o site faz hoje
 
-- **Site:** a seção "Escolha seu horário" lê `/api/slots` e mostra só os horários livres
-  de terça a sábado. Ao reservar, chama `/api/book`, grava o pedido e abre o WhatsApp
-  com a mensagem pronta para a Raiane confirmar.
-- **Painel:** aba **Agenda** (`/admin`) lista os pedidos, confirma, cancela, muda os
-  horários de atendimento de cada dia, a duração de cada serviço e fecha dias (feriados).
-- **Onde ficam os dados:** `agenda/estado.json` no Vercel Blob, gravado com endereço
-  aleatório e com as versões antigas apagadas a cada escrita.
-- **Regras padrão:** terça a quinta 09–18h, sexta 09–19h, sábado 08–17h, grade de 30 em
-  30 minutos, 3h de antecedência mínima e agenda aberta por 35 dias.
+Vitrine do estúdio, sem agendamento: portfólio, tabela de valores, apresentação e
+contato pelo WhatsApp. A cliente fala direto com a Raiane para marcar.
 
-## Equipe e escala
+O painel em `/admin` serve para a Raiane editar, sem mexer em código:
 
-Em **Agenda → Equipe** você adiciona quem atende no estúdio. Cada profissional tem
-a sua própria agenda: duas podem atender no mesmo horário sem conflito, e a visão
-de semana ganha um filtro por pessoa.
+- **Valores** — nomes e preços das duas colunas da tabela;
+- **Fotos** — a foto de capa, a do Estúdio, as quatro dos serviços (com nome e
+  descrição de cada um) e as do portfólio;
+- **Contatos** — número do WhatsApp e Instagram, que alimentam todos os botões.
 
-- **Escala própria**: por padrão todas seguem o horário do estúdio (Ajustes). Marcando
-  "tem escala própria", aquela profissional passa a ter os seus dias, horários e pausas.
-- **Tabela de turno**: mostra quem trabalha em cada dia da semana.
-- **No app da cliente**: quando há mais de uma profissional ativa, aparece "Com quem?"
-  com a opção *Tanto faz*. Nesse caso o horário fica com quem estiver livre e com menos
-  atendimentos marcados na frente.
-
-## Meus horários (a cliente remarca sozinha)
-
-No app, em **Agendar → "Já tenho horário marcado"** (ou no endereço `#meus`), a cliente
-escreve o nome e o WhatsApp que usou para marcar e vê os próprios horários.
-
-- Só aparece algo quando **telefone e primeiro nome** batem com a ficha.
-- **Desmarcar** cancela na hora e abre o WhatsApp com o aviso pronto.
-- **Remarcar** desmarca e leva direto para a agenda, liberando o horário para outra cliente.
-- No painel, esses atendimentos aparecem como cancelados com a observação
-  "cancelado pela cliente".
-
-## Avisos no celular da Raiane
-
-O app avisa a Raiane por notificação (Web Push), sem depender de a cliente mandar
-mensagem no WhatsApp:
-
-- **a cada horário novo** marcado pelo app, com nome, dia, hora e serviço;
-- **todo dia por volta das 18h**, o resumo dos atendimentos do dia seguinte, e o toque
-  na notificação abre direto a lista de lembretes prontos para disparar no WhatsApp.
-
-Para ligar, uma vez só:
-
-1. Na Vercel, em Settings › Environment Variables, cadastre `VAPID_PUBLICA`,
-   `VAPID_PRIVADA` e `VAPID_CONTATO` (as chaves foram geradas junto com este projeto).
-   Opcionalmente `CRON_SECRET`, que a Vercel usa para proteger o cron.
-2. Faça um novo deploy para as variáveis valerem.
-3. No celular da Raiane: abra `/admin`, adicione à Tela de Início (no iPhone isso é
-   obrigatório para notificações) e, em Agenda → Ajustes → Avisos no celular, toque em
-   "Ligar avisos neste celular". Chega um aviso de teste na hora.
-
-Dá para ligar em mais de um aparelho; cada um recebe. Se um aparelho for trocado ou o
-navegador apagar a inscrição, o servidor descarta sozinho na primeira tentativa falha.
-
-## Lembrete da cliente
-
-Na tela de confirmação e em "Meus horários", a cliente tem o botão **Salvar na agenda do
-meu celular**: baixa um arquivo `.ics` com o horário, lembrete de um dia antes e outro de
-duas horas antes, direto no calendário dela (`/api/ics`).
-
-## Férias e dias fechados
-
-Em **Agenda → Férias**: escolha de/até, um motivo opcional e "Fechar esses dias".
-
-- Os dias somem na hora da agenda do app — nenhuma cliente consegue marcar neles.
-- Quem já tinha horário marcado aparece numa lista, cada uma com a conversa do
-  WhatsApp pronta ("preciso remarcar o seu horário de… me diz qual dia fica melhor").
-  Um toque por cliente; quem já foi avisada fica esmaecida.
-- No fim, dá para cancelar todos esses horários de uma vez (eles saem da agenda com a
-  observação do motivo) ou deixar marcados para remarcar com calma.
-- Os períodos fechados ficam listados e podem ser reabertos a qualquer momento.
-- A mesma lista aparece quando a Raiane muda os dias de atendimento em Ajustes e
-  algum horário já marcado cai num dia que passou a ser fechado.
+Depois de editar, **Salvar e publicar**. O site lê tudo de `/api/content`.

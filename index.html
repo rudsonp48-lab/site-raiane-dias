@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Raiane Dias · Nail Designer · Samambaia, DF</title>
-<meta name="description" content="Nail designer em Samambaia, DF. Banho de gel, alongamentos e nail art. Veja os horários livres e agende pelo app: terça a sábado.">
+<meta name="description" content="Nail designer em Samambaia, DF. Banho de gel, alongamentos e nail art. Veja o portfólio, os valores e fale pelo WhatsApp.">
 <meta name="theme-color" content="#080808">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -15,7 +15,7 @@
 <link rel="manifest" href="/manifest.webmanifest">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Raiane Dias · Nail Designer">
-<meta property="og:description" content="Unhas feitas à mão em Samambaia, DF. Agende seu horário pelo app.">
+<meta property="og:description" content="Unhas feitas à mão em Samambaia, DF. Portfólio e valores no app.">
 <meta property="og:image" content="https://site-raiane-dias.vercel.app/assets/img/og.jpg">
 <link rel="preload" as="image" href="/assets/img/hero.webp" fetchpriority="high">
 <style>
@@ -141,82 +141,11 @@ button,input,textarea{font:inherit;color:inherit;background:none;border:0}
 .inst p{flex:1;font-size:12.5px;color:var(--mut);line-height:1.5}
 .inst b{color:var(--ink);font-weight:400}
 
-/* agendar */
-.prog{display:flex;gap:6px;margin:16px 0 18px}
-.prog i{flex:1;height:3px;border-radius:3px;background:var(--line);transition:background .4s var(--ease)}
-.prog i.on{background:var(--gold)}
-.opt{display:flex;align-items:center;gap:13px;width:100%;padding:14px;border-radius:17px;background:var(--card);border:1px solid var(--line);text-align:left;margin-bottom:9px;
-     transition:border-color .25s var(--ease),background .25s var(--ease),transform .15s var(--ease)}
-.opt:active{transform:scale(.985)}
-.opt.on{border-color:var(--gold);background:rgba(216,185,166,.09)}
-.opt .t{flex:1}
-.opt .t b{display:block;font-weight:400;font-size:15.5px}
-.opt .t span{display:block;font-size:12px;color:var(--mut);margin-top:2px}
-.opt .chev{color:var(--mut);font-size:20px}
-.opt.on .chev{color:var(--gold)}
-.svcs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:18px}
-    .sopt{text-align:left;padding:12px 13px;border-radius:14px;background:var(--card);border:1px solid var(--line);color:var(--ink);
-      transition:background .22s var(--ease),border-color .22s var(--ease),transform .14s var(--ease)}
-    .sopt:active{transform:scale(.97)}
-    .sopt b{display:block;font-size:13.5px;font-weight:400;line-height:1.3}
-    .sopt span{display:block;font-size:11px;color:var(--mut);margin-top:3px}
-    .sopt.on{background:var(--gold);border-color:var(--gold);color:#120d0a}
-    .sopt.on span{color:#5c4535}
-    .cal{margin:0 0 16px}
-    .cal-topo{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
-    .cal-topo b{font-family:Cardo,serif;font-size:19px;font-weight:400;letter-spacing:.01em}
-    .cal-nav{width:38px;height:38px;border-radius:50%;background:var(--card);border:1px solid var(--line);color:var(--ink);font-size:17px;line-height:1;
-      display:grid;place-items:center;transition:background .2s var(--ease),opacity .2s}
-    .cal-nav:disabled{opacity:.3}
-    .cal-nav:active{background:#241d19}
-    .cal-sem,.cal-grade{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
-    .cal-sem span{text-align:center;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);padding-bottom:8px}
-    .dia{aspect-ratio:1/1.08;border-radius:14px;background:var(--card);border:1px solid var(--line);color:var(--ink);
-      display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:0;
-      transition:background .22s var(--ease),border-color .22s var(--ease),transform .14s var(--ease)}
-    .dia b{font-family:Cardo,serif;font-size:19px;font-weight:400;line-height:1}
-    .dia i{font-style:normal;width:4px;height:4px;border-radius:50%;background:var(--gold);opacity:.85}
-    .dia:active{transform:scale(.94)}
-    .dia.fora{background:none;border:0;pointer-events:none}
-    .dia.off{background:none;border-color:transparent;color:#4b4541;pointer-events:none}
-    .dia.off i{display:none}
-    .dia.hoje{border-color:#6a5648}
-    .dia.on{background:var(--gold);border-color:var(--gold);color:#120d0a}
-    .dia.on i{background:#5c4535;opacity:1}
-    .days{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 calc(var(--pad) * -1);padding:2px var(--pad) 10px;scroll-snap-type:x proximity}
-.day{flex:none;width:72px;padding:11px 4px;border-radius:16px;background:var(--card);border:1px solid var(--line);text-align:center;scroll-snap-align:start;
-     transition:background .25s var(--ease),border-color .25s var(--ease),transform .15s var(--ease)}
-.day:active{transform:scale(.95)}
-.day span{display:block;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
-.day b{display:block;font-family:Cardo,serif;font-size:23px;font-weight:400;line-height:1.15}
-.day em{display:block;font-style:normal;font-size:9.5px;color:var(--gold);margin-top:2px}
-.day.on{background:var(--gold);border-color:var(--gold);color:#120d0a}
-.day.on span,.day.on em{color:#5c4535}
-.hours{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:8px}
-.hr{padding:13px 4px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-size:14.5px;text-align:center;
-    transition:background .25s var(--ease),border-color .25s var(--ease),transform .15s var(--ease)}
-.hr:active{transform:scale(.95)}
-.hr.on{background:var(--gold);border-color:var(--gold);color:#120d0a;font-weight:500}
-.fld{margin-bottom:12px}
-.fld label{display:block;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);margin-bottom:6px}
-.fld input,.fld textarea{width:100%;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 14px;font-size:16px}
-.fld input:focus,.fld textarea:focus{border-color:var(--gold);outline:none}
-.fld textarea{resize:none;min-height:70px}
-.sum{display:grid;gap:8px;padding:15px;border-radius:17px;background:rgba(216,185,166,.07);border:1px solid rgba(216,185,166,.2);margin:16px 0}
-.sum div{display:flex;justify-content:space-between;gap:12px;font-size:13.5px;color:var(--mut)}
-.sum b{color:var(--ink);font-weight:400;text-align:right}
+.svcs{display:flex;gap:9px;overflow-x:auto;scrollbar-width:none;margin:0 calc(var(--pad) * -1);padding:2px var(--pad) 4px;scroll-snap-type:x proximity}
 .msg{display:none;margin-top:12px;padding:12px 14px;border-radius:13px;font-size:13.5px;line-height:1.5}
 .msg.on{display:block}
 .msg.err{background:rgba(180,60,55,.15);border:1px solid rgba(214,80,70,.35);color:#f2b8b3}
 .msg.wait{background:var(--card);border:1px solid var(--line);color:var(--mut)}
-.cta-fix{position:sticky;bottom:0;margin:18px calc(var(--pad) * -1) 0;padding:14px var(--pad) 16px;
-         background:linear-gradient(180deg,rgba(8,8,8,0),var(--bg) 30%);display:flex;gap:9px}
-.cta-fix .btn{flex:1}
-.ok{text-align:center;padding:30px 6px}
-.ok .tk{width:66px;height:66px;margin:0 auto 18px;border-radius:50%;background:rgba(216,185,166,.12);border:1px solid var(--gold);display:grid;place-items:center;color:var(--gold);font-size:28px;animation:pop .5s var(--ease)}
-@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
-.ok h3{font-family:Cardo,serif;font-weight:400;font-size:27px;margin-bottom:8px}
-.ok p{color:var(--mut);font-size:14px;max-width:30ch;margin:0 auto 20px}
 .hint{font-size:12px;color:var(--mut);line-height:1.5;margin-top:10px}
 
 /* trabalhos */
@@ -281,19 +210,14 @@ button,input,textarea{font:inherit;color:inherit;background:none;border:0}
         <div class="hero-c">
           <span class="kick">Nail designer · desde 2009</span>
           <h2>Raiane Dias</h2>
-          <p>Unhas feitas à mão, no seu horário — Samambaia, DF.</p>
+          <p>Unhas feitas à mão, com técnica e carinho — Samambaia, DF.</p>
         </div>
       </div>
 
       <div class="quick">
-        <button class="qa pri" data-go="agendar"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>Agendar</button>
-        <a class="qa" id="qWa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-12.6 7.3L3 20.5l1.8-5.2A8.5 8.5 0 1 1 21 11.5Z"/></svg>WhatsApp</a>
+        <a class="qa pri" id="qWa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-12.6 7.3L3 20.5l1.8-5.2A8.5 8.5 0 1 1 21 11.5Z"/></svg>WhatsApp</a>
+        <button class="qa" data-go="trabalhos"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg>Trabalhos</button>
         <a class="qa" id="qRota" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>Como chegar</a>
-      </div>
-
-      <div class="sec">
-        <div class="sec-h"><h3 class="h3">Próximos horários</h3><button class="link" data-go="agendar">ver tudo</button></div>
-        <div class="next" id="nextSlots"><div class="nx"><b>—</b><span>carregando</span></div></div>
       </div>
 
       <div class="sec">
@@ -316,67 +240,6 @@ button,input,textarea{font:inherit;color:inherit;background:none;border:0}
       <p class="foot"><img src="/assets/img/logo-rd2.webp" alt="Espaço RD" loading="lazy">Espaço RD · Samambaia · DF</p>
     </section>
 
-    <!-- AGENDAR -->
-    <section class="view" id="v-agendar" data-title="Agendar">
-      <div id="bookFlow">
-        <div class="prog" id="prog"><i class="on"></i><i></i></div>
-
-        <div id="step1">
-          <span class="kick">Passo 1 de 2</span>
-          <h2 class="h2">Escolha o seu horário</h2>
-          <p class="mut" style="margin:6px 0 14px">Toque no serviço e depois no dia. Os dias com ponto dourado têm horário livre.</p>
-          <div class="svcs" id="svcList"><p class="hint">Carregando serviços…</p></div>
-          <div id="profBox" hidden><span class="lbl">Com quem?</span><div class="profs" id="profList"></div></div>
-          <div class="cal" id="dayStrip"></div>
-          <div class="hours" id="hourGrid"></div>
-          <p class="hint" id="hourHint"></p>
-          <button class="btn sm" data-go="meus" style="width:100%;margin-top:18px">Já tenho horário marcado</button>
-        </div>
-
-        <div id="step2" hidden>
-          <span class="kick">Passo 2 de 2</span>
-          <h2 class="h2">Seus dados</h2>
-          <div class="sum" id="sum">
-            <div><span>Serviço</span><b id="sSvc">—</b></div>
-            <div><span>Dia</span><b id="sDay">—</b></div>
-            <div><span>Horário</span><b id="sHour">—</b></div>
-            <div><span>Duração</span><b id="sDur">—</b></div>
-          </div>
-          <div class="fld"><label for="fNome">Seu nome</label><input id="fNome" autocomplete="name" placeholder="Como posso te chamar?"></div>
-          <div class="fld"><label for="fTel">Seu WhatsApp</label><input id="fTel" inputmode="numeric" autocomplete="tel" placeholder="(61) 90000-0000"></div>
-          <div class="fld"><label for="fObs">Observação (opcional)</label><textarea id="fObs" rows="2" placeholder="Ex.: quero um tom nude"></textarea></div>
-          <div class="msg" id="bMsg"></div>
-        </div>
-
-        <div class="cta-fix">
-          <button class="btn" id="bBack" hidden>Voltar</button>
-          <button class="btn pri" id="bNext" disabled>Continuar</button>
-        </div>
-      </div>
-
-      <div class="ok" id="bookOk" hidden>
-        <div class="tk">✓</div>
-        <h3 class="serif">Horário reservado</h3>
-        <p id="okTxt">—</p>
-        <a class="btn pri" id="okWa" style="width:100%" target="_blank" rel="noopener">Confirmar no WhatsApp</a>
-        <a class="btn" id="okIcs" style="width:100%;margin-top:8px">Salvar na agenda do meu celular</a>
-        <p class="hint">Seu horário fica guardado como pedido até a Raiane confirmar por lá.</p>
-        <button class="btn sm" id="okAgain" style="margin-top:14px">Marcar outro</button>
-      </div>
-    </section>
-
-    <!-- MEUS HORÁRIOS -->
-    <section class="view" id="v-meus" data-title="Meus horários">
-      <span class="kick">Seus agendamentos</span>
-      <h2 class="h2">Consultar, remarcar ou desmarcar</h2>
-      <p class="mut" style="margin:6px 0 16px">Confirme seu nome e o WhatsApp que você usou para marcar.</p>
-      <div class="fld"><label for="mNome">Seu nome</label><input id="mNome" autocomplete="name" placeholder="Primeiro nome já basta"></div>
-      <div class="fld"><label for="mTel">Seu WhatsApp</label><input id="mTel" inputmode="numeric" autocomplete="tel" placeholder="(61) 90000-0000"></div>
-      <button class="btn pri" id="mVer" style="width:100%">Ver meus horários</button>
-      <div class="msg" id="mMsg"></div>
-      <div id="mLista"></div>
-    </section>
-
     <!-- TRABALHOS -->
     <section class="view full" id="v-trabalhos" data-title="Trabalhos">
       <div style="padding:0 18px">
@@ -393,7 +256,7 @@ button,input,textarea{font:inherit;color:inherit;background:none;border:0}
       <h2 class="h2">Valores</h2>
       <p class="mut" style="margin:6px 0 16px">Podem variar conforme o tamanho da unha e a decoração.</p>
       <div id="priceWrap"></div>
-      <button class="btn pri" data-go="agendar" style="width:100%;margin-top:6px">Agendar horário</button>
+      <a class="btn pri" id="vWa" target="_blank" rel="noopener" style="width:100%;margin-top:6px">Falar no WhatsApp</a>
     </section>
 
     <!-- ESTÚDIO -->
@@ -444,7 +307,6 @@ button,input,textarea{font:inherit;color:inherit;background:none;border:0}
 
   <nav class="tabs" id="tabs">
     <button class="tab on" data-go="inicio"><svg viewBox="0 0 24 24"><path d="M4 11.5 12 4l8 7.5"/><path d="M6 10.5V20h12v-9.5"/></svg>Início</button>
-    <button class="tab" data-go="agendar"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>Agendar</button>
     <button class="tab" data-go="trabalhos"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg>Trabalhos</button>
     <button class="tab" data-go="valores"><svg viewBox="0 0 24 24"><path d="M20 12.5 12.5 20a2 2 0 0 1-2.8 0L4 14.3V4h10.3l5.7 5.7a2 2 0 0 1 0 2.8Z"/><circle cx="9" cy="9" r="1.4"/></svg>Valores</button>
     <button class="tab" data-go="estudio"><svg viewBox="0 0 24 24"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>Estúdio</button>
@@ -456,7 +318,7 @@ button,input,textarea{font:inherit;color:inherit;background:none;border:0}
 <div class="lb" id="lb">
   <div class="lb-top"><span id="lbN">1 / 18</span><button class="ico" id="lbX" aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
   <div class="lb-track" id="lbTrack"></div>
-  <div class="lb-bot"><button class="btn pri sm" data-go="agendar" id="lbBook">Quero essas unhas</button></div>
+  <div class="lb-bot"><a class="btn pri sm" id="lbBook" target="_blank" rel="noopener">Quero essas unhas</a></div>
 </div>
 
 <script src="/config.js"></script>
@@ -476,8 +338,8 @@ function linkIg(){var u=(SITE.links&&SITE.links.instagram||'').replace(/^@/,'');
 function linkRota(){return 'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(SITE.endereco||'Samambaia, Brasília - DF')}
 function setPhoto(slot,url){ if(!url) return; $$('[data-photo="'+slot+'"]').forEach(function(i){ if(i.src!==url) i.src=url }) }
 function buildLinks(){
-  var wa=linkWa('Olá, Raiane! Gostaria de agendar um horário.'), ig=linkIg(), rota=linkRota();
-  [['#hWa',wa],['#qWa',wa],['#bWa2',wa],['#bIg',ig],['#qRota',rota],['#bRota',rota]].forEach(function(p){
+  var wa=linkWa('Olá, Raiane! Vi o seu trabalho no app e gostaria de falar com você.'), ig=linkIg(), rota=linkRota();
+  [['#hWa',wa],['#qWa',wa],['#vWa',wa],['#bWa2',wa],['#lbBook',linkWa('Olá, Raiane! Vi um trabalho no app e quero umas unhas assim.')],['#bIg',ig],['#qRota',rota],['#bRota',rota]].forEach(function(p){
     var el=$(p[0]); if(!el) return;
     if(p[1]){ el.href=p[1]; el.hidden=false } else { el.removeAttribute('href'); el.hidden=true }
   });
@@ -494,10 +356,9 @@ function buildPrices(){
 }
 function buildSvcStrip(){
   var L=(SITE.servicos&&SITE.servicos.length?SITE.servicos:[{t:'Banho de Gel'},{t:'Alongamento Simples'},{t:'Alongamento Decorado'},{t:'Alongamento Extremo'}]);
-  var ids=['banho','simples','decorado','extremo'];
   $('#svcStrip').innerHTML=L.slice(0,4).map(function(s,i){
-    var d=s.d?esc(String(s.d).slice(0,42))+'…':'Toque para agendar';
-    return '<button class="svc" data-svc="'+esc(ids[i])+'" data-svcnome="'+esc(s.t||'')+'"><img data-photo="svc'+(i+1)+'" src="/assets/img/svc'+(i+1)+'.webp" alt="'+esc(s.t||'')+'" loading="lazy">'
+    var d=s.d?esc(String(s.d).slice(0,42))+'…':'Ver na tabela de valores';
+    return '<button class="svc" data-go="valores"><img data-photo="svc'+(i+1)+'" src="/assets/img/svc'+(i+1)+'.webp" alt="'+esc(s.t||'')+'" loading="lazy">'
       +'<div><b>'+esc(s.t||'')+'</b><span>'+d+'</span></div></button>';
   }).join('');
 }
@@ -520,7 +381,7 @@ window.addEventListener('message',function(ev){
 });
 
 /* ---------- navegação entre telas ---------- */
-var VIEWS=['inicio','agendar','trabalhos','valores','estudio','meus'], atual='inicio', pos={};
+var VIEWS=['inicio','trabalhos','valores','estudio'], atual='inicio', pos={};
 function go(nome,semHash){
   if(VIEWS.indexOf(nome)<0) nome='inicio';
   var ant=$('#v-'+atual); if(ant) pos[atual]=ant.scrollTop;
@@ -580,344 +441,6 @@ var fecharLb;
   addEventListener('keydown',function(e){ if(e.key==='Escape') fecharLb() });
 })();
 
-/* ---------- agendamento ---------- */
-(function(){
-  var DIAS=['dom','seg','ter','qua','qui','sex','sáb'];
-  var MES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
-  var MESL=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
-  var EXT=['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
-  var MESES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
-  var st={servicos:[],servico:null,dias:[],data:null,hora:null,passo:1,carregando:false};
-
-  function dow(iso){var p=iso.split('-').map(Number);return new Date(Date.UTC(p[0],p[1]-1,p[2])).getUTCDay()}
-  function ext(iso){var p=iso.split('-').map(Number);return EXT[dow(iso)]+', '+p[2]+' de '+MESES[p[1]-1]}
-  function durTxt(m){var h=Math.floor(m/60),r=m%60;return (h?h+'h':'')+(r?(h?' ':'')+r+'min':'')}
-  function icsLink(servico,data,hora,dur){
-    return '/api/ics?s='+encodeURIComponent(servico)+'&d='+data+'&h='+hora+'&dur='+(dur||90);
-  }
-  window.icsLink=icsLink;
-  function msg(t,k){var e=$('#bMsg');e.textContent=t||'';e.className='msg'+(t?' on '+(k||'wait'):'')}
-
-  function norm(t){return String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim()}
-  function acharServico(nome,id){
-    var n=norm(nome);
-    if(n){
-      var exato=st.servicos.filter(function(s){return norm(s.nome)===n})[0];
-      if(exato) return exato;
-      var parcial=st.servicos.filter(function(s){var a=norm(s.nome);return a&&(a.indexOf(n)===0||n.indexOf(a)===0)})[0];
-      if(parcial) return parcial;
-    }
-    return st.servicos.filter(function(s){return s.id===id})[0]||null;
-  }
-  function passo(n){
-    st.passo=n;
-    [1,2].forEach(function(i){ $('#step'+i).hidden=(i!==n) });
-    $$('#prog i').forEach(function(e,i){ e.classList.toggle('on', i<n) });
-    $('#bBack').hidden=(n===1);
-    $('#bNext').textContent = n===2 ? 'Reservar e abrir o WhatsApp' : 'Continuar';
-    botao(); $('#v-agendar').scrollTop=0;
-  }
-  function botao(){
-    var b=$('#bNext');
-    b.disabled = st.passo===1 ? !(st.servico&&st.data&&st.hora) : false;
-  }
-  function pintaServicos(){
-    $('#svcList').innerHTML=st.servicos.map(function(s){
-      return '<button class="sopt'+(st.servico&&st.servico.id===s.id?' on':'')+'" data-sid="'+esc(s.id)+'">'
-        +'<b>'+esc(s.nome)+'</b><span>'+durTxt(s.dur)+'</span></button>';
-    }).join('');
-  }
-  function pintaEquipe(){
-    var box=$('#profBox');
-    if(!st.equipe||st.equipe.length<2){ box.hidden=true; return }
-    box.hidden=false;
-    $('#profList').innerHTML='<button data-prof=""'+(st.prof?'':' class="on"')+'>Tanto faz</button>'
-      +st.equipe.map(function(p){
-        return '<button data-prof="'+esc(p.id)+'"'+(st.prof===p.id?' class="on"':'')+'>'+esc(p.nome.split(' ')[0])+'</button>';
-      }).join('');
-  }
-  function pintaDias(){
-    var el=$('#dayStrip');
-    if(!st.dias.length){ el.innerHTML='<p class="hint">Sem horários livres agora. Me chame no WhatsApp.</p>'; return }
-
-    var primeiro=st.dias[0].data, ultimo=st.dias[st.dias.length-1].data;
-    var pa=primeiro.split('-').map(Number);
-    if(st.mes===undefined||st.mes===null) st.mes=0;
-    // o mês mostrado nunca sai da janela de agendamento
-    var maxMes=(+ultimo.split('-')[0]-pa[0])*12+(+ultimo.split('-')[1]-pa[1]);
-    if(st.mes<0) st.mes=0; if(st.mes>maxMes) st.mes=maxMes;
-    var base=new Date(Date.UTC(pa[0],pa[1]-1+st.mes,1));
-    var ano=base.getUTCFullYear(), mes=base.getUTCMonth();
-    var diasNoMes=new Date(Date.UTC(ano,mes+1,0)).getUTCDate();
-    var comeca=new Date(Date.UTC(ano,mes,1)).getUTCDay();
-    var livres={}; st.dias.forEach(function(d){ livres[d.data]=d.horas.length });
-    var hojeISO=st.hoje||primeiro;
-
-    var h='<div class="cal-topo">'
-      +'<button class="cal-nav" data-mes="-1"'+(st.mes<=0?' disabled':'')+' aria-label="Mês anterior">‹</button>'
-      +'<b>'+MESL[mes]+' de '+ano+'</b>'
-      +'<button class="cal-nav" data-mes="1"'+(st.mes>=maxMes?' disabled':'')+' aria-label="Próximo mês">›</button></div>';
-    h+='<div class="cal-sem">'+['dom','seg','ter','qua','qui','sex','sáb'].map(function(d){return '<span>'+d.charAt(0)+'</span>'}).join('')+'</div>';
-    h+='<div class="cal-grade">';
-    for(var i=0;i<comeca;i++) h+='<span class="dia fora"></span>';
-    for(var d=1;d<=diasNoMes;d++){
-      var iso=new Date(Date.UTC(ano,mes,d)).toISOString().slice(0,10);
-      var qtd=livres[iso]||0;
-      var cls='dia'+(qtd?'':' off')+(iso===hojeISO?' hoje':'')+(st.data===iso?' on':'');
-      h+= qtd
-        ? '<button class="'+cls+'" data-dia="'+iso+'" aria-label="'+d+' — '+qtd+' horários"><b>'+d+'</b><i></i></button>'
-        : '<span class="'+cls+'"><b>'+d+'</b></span>';
-    }
-    h+='</div>';
-    el.innerHTML=h;
-  }
-
-  function pintaHoras(){
-    var d=st.dias.filter(function(x){return x.data===st.data})[0];
-    if(!d){ $('#hourGrid').innerHTML=''; $('#hourHint').textContent=''; return }
-    $('#hourGrid').innerHTML=d.horas.map(function(h){
-      return '<button class="hr'+(st.hora===h?' on':'')+'" data-hora="'+h+'">'+h+'</button>';
-    }).join('');
-    $('#hourHint').textContent=d.horas.length+' horário'+(d.horas.length>1?'s':'')+' em '+ext(d.data)+' · '+durTxt(st.servico?st.servico.dur:0)+' de atendimento.';
-  }
-  function resumo(){
-    $('#sSvc').textContent=st.servico?st.servico.nome:'—';
-    $('#sDay').textContent=st.data?ext(st.data):'—';
-    $('#sHour').textContent=st.hora||'—';
-    $('#sDur').textContent=st.servico?durTxt(st.servico.dur):'—';
-  }
-  function proximos(){
-    var out=[];
-    for(var i=0;i<st.dias.length&&out.length<6;i++){
-      var hs=st.dias[i].horas, passo2=Math.max(1,Math.ceil(hs.length/2));
-      for(var j=0;j<hs.length&&out.length<6;j+=passo2) out.push({data:st.dias[i].data,hora:hs[j]});
-    }
-    var el=$('#nextSlots');
-    el.innerHTML = out.length ? out.map(function(o){
-      var p=o.data.split('-');
-      return '<button class="nx" data-slot="'+o.data+'|'+o.hora+'"><b>'+o.hora+'</b><span>'+DIAS[dow(o.data)]+' · '+(+p[2])+' '+MES[+p[1]-1]+'</span></button>';
-    }).join('') : '<div class="nx"><b>—</b><span>sem vagas</span></div>';
-  }
-
-  function carrega(idServico){
-    st.carregando=true;
-    var q=[]; if(idServico) q.push('servico='+encodeURIComponent(idServico));
-    if(st.prof) q.push('prof='+encodeURIComponent(st.prof));
-    return fetch('/api/slots'+(q.length?'?'+q.join('&'):''),{cache:'no-store'})
-      .then(function(r){ if(!r.ok) throw 0; return r.json() })
-      .then(function(j){
-        st.servicos=j.servicos||[];
-        st.equipe=j.equipe||[];
-        st.prof=j.prof||'';
-        st.servico=st.servicos.filter(function(s){return s.id===j.servico})[0]||st.servicos[0]||null;
-        st.dias=j.dias||[];
-        if(st.data&&!st.dias.some(function(d){return d.data===st.data})) st.data=null;
-        if(!st.data&&st.dias.length) st.data=st.dias[0].data;
-        if(st.data&&st.dias.length){
-          var p0=st.dias[0].data.split('-').map(Number), pd=st.data.split('-').map(Number);
-          st.mes=(pd[0]-p0[0])*12+(pd[1]-p0[1]);
-        }
-        st.hoje=j.hoje||st.hoje;
-        if(st.hora){ var d=st.dias.filter(function(x){return x.data===st.data})[0]; if(!d||d.horas.indexOf(st.hora)<0) st.hora=null }
-        pintaServicos(); pintaEquipe(); pintaDias(); pintaHoras(); resumo(); proximos(); botao();
-      })
-      .catch(function(){
-        $('#svcList').innerHTML='<p class="hint">Não consegui carregar a agenda. Me chame no WhatsApp que eu marco na hora.</p>';
-        $('#nextSlots').innerHTML='<div class="nx"><b>—</b><span>indisponível</span></div>';
-      })
-      .then(function(){ st.carregando=false });
-  }
-
-  document.addEventListener('click',function(e){
-    var b;
-    if((b=e.target.closest('[data-sid]'))){
-      if(st.carregando) return;
-      st.servico=st.servicos.filter(function(s){return s.id===b.dataset.sid})[0]||st.servico;
-      st.hora=null; pintaServicos(); botao();
-      carrega(b.dataset.sid).then(function(){
-        var cal=$('#dayStrip');
-        if(cal&&cal.scrollIntoView) cal.scrollIntoView({behavior:'smooth',block:'start'});
-      });
-      return;
-    }
-    if((b=e.target.closest('[data-prof]'))){
-      if(st.carregando) return;
-      st.prof=b.dataset.prof; st.hora=null;
-      pintaEquipe();
-      carrega(st.servico&&st.servico.id);
-      return;
-    }
-    if((b=e.target.closest('[data-mes]'))){
-      st.mes=(st.mes||0)+(+b.dataset.mes); pintaDias(); return;
-    }
-    if((b=e.target.closest('[data-dia]'))){ st.data=b.dataset.dia; st.hora=null; pintaDias(); pintaHoras(); resumo(); botao(); return }
-    if((b=e.target.closest('[data-hora]'))){ st.hora=b.dataset.hora; pintaHoras(); resumo(); botao(); return }
-    if((b=e.target.closest('[data-passo]'))){ passo(+b.dataset.passo); return }
-    if((b=e.target.closest('[data-svc]'))){
-      go('agendar');
-      var achado=acharServico(b.dataset.svcnome, b.dataset.svc);
-      passo(1);
-      if(achado){
-        st.servico=achado; st.hora=null;
-        pintaServicos();
-        carrega(achado.id).then(function(){
-          var cal=$('#dayStrip'); if(cal&&cal.scrollIntoView) cal.scrollIntoView({behavior:'smooth',block:'start'});
-        });
-      }
-      return;
-    }
-    if((b=e.target.closest('[data-slot]'))){
-      go('agendar');
-      var pr=b.dataset.slot.split('|');
-      st.data=pr[0]; st.hora=pr[1];
-      passo(1); pintaDias(); pintaHoras(); resumo(); botao();
-      return;
-    }
-  });
-
-  $('#bBack').addEventListener('click',function(){ passo(Math.max(1,st.passo-1)) });
-  $('#bNext').addEventListener('click',function(){
-    if(st.passo===1){ resumo(); return passo(2) }
-    reservar();
-  });
-
-  var fTel=$('#fTel');
-  fTel.addEventListener('input',function(){
-    var v=fTel.value.replace(/\D/g,'').slice(0,11);
-    fTel.value = v.length>10 ? v.replace(/(\d{2})(\d{5})(\d{0,4})/,'($1) $2-$3')
-               : v.length>6 ? v.replace(/(\d{2})(\d{4})(\d{0,4})/,'($1) $2-$3')
-               : v.length>2 ? v.replace(/(\d{2})(\d{0,5})/,'($1) $2') : v;
-  });
-
-  function reservar(){
-    var nome=$('#fNome').value.trim(), tel=$('#fTel').value.replace(/\D/g,''), obs=$('#fObs').value.trim();
-    if(nome.length<2) return msg('Escreva seu nome, por favor.','err');
-    if(tel.length<10) return msg('Escreva seu WhatsApp com DDD.','err');
-    if(PREVIEW) return msg('Prévia: aqui o agendamento não é enviado.','wait');
-    $('#bNext').disabled=true; msg('Reservando seu horário…','wait');
-    fetch('/api/book',{method:'POST',headers:{'content-type':'application/json'},
-      body:JSON.stringify({servico:st.servico.id,data:st.data,hora:st.hora,nome:nome,tel:tel,obs:obs,prof:st.prof||''})})
-      .then(function(r){ return r.json().then(function(j){ if(!r.ok) throw new Error(j.error||'Não consegui reservar.'); return j }) })
-      .then(function(j){
-        var comQuem=(st.equipe&&st.equipe.length>1&&j.resumo.com)?'\n• Com: '+j.resumo.com:'';
-        var txt='Olá, Raiane! Reservei um horário pelo app:\n\n• '+j.resumo.servico+'\n• '+j.resumo.dataTexto+' às '+j.resumo.hora+comQuem+'\n• Nome: '+nome+'\n'+(obs?'• Obs.: '+obs+'\n':'')+'\nPode confirmar, por favor?';
-        var url=linkWa(txt);
-        $('#okIcs').href=icsLink(j.resumo.servico,st.data,st.hora,st.servico.dur);
-        $('#okTxt').textContent=j.resumo.servico+' · '+j.resumo.dataTexto+' às '+j.resumo.hora+((st.equipe&&st.equipe.length>1&&j.resumo.com)?' com '+j.resumo.com:'')+'.';
-        var a=$('#okWa'); if(url) a.href=url; else a.hidden=true;
-        $('#bookFlow').hidden=true; $('#bookOk').hidden=false; $('#v-agendar').scrollTop=0;
-        msg(''); $('#bNext').disabled=false;
-        if(url) setTimeout(function(){ try{ location.href=url }catch(e){} },600);
-      })
-      .catch(function(err){
-        $('#bNext').disabled=false;
-        msg(err.message||'Não consegui reservar agora. Tente outro horário.','err');
-        carrega(st.servico&&st.servico.id);
-      });
-  }
-
-  $('#okAgain').addEventListener('click',function(){
-    $('#bookOk').hidden=true; $('#bookFlow').hidden=false;
-    st.hora=null; $('#fObs').value=''; msg('');
-    carrega(st.servico&&st.servico.id).then(function(){ passo(1) });
-  });
-
-  carrega();
-})();
-
-/* ---------- meus horários: consultar, remarcar, desmarcar ---------- */
-(function(){
-  var dados=null, pedindo=false;
-  function msgM(t,k){ var e=$('#mMsg'); e.textContent=t||''; e.className='msg'+(t?' on '+(k||'wait'):'') }
-  function creds(){ return { nome:$('#mNome').value.trim(), tel:$('#mTel').value.replace(/\D/g,'') } }
-
-  $('#mTel').addEventListener('input',function(){
-    var v=this.value.replace(/\D/g,'').slice(0,11);
-    this.value = v.length>10 ? v.replace(/(\d{2})(\d{5})(\d{0,4})/,'($1) $2-$3')
-      : v.length>6 ? v.replace(/(\d{2})(\d{4})(\d{0,4})/,'($1) $2-$3')
-      : v.length>2 ? v.replace(/(\d{2})(\d{0,5})/,'($1) $2') : v;
-  });
-
-  function pinta(){
-    if(!dados){ $('#mLista').innerHTML=''; return }
-    if(!dados.proximos.length){
-      $('#mLista').innerHTML='<p class="hint">Você não tem horário marcado por aqui'
-        +(dados.anteriores?'. Já te atendemos '+dados.anteriores+' vez'+(dados.anteriores>1?'es':'')+' — que bom te ver de novo!':'.')
-        +'</p><button class="btn pri" data-go="agendar" style="width:100%;margin-top:12px">Marcar um horário</button>';
-      return;
-    }
-    $('#mLista').innerHTML='<p class="hint" style="margin-top:18px">Olá, '+esc(String(dados.nome||'').split(' ')[0])+'! '
-      +(dados.proximos.length>1?'Seus próximos horários:':'Seu próximo horário:')+'</p>'
-      +dados.proximos.map(function(r){
-        return '<div class="mcard"><h4>'+esc(r.servico)+'</h4>'
-          +'<p>'+esc(r.dataTexto)+' às '+esc(r.hora)+(r.com?' · com '+esc(r.com):'')+'</p>'
-          +'<p style="margin-top:4px">'+(r.status==='confirmado'?'Confirmado':'Aguardando confirmação no WhatsApp')+'</p>'
-          +'<div class="acoes">'
-          +'<a class="btn" href="'+window.icsLink(r.servico,r.data,r.hora,90)+'">Salvar na agenda</a>'
-          +'<button class="btn" data-remarcar="'+r.id+'">Remarcar</button>'
-          +'<button class="btn" data-desmarcar="'+r.id+'">Desmarcar</button>'
-          +'</div></div>';
-      }).join('');
-  }
-
-  function consultar(silencioso){
-    var c=creds();
-    if(c.nome.length<2||c.tel.length<10) return msgM('Escreva seu nome e o WhatsApp com DDD.','err');
-    if(PREVIEW){ msgM('Prévia: aqui a consulta não é enviada.','wait'); return }
-    pedindo=true; if(!silencioso) msgM('Procurando seus horários…','wait');
-    return fetch('/api/meus',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(c)})
-      .then(function(r){ return r.json().then(function(j){ if(!r.ok) throw new Error(j.error||'Não consegui consultar.'); return j }) })
-      .then(function(j){ dados=j; msgM(''); pinta() })
-      .catch(function(err){ dados=null; pinta(); msgM(err.message,'err') })
-      .then(function(){ pedindo=false });
-  }
-
-  function desmarcar(id,motivo){
-    var c=creds();
-    msgM('Desmarcando…','wait');
-    return fetch('/api/meus',{method:'POST',headers:{'content-type':'application/json'},
-      body:JSON.stringify({nome:c.nome,tel:c.tel,cancelar:id,motivo:motivo||''})})
-      .then(function(r){ return r.json().then(function(j){ if(!r.ok) throw new Error(j.error||'Não consegui desmarcar.'); return j }) })
-      .then(function(j){
-        var cc=j.cancelado;
-        if(cc){
-          var txt='Olá, Raiane! Desmarquei pelo app o meu horário de '+cc.servico+' em '+cc.dataTexto+' às '+cc.hora+'.'
-            +(motivo?'\nMotivo: '+motivo:'')+'\nObrigada!';
-          var url=linkWa(txt); if(url) window.open(url,'_blank','noopener');
-        }
-        return consultar(true).then(function(){ msgM('Horário desmarcado. A Raiane já foi avisada.','ok') });
-      })
-      .catch(function(err){ msgM(err.message,'err') });
-  }
-
-  $('#mVer').addEventListener('click',function(){ consultar() });
-  $('#mTel').addEventListener('keydown',function(e){ if(e.key==='Enter') consultar() });
-
-  document.addEventListener('click',function(e){
-    var b=e.target.closest('[data-desmarcar]');
-    if(b){
-      if(b.dataset.ok!=='1'){ b.dataset.ok='1'; b.textContent='Confirmar que desmarca'; b.classList.add('pri'); return }
-      desmarcar(b.dataset.desmarcar, '');
-      return;
-    }
-    var r=e.target.closest('[data-remarcar]');
-    if(r){
-      var alvo=(dados&&dados.proximos.filter(function(x){return x.id===r.dataset.remarcar})[0])||null;
-      if(r.dataset.ok!=='1'){
-        r.dataset.ok='1'; r.textContent='Desmarcar e escolher outro'; r.classList.add('pri');
-        msgM('Remarcar libera esse horário para outra cliente e te leva para a agenda.','wait');
-        return;
-      }
-      desmarcar(r.dataset.remarcar,'vou remarcar').then(function(){
-        go('agendar');
-        if(alvo){ var el=document.querySelector('[data-svc]'); }
-        msgM('');
-      });
-      return;
-    }
-  });
-})();
-
 /* ---------- destaca o dia de hoje ---------- */
 (function(){
   var hoje=new Date().getDay();
@@ -948,7 +471,7 @@ var fecharLb;
   btn.addEventListener('click',instalar); btn2.addEventListener('click',instalar);
   $('#instNo').addEventListener('click',function(){ box.hidden=true; try{ localStorage.setItem('rd-inst','0') }catch(e){} });
   $('#bShare').addEventListener('click',function(){
-    var d={title:'Raiane Dias · Nail Designer',text:'Agende seu horário com a Raiane:',url:location.origin};
+    var d={title:'Raiane Dias · Nail Designer',text:'Veja o trabalho da Raiane:',url:location.origin};
     if(navigator.share) navigator.share(d).catch(function(){});
     else if(navigator.clipboard) navigator.clipboard.writeText(location.origin).then(function(){
       var b=$('#bShare'); b.textContent='Link copiado'; setTimeout(function(){ b.textContent='Compartilhar' },2000);
